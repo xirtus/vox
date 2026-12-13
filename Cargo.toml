@@ -1,0 +1,20 @@
+[package]
+name = "moan-vox"
+version = "0.1.0"
+edition = "2021"
+description = "Pure-Rust zero-dependency physical modeling human voice synthesizer with locus-equation coarticulation, glottal-abduction breathiness, and micro-prosody"
+license = "MIT OR Apache-2.0"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "moan-vox"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

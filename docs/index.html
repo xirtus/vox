@@ -1,0 +1,3698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOAN-VOX // PHYSICAL VOCAL SYNTHESIS</title>
+<style>
+/* ==========================================================================
+   MOAN-VOX — VRIL Obsidian-Glass Physical Vocal Synthesis Workstation
+   Zero external dependencies · Pure CSS3 · 100% SynthV Studio 2 Pro Parity
+   ========================================================================== */
+:root {
+  --bg-obsidian: #090c12;
+  --bg-chassis: #0d121c;
+  --bg-panel: #111827;
+  --bg-panel-hi: #172033;
+  --bg-glass: linear-gradient(180deg, rgba(24, 34, 54, 0.78), rgba(9, 13, 22, 0.94));
+  --border: rgba(160, 185, 225, 0.14);
+  --border-hi: rgba(160, 185, 225, 0.28);
+  --text: #e6eefb;
+  --muted: #8a9bb8;
+  --accent: #38bdf8;
+  --accent-rgb: 56, 189, 248;
+  --pulsar: #1f5fa8;
+  --pulsar-hi: #3b82f6;
+  --amber: #f59e0b;
+  --emerald: #10b981;
+  --rose: #f43f5e;
+  --purple: #a855f7;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Fira Code", ui-monospace, Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: radial-gradient(ellipse 80% 50% at 50% 0%, #131c2e 0%, #090c12 65%, #05070b 100%);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(9, 12, 18, 0.6); }
+::-webkit-scrollbar-thumb { background: rgba(160, 185, 225, 0.22); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.45); }
+
+.chimera-chassis {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 8px 12px 12px;
+  gap: 8px;
+}
+
+/* ==================== TOP HEADER BAR ==================== */
+.chimera-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-hi);
+  background: linear-gradient(180deg, #151d2e 0%, #0d121d 55%, #090d16 100%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.45));
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 55%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-sub {
+  font: 600 8.5px var(--font-mono);
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 4px;
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  text-decoration: none;
+  font: 600 10px var(--font-mono);
+  letter-spacing: 0.04em;
+  transition: all 0.15s;
+}
+.nav-pill:hover {
+  border-color: var(--accent);
+  color: #fff;
+  background: rgba(var(--accent-rgb), 0.14);
+}
+
+.topbar-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.voice-selector-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(9, 13, 22, 0.78);
+  box-shadow: inset 0 1px 4px rgba(0,0,0,0.5);
+}
+
+.voice-select {
+  background: transparent;
+  border: none;
+  color: #f8fafc;
+  font: 700 12px var(--font-sans);
+  outline: none;
+  cursor: pointer;
+  padding: 2px 4px;
+  min-width: 148px;
+}
+.voice-select option {
+  background: #0d121c;
+  color: #e6eefb;
+}
+
+.voice-badge {
+  font: 600 9.5px var(--font-mono);
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  color: #d8b4fe;
+  white-space: nowrap;
+}
+
+.icon-btn, .pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 27px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  font: 600 10.5px var(--font-mono);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.14s;
+  white-space: nowrap;
+}
+.icon-btn { width: 24px; padding: 0; font-size: 10px; }
+.icon-btn:hover, .pill-btn:hover {
+  border-color: var(--accent);
+  color: #fff;
+  background: rgba(var(--accent-rgb), 0.14);
+}
+.pill-btn.active {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.28), rgba(31, 95, 168, 0.32));
+  color: #fff;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+}
+.pill-btn.amber.active, .pill-btn.amber:hover {
+  border-color: var(--amber);
+  background: rgba(245, 158, 11, 0.2);
+  color: #fde68a;
+}
+.pill-btn.purple.active, .pill-btn.purple:hover {
+  border-color: var(--purple);
+  background: rgba(168, 85, 247, 0.22);
+  color: #e9d5ff;
+}
+.pill-btn.emerald.active {
+  border-color: var(--emerald);
+  background: rgba(16, 185, 129, 0.22);
+  color: #a7f3d0;
+}
+.pill-btn.danger {
+  border-color: rgba(244, 63, 94, 0.4);
+  color: #fda4af;
+}
+.pill-btn.danger:hover {
+  border-color: var(--rose);
+  background: rgba(244, 63, 94, 0.25);
+  color: #fff;
+}
+
+.seg-toggle {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(5, 8, 14, 0.75);
+}
+.seg-toggle button {
+  height: 23px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font: 700 10px var(--font-mono);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.seg-toggle button.active {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.35), rgba(59, 130, 246, 0.32));
+  color: #fff;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.28);
+}
+.seg-toggle button.rap-active {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.38), rgba(244, 63, 94, 0.3));
+  color: #fef3c7;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.28);
+}
+
+.retake-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 5px;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  background: rgba(168, 85, 247, 0.08);
+}
+.seed-pill {
+  font: 600 9.5px var(--font-mono);
+  padding: 2px 5px;
+  border-radius: 4px;
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  background: rgba(9, 12, 18, 0.7);
+  color: #c4b5fd;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.seed-pill:hover {
+  border-color: var(--purple);
+  color: #fff;
+  background: rgba(168, 85, 247, 0.25);
+}
+
+.midi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 27px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: rgba(9, 12, 18, 0.7);
+  font: 600 9.5px var(--font-mono);
+  color: var(--muted);
+}
+.midi-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #475569;
+  transition: all 0.12s;
+}
+.midi-pill.ready .midi-dot { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+.midi-pill.flash .midi-dot { background: #38bdf8; box-shadow: 0 0 12px #38bdf8; transform: scale(1.25); }
+
+/* ==================== PANELS & GLASS ==================== */
+.glass-panel {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-glass);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(0,0,0,0.12));
+  min-height: 30px;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 10.5px var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+.panel-title .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+.panel-title .dot.purple { background: var(--purple); box-shadow: 0 0 8px var(--purple); }
+.panel-title .dot.emerald { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+.panel-title .dot.amber { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+
+.panel-meta {
+  font: 600 10px var(--font-mono);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==================== HERO STAGE (3 HIGH-DPI CANVASES) ==================== */
+.hero-stage {
+  display: grid;
+  grid-template-columns: 1.15fr 1.55fr 0.85fr;
+  gap: 8px;
+  height: 256px;
+}
+
+.canvas-wrap {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: radial-gradient(ellipse 90% 80% at 50% 50%, rgba(18, 28, 48, 0.72), rgba(7, 10, 16, 0.96));
+}
+
+.canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud-overlay {
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  font: 600 9.5px var(--font-mono);
+  color: rgba(226, 238, 255, 0.78);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.hud-chip {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(9, 12, 18, 0.76);
+  border: 1px solid rgba(160, 185, 225, 0.16);
+}
+
+/* ==================== MAIN WORKSPACE (PIANO ROLL + SIDEBAR) ==================== */
+.main-workspace {
+  display: grid;
+  grid-template-columns: 1fr 376px;
+  gap: 8px;
+  flex: 1;
+  min-height: 520px;
+}
+
+.editor-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Piano Roll Toolbar */
+.roll-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 16, 26, 0.85);
+}
+
+.transport-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bpm-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(5, 8, 14, 0.75);
+  font: 600 10.5px var(--font-mono);
+  color: var(--accent);
+}
+.bpm-box input {
+  width: 58px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.preset-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.preset-chip {
+  padding: 3px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font: 600 10px var(--font-sans);
+  cursor: pointer;
+  transition: all 0.13s;
+}
+.preset-chip:hover {
+  border-color: var(--accent);
+  color: #fff;
+}
+.preset-chip.active {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.18);
+  color: #e0f2fe;
+}
+
+/* Selected Note Lyric / Phoneme Inspector */
+.note-inspector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(17, 24, 39, 0.72);
+  font: 600 10.5px var(--font-mono);
+}
+
+.insp-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+}
+.insp-field input[type="text"], .insp-field select {
+  background: rgba(5, 8, 14, 0.85);
+  border: 1px solid var(--border-hi);
+  border-radius: 5px;
+  color: #fff;
+  font: 600 11px var(--font-mono);
+  padding: 2px 6px;
+  outline: none;
+}
+.insp-field input[type="text"]:focus, .insp-field select:focus {
+  border-color: var(--accent);
+}
+.insp-field input[type="range"] {
+  width: 64px;
+  accent-color: var(--purple);
+}
+
+.pianoroll-wrap {
+  position: relative;
+  height: 274px;
+  background: #080b12;
+  cursor: crosshair;
+}
+.pianoroll-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 9 Parameter Automation Lanes */
+.lanes-panel {
+  flex: 1;
+  min-height: 196px;
+}
+
+.lane-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(9, 13, 22, 0.85);
+}
+
+.lane-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font: 600 10px var(--font-mono);
+  cursor: pointer;
+  transition: all 0.13s;
+}
+.lane-tab:hover {
+  color: #e6eefb;
+  background: rgba(255, 255, 255, 0.07);
+}
+.lane-tab.active {
+  border-color: var(--lane-color, var(--accent));
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.18);
+}
+.lane-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lane-color, var(--accent));
+}
+
+.lanes-canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 138px;
+  background: #070a10;
+  cursor: crosshair;
+}
+.lanes-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==================== RIGHT SIDEBAR (VOICE PANEL, MODES & FX) ==================== */
+.sidebar-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sidebar-section-body {
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 8 Vocal Modes Grid */
+.vocal-modes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.mode-btn {
+  position: relative;
+  padding: 5px 4px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(9, 13, 22, 0.72);
+  color: var(--muted);
+  font: 600 10px var(--font-mono);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.14s;
+  overflow: hidden;
+}
+.mode-btn:hover {
+  border-color: var(--border-hi);
+  color: #fff;
+}
+.mode-btn.selected {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.16);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.22);
+}
+.mode-btn .mode-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--purple));
+  transition: width 0.15s;
+}
+
+.mode-weights {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  background: rgba(5, 8, 14, 0.65);
+}
+
+.weight-row {
+  display: grid;
+  grid-template-columns: 88px 1fr 38px;
+  align-items: center;
+  gap: 7px;
+  font: 600 10px var(--font-mono);
+  color: #cbd5e1;
+}
+.weight-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+  height: 4px;
+}
+.weight-row .val {
+  text-align: right;
+  color: var(--accent);
+}
+
+/* VRIL Vector Rotary Knobs Grid */
+.knobs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px 4px;
+}
+
+.knob-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 2px;
+  border-radius: 8px;
+  background: rgba(7, 10, 17, 0.55);
+  border: 1px solid rgba(160, 185, 225, 0.08);
+  cursor: ns-resize;
+  transition: border-color 0.14s, background 0.14s;
+}
+.knob-cell:hover, .knob-cell.dragging {
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(17, 25, 42, 0.72);
+}
+.knob-svg {
+  width: 44px;
+  height: 44px;
+  display: block;
+}
+.knob-label {
+  font: 700 8.5px var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-transform: uppercase;
+  text-align: center;
+}
+.knob-val {
+  font: 600 9px var(--font-mono);
+  color: #e2e8f0;
+}
+
+/* Channel FX Strip */
+.fx-grid {
+  display: grid;
+  grid-template-columns: 106px 1fr;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.room-xy-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.room-xy-canvas-wrap {
+  position: relative;
+  width: 106px;
+  height: 106px;
+  border-radius: 8px;
+  border: 1px solid var(--border-hi);
+  background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.14), rgba(6, 9, 15, 0.95));
+  overflow: hidden;
+  cursor: crosshair;
+}
+.room-xy-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fx-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fx-subblock {
+  padding: 5px 7px;
+  border-radius: 7px;
+  border: 1px solid rgba(160, 185, 225, 0.1);
+  background: rgba(6, 9, 16, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fx-subhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 700 9px var(--font-mono);
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+.fx-mini-row {
+  display: grid;
+  grid-template-columns: 52px 1fr 34px;
+  align-items: center;
+  gap: 5px;
+  font: 600 9.5px var(--font-mono);
+  color: #cbd5e1;
+}
+.fx-mini-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--emerald);
+  height: 3px;
+  cursor: pointer;
+}
+.fx-mini-row .v {
+  text-align: right;
+  color: var(--emerald);
+}
+
+.gr-meter-bar {
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.gr-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--emerald), var(--amber), var(--rose));
+  transition: width 0.06s;
+}
+
+/* ==================== BOTTOM KEYBOARD + AUDIO HUD ==================== */
+.keyboard-dock {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-hi);
+  background: linear-gradient(180deg, #131b2b 0%, #090d16 100%);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+.kbd-controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  width: 174px;
+  flex-shrink: 0;
+}
+
+.kbd-readout {
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: rgba(5, 8, 14, 0.8);
+  font: 600 10px var(--font-mono);
+  color: var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meter-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.meter-track {
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #10b981 68%, #f59e0b 86%, #f43f5e 100%);
+  transition: width 0.04s;
+}
+
+.piano-keys {
+  position: relative;
+  flex: 1;
+  height: 76px;
+  display: flex;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(160, 185, 225, 0.2);
+  background: #05070c;
+}
+
+.white-key {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  background: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 75%, #cbd5e1 100%);
+  border-right: 1px solid #94a3b8;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 5px;
+  cursor: pointer;
+  transition: background 0.06s;
+  z-index: 1;
+}
+.white-key:last-child { border-right: none; }
+.white-key:hover { background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 80%, #93c5fd 100%); }
+.white-key.active {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.45);
+}
+.white-key .k-note {
+  font: 700 9px var(--font-mono);
+  color: #334155;
+  pointer-events: none;
+}
+.white-key .k-bind {
+  font: 600 8px var(--font-mono);
+  color: #64748b;
+  pointer-events: none;
+}
+.white-key.active .k-note, .white-key.active .k-bind { color: #fff; }
+
+.black-key {
+  position: absolute;
+  top: 0;
+  height: 60%;
+  width: 4.1%;
+  background: linear-gradient(180deg, #1e293b 0%, #090d16 70%, #020617 100%);
+  border: 1px solid #334155;
+  border-top: none;
+  border-radius: 0 0 5px 5px;
+  z-index: 3;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.65);
+  transition: background 0.06s;
+}
+.black-key:hover { background: linear-gradient(180deg, #334155 0%, #0f172a 100%); }
+.black-key.active {
+  background: linear-gradient(180deg, #a855f7 0%, #6d28d9 100%);
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.7);
+}
+.black-key .k-bind {
+  font: 600 7.5px var(--font-mono);
+  color: #94a3b8;
+  pointer-events: none;
+}
+.black-key.active .k-bind { color: #fff; }
+
+@media (max-width: 1200px) {
+  .hero-stage { grid-template-columns: 1fr 1fr; height: auto; }
+  .hero-stage > .glass-panel { height: 240px; }
+  .hero-stage > .glass-panel:nth-child(3) { grid-column: span 2; }
+  .main-workspace { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="chimera-chassis">
+
+  <!-- ==================== TOP BAR ==================== -->
+  <header class="chimera-topbar">
+    <div class="brand-block">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+          <defs>
+            <linearGradient id="cg1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="55%" stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="32" height="32" rx="9" fill="#0d1424" stroke="url(#cg1)" stroke-width="1.6"/>
+          <path d="M9 22 C11 12, 15 9, 20 11 C24 12.5, 26 16, 27 17 C24 19, 21 20, 18 20 C14 20, 12 23, 12 26" stroke="url(#cg1)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M12 18 Q18 14 25 18" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="2 2"/>
+          <circle cx="12" cy="25" r="2.2" fill="#f59e0b"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">MOAN-VOX</span>
+        <span class="brand-sub">PHYSICAL VOCAL SYNTHESIS</span>
+      </div>
+      <nav class="nav-links">
+        <a class="nav-pill" href="https://github.com/xirtus/vox" target="_blank" rel="noopener">GitHub · xirtus/vox</a>
+        <a class="nav-pill" href="VOCAL_PHYSICS_AND_COARTICULATION.md" target="_blank" rel="noopener">Acoustics Docs</a>
+      </nav>
+    </div>
+
+    <div class="topbar-group">
+      <div class="voice-selector-wrap">
+        <button class="icon-btn" id="btn-voice-prev" title="Previous Voice">◀</button>
+        <select class="voice-select" id="voice-select" aria-label="Voice Model"></select>
+        <button class="icon-btn" id="btn-voice-next" title="Next Voice">▶</button>
+        <span class="voice-badge" id="voice-badge">14.4 cm · C4–C6</span>
+      </div>
+
+      <div class="seg-toggle" role="group" aria-label="Singing Mode">
+        <button id="mode-sing" class="active">SING</button>
+        <button id="mode-rap">RAP</button>
+      </div>
+
+      <div class="retake-group" title="Synthesizer V Style Expressive Retakes (click pills to reroll individual seeds)">
+        <button class="pill-btn purple" id="btn-retake">✦ RETAKE</button>
+        <button class="seed-pill" id="seed-dur" title="Reroll Duration Seed">Dur #01</button>
+        <button class="seed-pill" id="seed-pit" title="Reroll Pitch Seed">Pit #01</button>
+        <button class="seed-pill" id="seed-tim" title="Reroll Timbre Seed">Tim #01</button>
+      </div>
+
+      <button class="pill-btn active" id="btn-ab" title="Toggle A/B Comparison State">A / B: A</button>
+      <button class="icon-btn" id="btn-ab-copy" title="Copy current state to alternate A/B slot">⇄</button>
+      <button class="pill-btn danger" id="btn-panic" title="Stop all audio immediately">PANIC</button>
+
+      <div class="midi-pill" id="midi-pill" title="WebMIDI Input Status">
+        <span class="midi-dot"></span>
+        <span id="midi-status">MIDI</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO DIEGETIC VOCAL PHYSICS STAGE ==================== -->
+  <section class="hero-stage">
+    <!-- Panel A: 2D Midsagittal Vocal Tract & Glottis -->
+    <div class="glass-panel">
+      <div class="panel-head">
+        <div class="panel-title"><span class="dot"></span>Midsagittal Vocal Tract · 48-Sec Tube</div>
+        <div class="panel-meta">
+          <span id="tract-len-readout">L: 14.4 cm</span>
+          <span id="tract-phoneme-readout">/a/ ah</span>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="canvas-tract"></canvas>
+        <div class="hud-overlay">
+          <span class="hud-chip" id="hud-glottis">GLOTTIS Rd 0.90 · F0 261.6 Hz</span>
+          <span class="hud-chip" id="hud-velum">VELUM CLOSED</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel B: Pro-Q 4 Formant Spectrum & LF Glottal Scope -->
+    <div class="glass-panel">
+      <div class="panel-head">
+        <div class="panel-title"><span class="dot purple"></span>Formant Spectrum (F1–F5 + Singer's) &amp; LF Scope</div>
+        <div class="panel-meta">
+          <span id="spectrum-hint">Drag F1 / F2 / F3 nodes</span>
+          <button class="icon-btn" id="btn-reset-formants" title="Reset Formant Offsets" style="height:20px;width:20px;font-size:9px;">↺</button>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="canvas-spectrum"></canvas>
+        <div class="hud-overlay">
+          <span class="hud-chip" id="hud-formants">F1 730 · F2 1090 · F3 2440 · F4 3400 · F5 4500 Hz</span>
+          <span class="hud-chip" id="hud-singer-f">SINGER'S F: +3.2 dB</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel C: Vowel Quadrant XY Morph Pad -->
+    <div class="glass-panel">
+      <div class="panel-head">
+        <div class="panel-title"><span class="dot emerald"></span>Vowel Quadrant XY Morph</div>
+        <div class="panel-meta">
+          <button class="pill-btn emerald active" id="btn-vowel-audition" style="height:20px;padding:0 6px;font-size:9px;">AUDITION</button>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="canvas-vowel"></canvas>
+        <div class="hud-overlay">
+          <span class="hud-chip" id="hud-vowel-xy">/a/ · Front 38% · Open 82%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <section class="main-workspace">
+    <!-- CENTER: PIANO ROLL + 9 PARAMETER LANES -->
+    <div class="editor-column">
+      <div class="glass-panel">
+        <div class="roll-toolbar">
+          <div class="transport-group">
+            <button class="pill-btn active" id="btn-play">▶ PLAY</button>
+            <button class="pill-btn active" id="btn-loop">⟳ LOOP</button>
+            <div class="bpm-box">
+              <span>BPM</span>
+              <input type="range" id="bpm-slider" min="60" max="176" value="112">
+              <span id="bpm-val">112</span>
+            </div>
+            <span class="hud-chip" id="playhead-readout" style="font:600 10px var(--font-mono);color:#93c5fd;">BAR 1.1</span>
+          </div>
+          <div class="preset-strip" id="preset-strip"></div>
+        </div>
+
+        <!-- Inline Note Lyric / Phoneme Timing Inspector -->
+        <div class="note-inspector">
+          <span style="color:#38bdf8;">NOTE:</span>
+          <span class="insp-field">Lyric <input type="text" id="insp-lyric" value="shine" style="width:68px;"></span>
+          <span class="insp-field">Phoneme
+            <select id="insp-phoneme">
+              <option value="ah">ah /a/</option>
+              <option value="eh">eh /e/</option>
+              <option value="ee">ee /i/</option>
+              <option value="ae">ae /æ/</option>
+              <option value="aw">aw /ɔ/</option>
+              <option value="oh">oh /o/</option>
+              <option value="oo">oo /u/</option>
+              <option value="uh">uh /ə/</option>
+              <option value="la">la /la/</option>
+              <option value="na">na /na/</option>
+              <option value="ma">ma /ma/</option>
+              <option value="sa">sa /sa/</option>
+              <option value="sha">sha /ʃa/</option>
+              <option value="ha">ha /ha/</option>
+              <option value="ta">ta /ta/</option>
+              <option value="ka">ka /ka/</option>
+              <option value="fa">fa /fa/</option>
+            </select>
+          </span>
+          <span class="insp-field">Cons. Timing <input type="range" id="insp-ph-dur" min="0.05" max="0.45" step="0.01" value="0.16"><span id="insp-ph-dur-val">16%</span></span>
+          <span class="insp-field">Strength <input type="range" id="insp-ph-str" min="0" max="1" step="0.02" value="0.72"><span id="insp-ph-str-val">72%</span></span>
+          <span style="margin-left:auto;color:var(--muted);font-size:9.5px;">Drag note/edge · Dbl-click empty to add · Del to remove</span>
+        </div>
+
+        <div class="pianoroll-wrap">
+          <canvas id="canvas-pianoroll"></canvas>
+        </div>
+      </div>
+
+      <!-- 9 SynthV Studio 2 Parameter Automation Lanes -->
+      <div class="glass-panel lanes-panel">
+        <div class="panel-head">
+          <div class="panel-title"><span class="dot amber"></span>SynthV 2 Parameter Automation Lanes (Cubic Spline)</div>
+          <div class="panel-meta">
+            <span id="lane-active-readout">Pitch Deviation · ±200 cents</span>
+            <button class="pill-btn" id="btn-lane-smooth" style="height:20px;padding:0 7px;font-size:9px;">SMOOTH</button>
+            <button class="pill-btn" id="btn-lane-reset" style="height:20px;padding:0 7px;font-size:9px;">RESET LANE</button>
+          </div>
+        </div>
+        <div class="lane-tabs" id="lane-tabs"></div>
+        <div class="lanes-canvas-wrap">
+          <canvas id="canvas-lanes"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR: VOICE PANEL, VOCAL MODES & CHANNEL FX -->
+    <aside class="sidebar-column">
+      <!-- 8 Vocal Modes -->
+      <div class="glass-panel">
+        <div class="panel-head">
+          <div class="panel-title"><span class="dot purple"></span>Vocal Modes (8) · P/T/P Weights</div>
+          <div class="panel-meta">
+            <button class="pill-btn" id="btn-reset-modes" style="height:20px;padding:0 6px;font-size:9px;">RESET</button>
+          </div>
+        </div>
+        <div class="sidebar-section-body">
+          <div class="vocal-modes-grid" id="vocal-modes-grid"></div>
+          <div class="mode-weights">
+            <div class="weight-row">
+              <span>PITCH WT</span>
+              <input type="range" id="mode-wt-pitch" min="0" max="150" value="100">
+              <span class="val" id="mode-wt-pitch-val">100%</span>
+            </div>
+            <div class="weight-row">
+              <span>TIMBRE WT</span>
+              <input type="range" id="mode-wt-timbre" min="0" max="150" value="100">
+              <span class="val" id="mode-wt-timbre-val">100%</span>
+            </div>
+            <div class="weight-row">
+              <span>PRONUNC. WT</span>
+              <input type="range" id="mode-wt-pron" min="0" max="150" value="100">
+              <span class="val" id="mode-wt-pron-val">100%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Base Vocal Parameter Knobs -->
+      <div class="glass-panel">
+        <div class="panel-head">
+          <div class="panel-title"><span class="dot"></span>Base Vocal Physics &amp; Choir</div>
+          <div class="panel-meta">Drag ↕ · Dbl-click ↺</div>
+        </div>
+        <div class="sidebar-section-body">
+          <div class="knobs-grid" id="knobs-grid"></div>
+        </div>
+      </div>
+
+      <!-- Vocal Channel FX Strip -->
+      <div class="glass-panel" style="flex:1;">
+        <div class="panel-head">
+          <div class="panel-title"><span class="dot emerald"></span>Vocal Channel FX Strip (.svp Mixer)</div>
+          <div class="panel-meta" id="fx-gr-readout">GR: 0.0 dB</div>
+        </div>
+        <div class="sidebar-section-body">
+          <div class="fx-grid">
+            <div class="room-xy-box">
+              <div class="fx-subhead"><span>Room XY</span><span id="room-xy-val">C · 35%</span></div>
+              <div class="room-xy-canvas-wrap">
+                <canvas id="canvas-room-xy"></canvas>
+              </div>
+            </div>
+            <div class="fx-controls">
+              <div class="fx-subblock">
+                <div class="fx-subhead"><span>3-Band Post-Room EQ</span><span>+Low Shelf</span></div>
+                <div class="fx-mini-row"><span>Low Shf</span><input type="range" id="fx-eq-low" min="-12" max="12" step="0.5" value="1"><span class="v" id="fx-eq-low-v">+1.0</span></div>
+                <div class="fx-mini-row"><span>Mid 1.8k</span><input type="range" id="fx-eq-mid" min="-12" max="12" step="0.5" value="1.5"><span class="v" id="fx-eq-mid-v">+1.5</span></div>
+                <div class="fx-mini-row"><span>Air 8.5k</span><input type="range" id="fx-eq-hi" min="-12" max="12" step="0.5" value="2.5"><span class="v" id="fx-eq-hi-v">+2.5</span></div>
+              </div>
+              <div class="fx-subblock">
+                <div class="fx-subhead"><span>Vocal Compressor</span><span>OPT-2A</span></div>
+                <div class="fx-mini-row"><span>Thresh</span><input type="range" id="fx-comp-th" min="-42" max="0" step="1" value="-18"><span class="v" id="fx-comp-th-v">-18dB</span></div>
+                <div class="fx-mini-row"><span>Ratio</span><input type="range" id="fx-comp-ra" min="1" max="12" step="0.5" value="3.5"><span class="v" id="fx-comp-ra-v">3.5:1</span></div>
+                <div class="gr-meter-bar"><div class="gr-meter-fill" id="gr-meter-fill"></div></div>
+              </div>
+              <div class="fx-subblock">
+                <div class="fx-subhead"><span>Studio Reverb</span><span>HALL</span></div>
+                <div class="fx-mini-row"><span>Pre-Dly</span><input type="range" id="fx-rev-pre" min="0" max="80" step="1" value="22"><span class="v" id="fx-rev-pre-v">22ms</span></div>
+                <div class="fx-mini-row"><span>Decay</span><input type="range" id="fx-rev-dec" min="0.4" max="5.5" step="0.1" value="2.1"><span class="v" id="fx-rev-dec-v">2.1s</span></div>
+                <div class="fx-mini-row"><span>Mix</span><input type="range" id="fx-rev-mix" min="0" max="100" step="1" value="26"><span class="v" id="fx-rev-mix-v">26%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ==================== BOTTOM PLAYABLE KEYBOARD ==================== -->
+  <footer class="keyboard-dock">
+    <div class="kbd-controls">
+      <div class="kbd-readout">
+        <span id="kbd-active-note">READY · CLICK KEYS OR PLAY</span>
+        <span id="kbd-key-hint" style="color:var(--muted);font-size:9px;">Keys: Z–M (Low) · Q–U (High)</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+        <button class="pill-btn" id="btn-oct-down" style="flex:1;height:22px;font-size:9.5px;">OCT −</button>
+        <span id="oct-display" style="font:700 10px var(--font-mono);color:#e2e8f0;min-width:44px;text-align:center;">C3–C5</span>
+        <button class="pill-btn" id="btn-oct-up" style="flex:1;height:22px;font-size:9.5px;">OCT +</button>
+      </div>
+      <div class="meter-stack">
+        <div class="meter-track"><div class="meter-fill" id="meter-l"></div></div>
+        <div class="meter-track"><div class="meter-fill" id="meter-r"></div></div>
+      </div>
+    </div>
+    <div class="piano-keys" id="piano-keys"></div>
+  </footer>
+
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ========================================================================
+     1. VOCAL PHYSICS DATA: 12 VOICES, VOWELS, PHONEMES, 8 MODES, 6 PRESETS
+     ======================================================================== */
+  const VOICES = [
+    { id: 'soprano_pop',   name: 'Soprano Pop',       tractCm: 14.4, range: 'C4–C6', baseOct: 4, fScale: 1.15, tension: 0.12, breath: 0.16, voicing: 0.94, gender: -0.22, toneShift: 0.6,  mouth: 0.66, vibRate: 5.6, vibDepth: 0.28, choir: 1, choirSep: 0.35, mode: 'Natural', singersF: 0.35 },
+    { id: 'alto_soul',     name: 'Alto Soul',         tractCm: 15.6, range: 'F3–F5', baseOct: 3, fScale: 1.04, tension: 0.18, breath: 0.22, voicing: 0.92, gender: -0.05, toneShift: -0.4, mouth: 0.72, vibRate: 5.2, vibDepth: 0.38, choir: 1, choirSep: 0.40, mode: 'Soft',    singersF: 0.30 },
+    { id: 'tenor_rock',    name: 'Tenor Rock',        tractCm: 17.0, range: 'C3–C5', baseOct: 3, fScale: 0.94, tension: 0.52, breath: 0.12, voicing: 0.96, gender: 0.24,  toneShift: 0.8,  mouth: 0.78, vibRate: 5.9, vibDepth: 0.25, choir: 1, choirSep: 0.35, mode: 'Power',   singersF: 0.55 },
+    { id: 'baritone_croon',name: 'Baritone Crooner',  tractCm: 18.2, range: 'A2–G4', baseOct: 3, fScale: 0.86, tension: 0.08, breath: 0.24, voicing: 0.93, gender: 0.46,  toneShift: -0.9, mouth: 0.62, vibRate: 5.0, vibDepth: 0.34, choir: 1, choirSep: 0.35, mode: 'Dark',    singersF: 0.40 },
+    { id: 'bass_choir',    name: 'Bass Choir',        tractCm: 19.6, range: 'E2–E4', baseOct: 2, fScale: 0.78, tension: 0.15, breath: 0.14, voicing: 0.96, gender: 0.68,  toneShift: -1.6, mouth: 0.68, vibRate: 4.8, vibDepth: 0.22, choir: 4, choirSep: 0.65, mode: 'Dark',    singersF: 0.45 },
+    { id: 'anime_soprano', name: 'Anime Soprano',     tractCm: 13.6, range: 'D4–E6', baseOct: 4, fScale: 1.24, tension: 0.20, breath: 0.14, voicing: 0.96, gender: -0.42, toneShift: 1.4,  mouth: 0.64, vibRate: 6.1, vibDepth: 0.22, choir: 1, choirSep: 0.30, mode: 'Bright',  singersF: 0.30 },
+    { id: 'opera_diva',    name: 'Opera Diva',        tractCm: 15.0, range: 'C4–D6', baseOct: 4, fScale: 1.10, tension: 0.38, breath: 0.08, voicing: 0.98, gender: -0.14, toneShift: 0.4,  mouth: 0.88, vibRate: 6.2, vibDepth: 0.62, choir: 1, choirSep: 0.30, mode: 'Opera',   singersF: 0.95 },
+    { id: 'whisper_asmr',  name: 'Whisper ASMR',      tractCm: 15.2, range: 'Unvoiced', baseOct: 4, fScale: 1.08, tension: -0.45, breath: 0.88, voicing: 0.22, gender: -0.10, toneShift: 0.8, mouth: 0.48, vibRate: 4.4, vibDepth: 0.08, choir: 1, choirSep: 0.25, mode: 'Airy',    singersF: 0.10 },
+    { id: 'choir_ensemble',name: 'Choir Ensemble',    tractCm: 17.2, range: '6-Voice SATB', baseOct: 3, fScale: 0.96, tension: 0.05, breath: 0.20, voicing: 0.94, gender: 0.08, toneShift: -0.2, mouth: 0.74, vibRate: 5.3, vibDepth: 0.32, choir: 6, choirSep: 0.82, mode: 'Soft',    singersF: 0.60 },
+    { id: 'rap_chant',     name: 'Rap / Chant',       tractCm: 17.4, range: 'Rhythmic', baseOct: 3, fScale: 0.92, tension: 0.42, breath: 0.18, voicing: 0.90, gender: 0.30, toneShift: 0.2, mouth: 0.60, vibRate: 4.6, vibDepth: 0.06, choir: 1, choirSep: 0.30, mode: 'Power',   singersF: 0.45 },
+    { id: 'falsetto_eth',  name: 'Falsetto Ethereal', tractCm: 15.4, range: 'A3–A5', baseOct: 4, fScale: 1.08, tension: -0.32, breath: 0.56, voicing: 0.78, gender: -0.18, toneShift: 0.9, mouth: 0.56, vibRate: 5.4, vibDepth: 0.44, choir: 2, choirSep: 0.62, mode: 'Airy',    singersF: 0.25 },
+    { id: 'chimera_hybrid',name: 'Chimera Hybrid',    tractCm: 16.2, range: 'Morphic', baseOct: 3, fScale: 1.02, tension: 0.34, breath: 0.26, voicing: 0.92, gender: 0.0,  toneShift: 0.5,  mouth: 0.76, vibRate: 5.7, vibDepth: 0.40, choir: 3, choirSep: 0.74, mode: 'Growl',   singersF: 0.72 }
+  ];
+
+  // Vowel space: x = front(0)..back(1), y = close(0)..open(1), formants in Hz (neutral male-female mid reference)
+  const VOWELS = {
+    ee: { ipa: '/i/', label: 'ee', x: 0.14, y: 0.14, f: [290, 2290, 3010, 3600, 4600], q: [10, 14, 15, 12, 10], lipRound: 0.12 },
+    eh: { ipa: '/e/', label: 'eh', x: 0.22, y: 0.44, f: [530, 1840, 2550, 3450, 4450], q: [9, 12, 13, 11, 10], lipRound: 0.18 },
+    ae: { ipa: '/æ/', label: 'ae', x: 0.28, y: 0.78, f: [660, 1720, 2410, 3400, 4400], q: [8, 11, 12, 11, 9],  lipRound: 0.15 },
+    ah: { ipa: '/a/', label: 'ah', x: 0.54, y: 0.88, f: [730, 1090, 2440, 3400, 4500], q: [8, 10, 13, 12, 10], lipRound: 0.24 },
+    aw: { ipa: '/ɔ/', label: 'aw', x: 0.82, y: 0.68, f: [570, 840,  2410, 3320, 4380], q: [9, 11, 13, 12, 10], lipRound: 0.58 },
+    oh: { ipa: '/o/', label: 'oh', x: 0.86, y: 0.40, f: [450, 800,  2500, 3300, 4350], q: [10, 12, 14, 12, 10], lipRound: 0.78 },
+    oo: { ipa: '/u/', label: 'oo', x: 0.88, y: 0.15, f: [310, 870,  2240, 3250, 4300], q: [11, 13, 14, 12, 10], lipRound: 0.94 },
+    uh: { ipa: '/ə/', label: 'uh', x: 0.52, y: 0.48, f: [500, 1480, 2480, 3420, 4460], q: [9, 11, 13, 11, 10], lipRound: 0.35 }
+  };
+
+  const PHONEMES = {
+    ah:  { vowel: 'ah', cons: null, nasal: 0 },
+    eh:  { vowel: 'eh', cons: null, nasal: 0 },
+    ee:  { vowel: 'ee', cons: null, nasal: 0 },
+    ae:  { vowel: 'ae', cons: null, nasal: 0 },
+    aw:  { vowel: 'aw', cons: null, nasal: 0 },
+    oh:  { vowel: 'oh', cons: null, nasal: 0 },
+    oo:  { vowel: 'oo', cons: null, nasal: 0 },
+    uh:  { vowel: 'uh', cons: null, nasal: 0 },
+    la:  { vowel: 'ah', cons: { type: 'liquid', freq: 1400, q: 2.2, gain: 0.14 }, nasal: 0.15 },
+    na:  { vowel: 'ah', cons: { type: 'nasal',  freq: 280,  q: 4.0, gain: 0.22 }, nasal: 0.85 },
+    ma:  { vowel: 'ah', cons: { type: 'nasal',  freq: 250,  q: 4.2, gain: 0.24 }, nasal: 0.90 },
+    sa:  { vowel: 'ah', cons: { type: 'fric',   freq: 6400, q: 2.4, gain: 0.42 }, nasal: 0 },
+    sha: { vowel: 'ah', cons: { type: 'fric',   freq: 3200, q: 2.0, gain: 0.40 }, nasal: 0 },
+    ha:  { vowel: 'ah', cons: { type: 'asp',    freq: 1800, q: 1.0, gain: 0.36 }, nasal: 0 },
+    ta:  { vowel: 'ah', cons: { type: 'plos',   freq: 4200, q: 1.8, gain: 0.46 }, nasal: 0 },
+    ka:  { vowel: 'ah', cons: { type: 'plos',   freq: 2400, q: 2.0, gain: 0.44 }, nasal: 0 },
+    fa:  { vowel: 'ah', cons: { type: 'fric',   freq: 5200, q: 1.3, gain: 0.30 }, nasal: 0 }
+  };
+
+  const VOCAL_MODES = [
+    { id: 'Natural', tension: 0.0,   breath: 0.0,   bright: 0.0,   opera: 0.0,  growl: 0.0,  vib: 0.0,   pron: 0.0  },
+    { id: 'Power',   tension: 0.38,  breath: -0.10, bright: 0.22,  opera: 0.25, growl: 0.14, vib: 0.12,  pron: 0.24 },
+    { id: 'Soft',    tension: -0.28, breath: 0.22,  bright: -0.14, opera: 0.0,  growl: 0.0,  vib: -0.08, pron: -0.18 },
+    { id: 'Bright',  tension: 0.14,  breath: 0.04,  bright: 0.45,  opera: 0.12, growl: 0.0,  vib: 0.06,  pron: 0.28 },
+    { id: 'Airy',    tension: -0.34, breath: 0.48,  bright: 0.12,  opera: 0.0,  growl: 0.0,  vib: 0.04,  pron: -0.14 },
+    { id: 'Dark',    tension: -0.06, breath: -0.04, bright: -0.40, opera: 0.15, growl: 0.0,  vib: 0.08,  pron: -0.10 },
+    { id: 'Opera',   tension: 0.26,  breath: -0.14, bright: 0.18,  opera: 0.72, growl: 0.0,  vib: 0.42,  pron: 0.16 },
+    { id: 'Growl',   tension: 0.56,  breath: 0.10,  bright: 0.24,  opera: 0.05, growl: 0.65, vib: 0.08,  pron: 0.30 }
+  ];
+
+  const LANE_DEFS = [
+    { id: 'pitchDev',  name: 'Pitch Deviation', unit: 'c',  min: -200, max: 200, def: 0,   color: '#38bdf8' },
+    { id: 'vibEnv',    name: 'Vibrato Env',     unit: '%',  min: 0,    max: 200, def: 100, color: '#a855f7' },
+    { id: 'loudness',  name: 'Loudness',        unit: 'dB', min: -12,  max: 12,  def: 0,   color: '#10b981' },
+    { id: 'tension',   name: 'Tension',         unit: '%',  min: -100, max: 100, def: 0,   color: '#f59e0b' },
+    { id: 'breath',    name: 'Breathiness',     unit: '%',  min: -100, max: 100, def: 0,   color: '#67e8f9' },
+    { id: 'voicing',   name: 'Voicing',         unit: '%',  min: 0,    max: 100, def: 100, color: '#3b82f6' },
+    { id: 'gender',    name: 'Gender',          unit: '%',  min: -100, max: 100, def: 0,   color: '#f43f5e' },
+    { id: 'toneShift', name: 'Tone Shift',      unit: 'st', min: -6,   max: 6,   def: 0,   color: '#ec4899' },
+    { id: 'mouth',     name: 'Mouth Opening',   unit: '%',  min: 0,    max: 100, def: 68,  color: '#fbbf24' }
+  ];
+
+  const KNOB_DEFS = [
+    { id: 'loudness',  label: 'Loudness',  min: -12, max: 12,  step: 0.5, unit: 'dB', color: '#10b981' },
+    { id: 'tension',   label: 'Tension',   min: -1,  max: 1,   step: 0.02,unit: '%',  color: '#f59e0b', pct: true },
+    { id: 'breath',    label: 'Breath',    min: 0,   max: 1,   step: 0.02,unit: '%',  color: '#38bdf8', pct: true },
+    { id: 'voicing',   label: 'Voicing',   min: 0,   max: 1,   step: 0.02,unit: '%',  color: '#3b82f6', pct: true },
+    { id: 'gender',    label: 'Gender',    min: -1,  max: 1,   step: 0.02,unit: '%',  color: '#f43f5e', pct: true },
+    { id: 'toneShift', label: 'Tone Shft', min: -6,  max: 6,   step: 0.1, unit: 'st', color: '#a855f7' },
+    { id: 'mouth',     label: 'Mouth Opn', min: 0,   max: 1,   step: 0.02,unit: '%',  color: '#fbbf24', pct: true },
+    { id: 'vibRate',   label: 'Vib Rate',  min: 2.5, max: 8.5, step: 0.1, unit: 'Hz', color: '#c084fc' },
+    { id: 'vibDepth',  label: 'Vib Depth', min: 0,   max: 1,   step: 0.02,unit: '%',  color: '#a855f7', pct: true },
+    { id: 'choir',     label: 'Choir Vc',  min: 1,   max: 8,   step: 1,   unit: 'v',  color: '#38bdf8', int: true },
+    { id: 'choirSep',  label: 'Choir Sep', min: 0,   max: 1,   step: 0.02,unit: '%',  color: '#10b981', pct: true }
+  ];
+
+  const PHRASE_PRESETS = [
+    {
+      name: 'Pop Chorus Hook', bpm: 118, mode: 'sing', voice: 'soprano_pop',
+      notes: [
+        { start: 0.0, dur: 1.5, midi: 64, lyric: 'shine', phoneme: 'sha', phDur: 0.18, phStr: 0.75 },
+        { start: 1.5, dur: 1.0, midi: 67, lyric: 'bright', phoneme: 'ah', phDur: 0.14, phStr: 0.65 },
+        { start: 2.5, dur: 1.0, midi: 69, lyric: 'in', phoneme: 'ee', phDur: 0.12, phStr: 0.50 },
+        { start: 3.5, dur: 0.5, midi: 67, lyric: 'the', phoneme: 'uh', phDur: 0.15, phStr: 0.60 },
+        { start: 4.0, dur: 2.0, midi: 71, lyric: 'night', phoneme: 'na', phDur: 0.20, phStr: 0.70 },
+        { start: 6.0, dur: 1.0, midi: 69, lyric: 'oh', phoneme: 'oh', phDur: 0.10, phStr: 0.50 },
+        { start: 7.0, dur: 1.0, midi: 67, lyric: 'ah', phoneme: 'ah', phDur: 0.10, phStr: 0.55 }
+      ]
+    },
+    {
+      name: 'Neo-Soul Melisma', bpm: 88, mode: 'sing', voice: 'alto_soul',
+      notes: [
+        { start: 0.0, dur: 1.25, midi: 57, lyric: 'feel', phoneme: 'fa', phDur: 0.18, phStr: 0.68 },
+        { start: 1.25,dur: 0.75, midi: 60, lyric: 'my', phoneme: 'ma', phDur: 0.20, phStr: 0.65 },
+        { start: 2.0, dur: 1.0,  midi: 62, lyric: 'soul', phoneme: 'sa', phDur: 0.18, phStr: 0.60 },
+        { start: 3.0, dur: 0.5,  midi: 64, lyric: 'oo', phoneme: 'oo', phDur: 0.10, phStr: 0.45 },
+        { start: 3.5, dur: 0.5,  midi: 62, lyric: 'oh', phoneme: 'oh', phDur: 0.10, phStr: 0.45 },
+        { start: 4.0, dur: 0.75, midi: 60, lyric: 'eh', phoneme: 'eh', phDur: 0.10, phStr: 0.45 },
+        { start: 4.75,dur: 1.25, midi: 57, lyric: 'ah', phoneme: 'ah', phDur: 0.10, phStr: 0.50 },
+        { start: 6.0, dur: 2.0,  midi: 55, lyric: 'yeah', phoneme: 'ae', phDur: 0.12, phStr: 0.55 }
+      ]
+    },
+    {
+      name: 'Opera Aria', bpm: 78, mode: 'sing', voice: 'opera_diva',
+      notes: [
+        { start: 0.0, dur: 1.5, midi: 65, lyric: 'la', phoneme: 'la', phDur: 0.16, phStr: 0.65 },
+        { start: 1.5, dur: 1.5, midi: 69, lyric: 'lu', phoneme: 'oo', phDur: 0.14, phStr: 0.60 },
+        { start: 3.0, dur: 1.0, midi: 72, lyric: 'na', phoneme: 'na', phDur: 0.18, phStr: 0.70 },
+        { start: 4.0, dur: 1.0, midi: 74, lyric: 'a',  phoneme: 'ah', phDur: 0.10, phStr: 0.50 },
+        { start: 5.0, dur: 1.0, midi: 72, lyric: 'mo', phoneme: 'ma', phDur: 0.18, phStr: 0.65 },
+        { start: 6.0, dur: 2.0, midi: 69, lyric: 're', phoneme: 'eh', phDur: 0.14, phStr: 0.60 }
+      ]
+    },
+    {
+      name: 'Cathedral Choir Pad', bpm: 72, mode: 'sing', voice: 'choir_ensemble',
+      notes: [
+        { start: 0.0, dur: 2.0, midi: 55, lyric: 'ah', phoneme: 'ah', phDur: 0.10, phStr: 0.40 },
+        { start: 2.0, dur: 2.0, midi: 59, lyric: 'oh', phoneme: 'oh', phDur: 0.10, phStr: 0.40 },
+        { start: 4.0, dur: 2.0, midi: 62, lyric: 'oo', phoneme: 'oo', phDur: 0.10, phStr: 0.40 },
+        { start: 6.0, dur: 2.0, midi: 60, lyric: 'ee', phoneme: 'ee', phDur: 0.10, phStr: 0.40 }
+      ]
+    },
+    {
+      name: 'Rap Cadence', bpm: 96, mode: 'rap', voice: 'rap_chant',
+      notes: [
+        { start: 0.0,  dur: 0.5, midi: 52, lyric: 'check', phoneme: 'ta', phDur: 0.24, phStr: 0.90 },
+        { start: 0.5,  dur: 0.5, midi: 52, lyric: 'the',   phoneme: 'uh', phDur: 0.18, phStr: 0.70 },
+        { start: 1.0,  dur: 0.75,midi: 55, lyric: 'flow',  phoneme: 'fa', phDur: 0.22, phStr: 0.85 },
+        { start: 2.0,  dur: 0.5, midi: 52, lyric: 'hit',   phoneme: 'ha', phDur: 0.24, phStr: 0.88 },
+        { start: 2.5,  dur: 0.5, midi: 50, lyric: 'the',   phoneme: 'uh', phDur: 0.18, phStr: 0.70 },
+        { start: 3.0,  dur: 1.0, midi: 55, lyric: 'beat',  phoneme: 'ee', phDur: 0.20, phStr: 0.85 },
+        { start: 4.0,  dur: 0.75,midi: 57, lyric: 'stay',  phoneme: 'sa', phDur: 0.26, phStr: 0.92 },
+        { start: 4.75, dur: 0.75,midi: 55, lyric: 'sharp', phoneme: 'sha',phDur: 0.26, phStr: 0.92 },
+        { start: 5.75, dur: 0.75,midi: 52, lyric: 'keep',  phoneme: 'ka', phDur: 0.24, phStr: 0.90 },
+        { start: 6.5,  dur: 1.25,midi: 50, lyric: 'glow',  phoneme: 'oh', phDur: 0.20, phStr: 0.80 }
+      ]
+    },
+    {
+      name: 'Chromatic Vocalize', bpm: 124, mode: 'sing', voice: 'anime_soprano',
+      notes: [
+        { start: 0.0, dur: 1.0, midi: 60, lyric: 'ma', phoneme: 'ma', phDur: 0.18, phStr: 0.70 },
+        { start: 1.0, dur: 1.0, midi: 62, lyric: 'me', phoneme: 'eh', phDur: 0.16, phStr: 0.68 },
+        { start: 2.0, dur: 1.0, midi: 64, lyric: 'mi', phoneme: 'ee', phDur: 0.16, phStr: 0.68 },
+        { start: 3.0, dur: 1.0, midi: 65, lyric: 'mo', phoneme: 'oh', phDur: 0.16, phStr: 0.68 },
+        { start: 4.0, dur: 1.0, midi: 67, lyric: 'mu', phoneme: 'oo', phDur: 0.16, phStr: 0.68 },
+        { start: 5.0, dur: 1.0, midi: 69, lyric: 'la', phoneme: 'la', phDur: 0.16, phStr: 0.70 },
+        { start: 6.0, dur: 2.0, midi: 72, lyric: 'ah', phoneme: 'ah', phDur: 0.12, phStr: 0.60 }
+      ]
+    }
+  ];
+
+  /* ========================================================================
+     2. CENTRAL WORKSTATION STATE & DETERMINISTIC RETAKE PRNG
+     ======================================================================== */
+  function hashSeed(seed, idx) {
+    let x = ((seed * 374761393) ^ (idx * 668265263)) >>> 0;
+    x = Math.imul(x ^ (x >>> 13), 1274126177) >>> 0;
+    return ((x ^ (x >>> 16)) >>> 0) / 4294967295;
+  }
+
+  function createDefaultLanes() {
+    const lanes = {};
+    for (const l of LANE_DEFS) {
+      // 17 points across 8 beats (every 0.5 beat)
+      lanes[l.id] = Array.from({ length: 17 }, (_, i) => ({
+        beat: i * 0.5,
+        val: l.def
+      }));
+    }
+    // Give Pitch Deviation & Vibrato Env a subtle expressive musical arc by default
+    lanes.pitchDev[2].val = 18;
+    lanes.pitchDev[5].val = -14;
+    lanes.pitchDev[9].val = 24;
+    lanes.pitchDev[13].val = -12;
+    lanes.vibEnv[0].val = 65;
+    lanes.vibEnv[4].val = 125;
+    lanes.vibEnv[10].val = 145;
+    lanes.vibEnv[14].val = 130;
+    return lanes;
+  }
+
+  const state = {
+    voiceIdx: 0,
+    singMode: 'sing', // 'sing' | 'rap'
+    seeds: { dur: 1, pit: 1, tim: 1 },
+    abSlot: 'A',
+    abStore: { A: null, B: null },
+
+    // Base Vocal Physics Parameters
+    params: {
+      loudness: 0,
+      tension: 0.12,
+      breath: 0.16,
+      voicing: 0.94,
+      gender: -0.22,
+      toneShift: 0.6,
+      mouth: 0.66,
+      vibRate: 5.6,
+      vibDepth: 0.28,
+      choir: 1,
+      choirSep: 0.35
+    },
+
+    // Active Vocal Mode & per-mode Pitch / Timbre / Pronunciation weights (0..1.5)
+    selectedMode: 'Natural',
+    modeWeights: Object.fromEntries(VOCAL_MODES.map(m => [
+      m.id,
+      { pitch: m.id === 'Natural' ? 1.0 : 0.0, timbre: m.id === 'Natural' ? 1.0 : 0.0, pron: m.id === 'Natural' ? 1.0 : 0.0 }
+    ])),
+
+    // Vowel Pad XY & Manual Formant Offsets (Hz)
+    vowelXY: { x: VOWELS.ah.x, y: VOWELS.ah.y },
+    vowelAudition: true,
+    formantOffsets: [0, 0, 0], // F1, F2, F3 manual drag offsets
+    currentPhoneme: 'ah',
+    currentNasal: 0,
+
+    // Channel FX Strip
+    fx: {
+      roomX: 0.0,  // -1..1
+      roomY: 0.35, // 0..1 (distance)
+      eqLow: 1.0,
+      eqMid: 1.5,
+      eqHi: 2.5,
+      compTh: -18,
+      compRa: 3.5,
+      revPre: 22,
+      revDec: 2.1,
+      revMix: 26
+    },
+
+    // Piano Roll & Transport
+    presetIdx: 0,
+    bpm: 118,
+    loop: true,
+    playing: false,
+    playheadBeat: 0,
+    totalBeats: 8,
+    notes: [],
+    selectedNoteIdx: 0,
+
+    // 9 Parameter Automation Lanes
+    activeLane: 'pitchDev',
+    lanes: createDefaultLanes(),
+
+    // Keyboard & Live Synth Readout
+    kbdOctave: 3,
+    activeMidiNotes: new Set(),
+    livePitchHz: 261.63,
+    liveActivity: 0,
+    liveConsonantBurst: 0,
+    liveFormants: [730, 1090, 2440, 3400, 4500],
+    liveSingerBoostDb: 3.2
+  };
+
+  function cloneSnapshot() {
+    return JSON.parse(JSON.stringify({
+      voiceIdx: state.voiceIdx,
+      singMode: state.singMode,
+      params: state.params,
+      selectedMode: state.selectedMode,
+      modeWeights: state.modeWeights,
+      vowelXY: state.vowelXY,
+      formantOffsets: state.formantOffsets,
+      fx: state.fx
+    }));
+  }
+
+  function applySnapshot(snap) {
+    if (!snap) return;
+    state.voiceIdx = snap.voiceIdx;
+    state.singMode = snap.singMode;
+    Object.assign(state.params, snap.params);
+    state.selectedMode = snap.selectedMode;
+    state.modeWeights = JSON.parse(JSON.stringify(snap.modeWeights));
+    Object.assign(state.vowelXY, snap.vowelXY);
+    state.formantOffsets = [...snap.formantOffsets];
+    Object.assign(state.fx, snap.fx);
+    syncAllUI();
+    engine.updateFX();
+  }
+
+  /* ========================================================================
+     3. ACOUSTIC FORMANT & PARAMETER COMPUTATION
+     ======================================================================== */
+  function midiToHz(midi) {
+    return 440 * Math.pow(2, (midi - 69) / 12);
+  }
+
+  function midiToName(midi) {
+    const names = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+    return names[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1);
+  }
+
+  function sampleLane(laneId, beat) {
+    const pts = state.lanes[laneId];
+    if (!pts || !pts.length) return 0;
+    const b = Math.max(0, Math.min(state.totalBeats, beat));
+    const idx = Math.min(pts.length - 2, Math.floor(b / 0.5));
+    const t = (b - pts[idx].beat) / 0.5;
+    // Catmull-Rom cubic spline interpolation
+    const p0 = pts[Math.max(0, idx - 1)].val;
+    const p1 = pts[idx].val;
+    const p2 = pts[Math.min(pts.length - 1, idx + 1)].val;
+    const p3 = pts[Math.min(pts.length - 1, idx + 2)].val;
+    const t2 = t * t, t3 = t2 * t;
+    const v = 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
+    const def = LANE_DEFS.find(l => l.id === laneId);
+    return def ? Math.max(def.min, Math.min(def.max, v)) : v;
+  }
+
+  function getBlendedModeEffects() {
+    let tension = 0, breath = 0, bright = 0, opera = 0, growl = 0, vib = 0, pron = 0;
+    for (const m of VOCAL_MODES) {
+      const w = state.modeWeights[m.id];
+      if (!w) continue;
+      tension += m.tension * w.timbre;
+      breath  += m.breath  * w.timbre;
+      bright  += m.bright  * w.timbre;
+      opera   += m.opera   * w.timbre;
+      growl   += m.growl   * w.timbre;
+      vib     += m.vib     * w.pitch;
+      pron    += m.pron    * w.pron;
+    }
+    return { tension, breath, bright, opera, growl, vib, pron };
+  }
+
+  function getEffectiveParams(beat = null) {
+    const m = getBlendedModeEffects();
+    const p = { ...state.params };
+    let pitchDevCents = 0;
+    let vibEnvScale = 1.0;
+
+    if (beat !== null) {
+      pitchDevCents = sampleLane('pitchDev', beat);
+      vibEnvScale = sampleLane('vibEnv', beat) / 100;
+      p.loudness += sampleLane('loudness', beat);
+      p.tension  += sampleLane('tension', beat) / 100;
+      p.breath   += sampleLane('breath', beat) / 100;
+      p.voicing  *= sampleLane('voicing', beat) / 100;
+      p.gender   += sampleLane('gender', beat) / 100;
+      p.toneShift += sampleLane('toneShift', beat);
+      p.mouth    = (p.mouth * 0.45) + (sampleLane('mouth', beat) / 100) * 0.55;
+    }
+
+    p.tension = Math.max(-1, Math.min(1, p.tension + m.tension * 0.65));
+    p.breath  = Math.max(0,  Math.min(1, p.breath + m.breath * 0.55));
+    p.voicing = Math.max(0.05, Math.min(1, p.voicing));
+    p.gender  = Math.max(-1, Math.min(1, p.gender));
+    p.mouth   = Math.max(0.05, Math.min(1, p.mouth));
+    p.vibDepth = Math.max(0, Math.min(1.5, (p.vibDepth + m.vib * 0.45) * vibEnvScale));
+    if (state.singMode === 'rap') {
+      p.vibDepth *= 0.18;
+      p.tension = Math.min(1, p.tension + 0.18);
+    }
+
+    return { ...p, pitchDevCents, bright: m.bright, opera: m.opera, growl: m.growl, pron: m.pron };
+  }
+
+  function computeFormantsFromXY(x, y, eff) {
+    // Inverse-distance weighted interpolation across the 8 cardinal vowels
+    let wSum = 0;
+    const f = [0, 0, 0, 0, 0];
+    const q = [0, 0, 0, 0, 0];
+    let lipRound = 0;
+    let nearest = VOWELS.ah, minDist = 999;
+
+    for (const key of Object.keys(VOWELS)) {
+      const v = VOWELS[key];
+      const d2 = (x - v.x) ** 2 + (y - v.y) ** 2;
+      if (d2 < minDist) { minDist = d2; nearest = v; }
+      const w = 1 / (d2 + 0.022);
+      wSum += w;
+      for (let i = 0; i < 5; i++) {
+        f[i] += v.f[i] * w;
+        q[i] += v.q[i] * w;
+      }
+      lipRound += v.lipRound * w;
+    }
+    for (let i = 0; i < 5; i++) { f[i] /= wSum; q[i] /= wSum; }
+    lipRound /= wSum;
+
+    const voice = VOICES[state.voiceIdx];
+    // Vocal tract length scales inversely with formant frequencies
+    const genderScale = Math.pow(2, -eff.gender * 0.28);
+    const toneScale = Math.pow(2, eff.toneShift / 24);
+    const brightScale = 1 + eff.bright * 0.10;
+    const mouthF1 = 0.78 + eff.mouth * 0.42; // Mouth opening strongly lifts F1
+    const totalScale = voice.fScale * genderScale * toneScale;
+
+    const outF = [
+      Math.max(180, Math.min(1250, f[0] * totalScale * mouthF1 + state.formantOffsets[0])),
+      Math.max(550, Math.min(3100, f[1] * totalScale * (0.94 + eff.mouth * 0.12) * brightScale + state.formantOffsets[1])),
+      Math.max(1600, Math.min(4100, f[2] * totalScale * brightScale + state.formantOffsets[2])),
+      Math.max(2500, Math.min(4900, f[3] * totalScale)),
+      Math.max(3300, Math.min(6200, f[4] * totalScale))
+    ];
+
+    const singersBoost = (voice.singersF * 0.65 + eff.opera * 0.85) * 9.5; // dB
+    const tractCm = +(voice.tractCm * (1 + eff.gender * 0.18)).toFixed(1);
+    return { f: outF, q, lipRound, nearest, singersBoost, tractCm };
+  }
+
+  /* ========================================================================
+     4. REAL-TIME WEBAUDIO PHYSICAL VOCAL ENGINE (ZERO DEPENDENCIES)
+     ======================================================================== */
+  class ChimeraVocalEngine {
+    constructor() {
+      this.ctx = null;
+      this.masterIn = null;
+      this.panner = null;
+      this.eqLow = null;
+      this.eqMid = null;
+      this.eqHi = null;
+      this.comp = null;
+      this.revPre = null;
+      this.revConv = null;
+      this.revWet = null;
+      this.dryGain = null;
+      this.masterLim = null;
+      this.analyser = null;
+      this.analyserL = null;
+      this.analyserR = null;
+      this.noiseBuf = null;
+      this.voices = new Map(); // id -> voice bundle
+      this.waveCache = new Map();
+      this.lastRevDec = -1;
+    }
+
+    init() {
+      if (this.ctx) {
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+        return;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC();
+      this.ctx = ctx;
+
+      // White noise buffer (2s) for aspiration + fricatives/plosives
+      const len = ctx.sampleRate * 2;
+      this.noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = this.noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+
+      this.masterIn = ctx.createGain();
+      this.masterIn.gain.value = 0.88;
+
+      this.panner = ctx.createStereoPanner();
+
+      // 3-Band Post-Room EQ + Low Shelf
+      this.eqLow = ctx.createBiquadFilter();
+      this.eqLow.type = 'lowshelf';
+      this.eqLow.frequency.value = 210;
+
+      this.eqMid = ctx.createBiquadFilter();
+      this.eqMid.type = 'peaking';
+      this.eqMid.frequency.value = 1850;
+      this.eqMid.Q.value = 1.1;
+
+      this.eqHi = ctx.createBiquadFilter();
+      this.eqHi.type = 'highshelf';
+      this.eqHi.frequency.value = 8200;
+
+      // Vocal Compressor
+      this.comp = ctx.createDynamicsCompressor();
+      this.comp.attack.value = 0.008;
+      this.comp.release.value = 0.14;
+      this.comp.knee.value = 12;
+
+      // Studio Reverb (Pre-Delay + Stereo Algorithmic Convolver)
+      this.dryGain = ctx.createGain();
+      this.revPre = ctx.createDelay(0.2);
+      this.revConv = ctx.createConvolver();
+      this.revWet = ctx.createGain();
+
+      // Safety Limiter + Analysers
+      this.masterLim = ctx.createDynamicsCompressor();
+      this.masterLim.threshold.value = -1.5;
+      this.masterLim.ratio.value = 18;
+      this.masterLim.attack.value = 0.002;
+      this.masterLim.release.value = 0.08;
+
+      this.analyser = ctx.createAnalyser();
+      this.analyser.fftSize = 2048;
+      this.analyser.smoothingTimeConstant = 0.78;
+
+      const splitter = ctx.createChannelSplitter(2);
+      this.analyserL = ctx.createAnalyser();
+      this.analyserR = ctx.createAnalyser();
+      this.analyserL.fftSize = 256;
+      this.analyserR.fftSize = 256;
+
+      // Wire FX chain
+      this.masterIn.connect(this.panner);
+      this.panner.connect(this.eqLow);
+      this.eqLow.connect(this.eqMid);
+      this.eqMid.connect(this.eqHi);
+      this.eqHi.connect(this.comp);
+
+      this.comp.connect(this.dryGain);
+      this.dryGain.connect(this.masterLim);
+
+      this.comp.connect(this.revPre);
+      this.revPre.connect(this.revConv);
+      this.revConv.connect(this.revWet);
+      this.revWet.connect(this.masterLim);
+
+      this.masterLim.connect(this.analyser);
+      this.masterLim.connect(splitter);
+      splitter.connect(this.analyserL, 0);
+      splitter.connect(this.analyserR, 1);
+      this.analyser.connect(ctx.destination);
+
+      this.updateFX();
+    }
+
+    buildReverbIR(decaySec) {
+      const ctx = this.ctx;
+      const sr = ctx.sampleRate;
+      const length = Math.max(sr * 0.4, Math.floor(sr * decaySec));
+      const buf = ctx.createBuffer(2, length, sr);
+      for (let ch = 0; ch < 2; ch++) {
+        const out = buf.getChannelData(ch);
+        let lp = 0;
+        for (let i = 0; i < length; i++) {
+          const t = i / length;
+          const env = Math.pow(1 - t, 2.3) * (i < sr * 0.03 ? (i / (sr * 0.03)) : 1);
+          const n = (Math.random() * 2 - 1) * env;
+          // Gentle high-frequency damping as tail decays
+          const damp = 0.35 + 0.55 * (1 - t);
+          lp = lp * (1 - damp) + n * damp;
+          out[i] = lp * 0.75;
+        }
+      }
+      this.revConv.buffer = buf;
+    }
+
+    updateFX() {
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const fx = state.fx;
+      this.panner.pan.setTargetAtTime(fx.roomX * 0.85, now, 0.03);
+      this.eqLow.gain.setTargetAtTime(fx.eqLow, now, 0.03);
+      this.eqMid.gain.setTargetAtTime(fx.eqMid, now, 0.03);
+      this.eqHi.gain.setTargetAtTime(fx.eqHi, now, 0.03);
+      this.comp.threshold.setTargetAtTime(fx.compTh, now, 0.03);
+      this.comp.ratio.setTargetAtTime(fx.compRa, now, 0.03);
+      this.revPre.delayTime.setTargetAtTime(fx.revPre / 1000, now, 0.03);
+
+      const roomWetBoost = fx.roomY * 0.25;
+      const wet = Math.min(0.92, (fx.revMix / 100) + roomWetBoost);
+      this.revWet.gain.setTargetAtTime(wet * 0.85, now, 0.04);
+      this.dryGain.gain.setTargetAtTime(1 - fx.roomY * 0.28, now, 0.04);
+
+      if (Math.abs(fx.revDec - this.lastRevDec) > 0.08) {
+        this.lastRevDec = fx.revDec;
+        this.buildReverbIR(fx.revDec);
+      }
+    }
+
+    // Generate LF-model glottal PeriodicWave based on tension & growl
+    getGlottalWave(tension, growl) {
+      const key = `${Math.round(tension * 10)}_${Math.round(growl * 10)}`;
+      if (this.waveCache.has(key)) return this.waveCache.get(key);
+      const N = 48;
+      const real = new Float32Array(N);
+      const imag = new Float32Array(N);
+      // Spectral slope: soft/airy rolls off fast (~1/n^2.1), tense/power stays rich (~1/n^1.15)
+      const slope = 1.68 - tension * 0.48 - growl * 0.16;
+      for (let n = 1; n < N; n++) {
+        let amp = 1 / Math.pow(n, slope);
+        // Subtle glottal open-quotient spectral dip & growl odd-harmonic edge
+        if (growl > 0.1 && n % 2 === 1) amp *= (1 + growl * 0.35);
+        imag[n] = -amp;
+        real[n] = amp * 0.14 * Math.sin(n * 0.6);
+      }
+      const wave = this.ctx.createPeriodicWave(real, imag, { disableNormalization: false });
+      this.waveCache.set(key, wave);
+      return wave;
+    }
+
+    triggerConsonant(phonemeKey, strength, eff) {
+      const ph = PHONEMES[phonemeKey];
+      if (!ph || !ph.cons || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const c = ph.cons;
+      const dur = state.singMode === 'rap' ? 0.065 : 0.095;
+      const pronBoost = Math.max(0.2, 1 + eff.pron * 0.6);
+      const gainAmt = c.gain * strength * pronBoost * (state.singMode === 'rap' ? 1.35 : 1.0);
+
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuf;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = c.type === 'nasal' ? 'lowpass' : 'bandpass';
+      bp.frequency.value = c.freq * Math.pow(2, -eff.gender * 0.18);
+      bp.Q.value = c.q;
+
+      const env = this.ctx.createGain();
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(gainAmt, now + 0.012);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      src.connect(bp);
+      bp.connect(env);
+      env.connect(this.masterIn);
+      src.start(now, Math.random() * 1.2, dur + 0.02);
+      state.liveConsonantBurst = Math.min(1, gainAmt * 2.2);
+    }
+
+    noteOn(id, midi, opts = {}) {
+      this.init();
+      if (this.voices.has(id)) this.noteOff(id, 0.03);
+
+      const ctx = this.ctx;
+      const now = ctx.currentTime;
+      const beat = opts.beat ?? null;
+      const eff = getEffectiveParams(beat);
+      const phonemeKey = opts.phoneme || state.currentPhoneme || 'ah';
+      const ph = PHONEMES[phonemeKey] || PHONEMES.ah;
+      const vowel = VOWELS[ph.vowel] || VOWELS.ah;
+
+      if (opts.usePhonemeVowel) {
+        state.vowelXY.x = vowel.x;
+        state.vowelXY.y = vowel.y;
+        state.currentPhoneme = phonemeKey;
+        state.currentNasal = ph.nasal || 0;
+      }
+
+      if (ph.cons) {
+        this.triggerConsonant(phonemeKey, opts.phStr ?? 0.7, eff);
+      }
+
+      const fInfo = computeFormantsFromXY(state.vowelXY.x, state.vowelXY.y, eff);
+      const baseHz = midiToHz(midi) * Math.pow(2, eff.pitchDevCents / 1200);
+      state.livePitchHz = baseHz;
+      state.liveFormants = fInfo.f;
+      state.liveSingerBoostDb = fInfo.singersBoost;
+
+      const voiceOut = ctx.createGain();
+      const loudLin = Math.pow(10, eff.loudness / 20) * (opts.vel ?? 0.85);
+      const atk = state.singMode === 'rap' ? 0.018 : (0.045 + (1 - eff.voicing) * 0.04);
+      voiceOut.gain.setValueAtTime(0.0001, now);
+      voiceOut.gain.linearRampToValueAtTime(loudLin * 0.55, now + atk);
+      voiceOut.connect(this.masterIn);
+
+      // Vibrato LFO (natural onset ramp!)
+      const vibOsc = ctx.createOscillator();
+      vibOsc.frequency.value = eff.vibRate;
+      const vibGain = ctx.createGain();
+      const vibHzAmt = baseHz * 0.028 * eff.vibDepth;
+      vibGain.gain.setValueAtTime(0.0001, now);
+      vibGain.gain.linearRampToValueAtTime(vibHzAmt, now + (state.singMode === 'rap' ? 0.12 : 0.36));
+      vibOsc.connect(vibGain);
+      vibOsc.start(now);
+
+      // 5 Parallel Resonant Formant Filters (F1–F5)
+      const tractSum = ctx.createGain();
+      tractSum.gain.value = 1.0;
+
+      const formants = [];
+      const fWeights = [1.0, 0.72, 0.42, 0.24, 0.14];
+      const singerLin = Math.pow(10, fInfo.singersBoost / 20);
+      for (let i = 0; i < 5; i++) {
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(fInfo.f[i], now);
+        bp.Q.setValueAtTime(fInfo.q[i] * (i === 2 ? (1 + eff.opera * 0.4) : 1), now);
+        const fg = ctx.createGain();
+        const boost = (i === 2 || i === 3) ? singerLin * 0.55 : 1.0;
+        fg.gain.value = fWeights[i] * boost * 2.4;
+        tractSum.connect(bp);
+        bp.connect(fg);
+        fg.connect(voiceOut);
+        formants.push({ bp, fg });
+      }
+
+      // Coupled Nasal Formant branch
+      const nasalBp = ctx.createBiquadFilter();
+      nasalBp.type = 'bandpass';
+      nasalBp.frequency.value = 265;
+      nasalBp.Q.value = 5.5;
+      const nasalGain = ctx.createGain();
+      nasalGain.gain.value = (ph.nasal || state.currentNasal) * 1.4;
+      tractSum.connect(nasalBp);
+      nasalBp.connect(nasalGain);
+      nasalGain.connect(voiceOut);
+
+      // Multi-voice Choir Unison (1..8 voices)
+      const choirN = Math.max(1, Math.min(8, Math.round(eff.choir)));
+      const oscs = [];
+      const glottalWave = this.getGlottalWave(eff.tension, eff.growl);
+
+      for (let c = 0; c < choirN; c++) {
+        const osc = ctx.createOscillator();
+        osc.setPeriodicWave(glottalWave);
+        const spread = choirN === 1 ? 0 : ((c / (choirN - 1)) * 2 - 1);
+        const detuneCents = spread * (6 + eff.choirSep * 18) + (c > 0 ? (Math.random() - 0.5) * 4 : 0);
+        // Subtle pitch scoop on entry
+        const scoop = state.singMode === 'rap' ? 1.03 : 0.985;
+        osc.frequency.setValueAtTime(baseHz * scoop, now);
+        osc.frequency.exponentialRampToValueAtTime(baseHz, now + (state.singMode === 'rap' ? 0.04 : 0.075));
+        osc.detune.value = detuneCents;
+        vibGain.connect(osc.frequency);
+
+        const og = ctx.createGain();
+        og.gain.value = (eff.voicing / Math.sqrt(choirN)) * 0.95;
+
+        const pan = ctx.createStereoPanner();
+        pan.pan.value = spread * eff.choirSep * 0.78;
+
+        osc.connect(og);
+        og.connect(pan);
+        pan.connect(tractSum);
+        osc.start(now);
+        oscs.push({ osc, og, pan });
+      }
+
+      // Subtle sub-harmonic growl modulator when Growl mode is active
+      let growlOsc = null;
+      if (eff.growl > 0.15) {
+        growlOsc = ctx.createOscillator();
+        growlOsc.type = 'sawtooth';
+        growlOsc.frequency.value = baseHz * 0.5;
+        const gg = ctx.createGain();
+        gg.gain.value = eff.growl * 0.22;
+        growlOsc.connect(gg);
+        gg.connect(tractSum);
+        growlOsc.start(now);
+      }
+
+      // Cycle-modulated Aspiration Noise (Breathiness)
+      const aspSrc = ctx.createBufferSource();
+      aspSrc.buffer = this.noiseBuf;
+      aspSrc.loop = true;
+      const aspFilter = ctx.createBiquadFilter();
+      aspFilter.type = 'bandpass';
+      aspFilter.frequency.value = 2200;
+      aspFilter.Q.value = 0.75;
+      const aspGain = ctx.createGain();
+      aspGain.gain.value = (eff.breath * 0.55 + (1 - eff.voicing) * 0.42) * 0.85;
+      aspSrc.connect(aspFilter);
+      aspFilter.connect(aspGain);
+      aspGain.connect(tractSum);
+      aspSrc.start(now, Math.random());
+
+      const bundle = { id, midi, baseHz, voiceOut, vibOsc, vibGain, formants, nasalGain, oscs, growlOsc, aspSrc, aspGain };
+      this.voices.set(id, bundle);
+      return bundle;
+    }
+
+    updateLiveVoices(beat = null) {
+      if (!this.ctx || this.voices.size === 0) return;
+      const now = this.ctx.currentTime;
+      const eff = getEffectiveParams(beat);
+      const fInfo = computeFormantsFromXY(state.vowelXY.x, state.vowelXY.y, eff);
+      state.liveFormants = fInfo.f;
+      state.liveSingerBoostDb = fInfo.singersBoost;
+      const glottalWave = this.getGlottalWave(eff.tension, eff.growl);
+
+      for (const v of this.voices.values()) {
+        const hz = midiToHz(v.midi) * Math.pow(2, eff.pitchDevCents / 1200);
+        v.baseHz = hz;
+        state.livePitchHz = hz;
+        v.vibOsc.frequency.setTargetAtTime(eff.vibRate, now, 0.04);
+        v.vibGain.gain.setTargetAtTime(hz * 0.028 * eff.vibDepth, now, 0.05);
+        v.aspGain.gain.setTargetAtTime((eff.breath * 0.55 + (1 - eff.voicing) * 0.42) * 0.85, now, 0.04);
+        v.nasalGain.gain.setTargetAtTime(state.currentNasal * 1.4, now, 0.04);
+
+        for (let i = 0; i < 5; i++) {
+          v.formants[i].bp.frequency.setTargetAtTime(fInfo.f[i], now, 0.025);
+          v.formants[i].bp.Q.setTargetAtTime(fInfo.q[i], now, 0.03);
+        }
+        for (const o of v.oscs) {
+          o.osc.frequency.setTargetAtTime(hz, now, 0.025);
+          o.osc.setPeriodicWave(glottalWave);
+        }
+      }
+    }
+
+    noteOff(id, release = 0.14) {
+      const v = this.voices.get(id);
+      if (!v || !this.ctx) return;
+      this.voices.delete(id);
+      const now = this.ctx.currentTime;
+      v.voiceOut.gain.cancelScheduledValues(now);
+      v.voiceOut.gain.setValueAtTime(Math.max(0.0001, v.voiceOut.gain.value), now);
+      v.voiceOut.gain.exponentialRampToValueAtTime(0.0001, now + release);
+      const stopAt = now + release + 0.04;
+      try {
+        v.vibOsc.stop(stopAt);
+        v.aspSrc.stop(stopAt);
+        if (v.growlOsc) v.growlOsc.stop(stopAt);
+        for (const o of v.oscs) o.osc.stop(stopAt);
+      } catch (_) {}
+      setTimeout(() => { try { v.voiceOut.disconnect(); } catch (_) {} }, (release + 0.1) * 1000);
+    }
+
+    panic() {
+      for (const id of [...this.voices.keys()]) this.noteOff(id, 0.025);
+      state.activeMidiNotes.clear();
+      updateKeyboardHighlights();
+    }
+  }
+
+  const engine = new ChimeraVocalEngine();
+
+  /* ========================================================================
+     5. HIGH-DPI CANVAS HELPER
+     ======================================================================== */
+  function resizeCanvas(canvas) {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.round(rect.width * dpr));
+    const h = Math.max(1, Math.round(rect.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w: rect.width, h: rect.height };
+  }
+
+  /* ========================================================================
+     6. HERO PANEL A — LIVE 2D MIDSAGITTAL VOCAL TRACT & GLOTTIS VISUALIZER
+     ======================================================================== */
+  const tractCanvas = document.getElementById('canvas-tract');
+  const airflowParticles = Array.from({ length: 42 }, (_, i) => ({
+    t: i / 42,
+    offset: (Math.random() - 0.5) * 0.7,
+    speed: 0.45 + Math.random() * 0.55,
+    size: 1.2 + Math.random() * 1.8
+  }));
+
+  function drawVocalTract(timeSec) {
+    const { ctx, w, h } = resizeCanvas(tractCanvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const eff = getEffectiveParams(state.playing ? state.playheadBeat : null);
+    const fInfo = computeFormantsFromXY(state.vowelXY.x, state.vowelXY.y, eff);
+    const act = state.liveActivity;
+
+    // Subtle cybernetic blueprint grid
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
+    ctx.lineWidth = 1;
+    for (let x = 20; x < w; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 20; y < h; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+    // Tract scale responds to Gender (length elongation/shortening)
+    const lenScale = 1 + eff.gender * 0.14;
+    const cx = w * 0.52;
+    const cy = h * 0.52;
+    const scale = Math.min(w / 320, h / 215) * (0.94 + eff.gender * 0.05);
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+
+    // 1. Sleek holographic head profile silhouette
+    ctx.beginPath();
+    ctx.moveTo(-45, 88);
+    ctx.bezierCurveTo(-92, 72, -108, 12, -98, -42);
+    ctx.bezierCurveTo(-86, -92, -18, -104, 34, -84);
+    ctx.bezierCurveTo(68, -70, 84, -40, 88, -14);
+    ctx.lineTo(106, 4);   // Nose tip
+    ctx.lineTo(90, 14);   // Philtrum
+    const jawDrop = eff.mouth * 16 + (1 - state.vowelXY.y) * -4;
+    ctx.lineTo(94, 22);   // Upper lip
+    ctx.lineTo(84, 28 + jawDrop * 0.35);
+    ctx.lineTo(92, 34 + jawDrop); // Lower lip
+    ctx.bezierCurveTo(88, 62 + jawDrop * 0.5, 62, 76 + jawDrop * 0.3, 30, 84);
+    ctx.lineTo(16, 94);
+    ctx.strokeStyle = 'rgba(148, 185, 235, 0.24)';
+    ctx.lineWidth = 1.6;
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+    ctx.fill();
+    ctx.stroke();
+
+    // 2. Coupled Nasal Cavity + Animated Velum Port
+    const nasalOpen = Math.max(0.08, state.currentNasal);
+    ctx.beginPath();
+    ctx.moveTo(-14, -18);
+    ctx.bezierCurveTo(-8, -56, 48, -56, 86, -8);
+    ctx.bezierCurveTo(56, -12, 20, -18, -6, -10);
+    ctx.closePath();
+    ctx.fillStyle = `rgba(168, 85, 247, ${0.08 + nasalOpen * 0.24})`;
+    ctx.strokeStyle = `rgba(192, 132, 252, ${0.28 + nasalOpen * 0.55})`;
+    ctx.lineWidth = 1.4;
+    ctx.fill();
+    ctx.stroke();
+
+    // 3. 48-Section Vocal Tract Tube (Glottis -> Pharynx -> Palate/Tongue -> Lips)
+    const sections = 48;
+    const upperPts = [];
+    const lowerPts = [];
+    const centerPts = [];
+    const tongueFront = 1 - state.vowelXY.x; // 0..1
+    const tongueOpen = state.vowelXY.y;      // 0..1
+    const lipOpen = 5 + eff.mouth * 14 - fInfo.lipRound * 4;
+
+    for (let i = 0; i <= sections; i++) {
+      const s = i / sections; // 0 = glottis, 1 = lips
+      let x0, y0, nx, ny;
+
+      if (s < 0.45) {
+        // Pharynx vertical column ascending
+        const u = s / 0.45;
+        x0 = -24 + u * 6;
+        y0 = (74 * lenScale) - u * (74 * lenScale + 14);
+        nx = 1; ny = 0;
+      } else {
+        // Oral cavity curving forward to lips
+        const u = (s - 0.45) / 0.55;
+        const ang = Math.PI * 0.5 * (1 - u);
+        x0 = -18 + Math.sin(u * Math.PI * 0.5) * 108;
+        y0 = -14 + (1 - Math.cos(u * Math.PI * 0.5)) * (36 + jawDrop * 0.35);
+        nx = Math.cos(ang) * 0.35;
+        ny = Math.sin(ang) * 0.95;
+      }
+
+      // Compute cross-sectional aperture modulated by vowel tongue hump & lips
+      let radius = 11;
+      if (s < 0.12) {
+        // Larynx / glottis constriction
+        radius = 6 + eff.breath * 5 - Math.max(0, eff.tension) * 2.5;
+      } else if (s < 0.88) {
+        // Tongue body constriction peak moves front-to-back with vowelXY.x
+        const humpPos = 0.38 + state.vowelXY.x * 0.34;
+        const dist = (s - humpPos) / 0.22;
+        const hump = Math.exp(-dist * dist) * (1 - tongueOpen * 0.72) * 8.5;
+        radius = Math.max(3.5, 13.5 - hump + eff.mouth * 3.5);
+      } else {
+        // Lip aperture
+        const u = (s - 0.88) / 0.12;
+        radius = radius * (1 - u) + lipOpen * u;
+      }
+
+      const ux = x0 - nx * radius * 0.55;
+      const uy = y0 - ny * radius * 0.95;
+      const lx = x0 + nx * radius * 1.15;
+      const ly = y0 + ny * radius * 1.05;
+      upperPts.push([ux, uy]);
+      lowerPts.push([lx, ly]);
+      centerPts.push([(ux + lx) * 0.5, (uy + ly) * 0.5, radius]);
+    }
+
+    // Draw filled vocal tract glowing lumen
+    ctx.beginPath();
+    ctx.moveTo(upperPts[0][0], upperPts[0][1]);
+    for (let i = 1; i <= sections; i++) ctx.lineTo(upperPts[i][0], upperPts[i][1]);
+    for (let i = sections; i >= 0; i--) ctx.lineTo(lowerPts[i][0], lowerPts[i][1]);
+    ctx.closePath();
+    const tubeGrad = ctx.createLinearGradient(-30, 70, 95, 15);
+    tubeGrad.addColorStop(0, `rgba(245, 158, 11, ${0.18 + act * 0.28})`);
+    tubeGrad.addColorStop(0.45, `rgba(56, 189, 248, ${0.16 + act * 0.28})`);
+    tubeGrad.addColorStop(1, `rgba(168, 85, 247, ${0.14 + act * 0.25})`);
+    ctx.fillStyle = tubeGrad;
+    ctx.fill();
+
+    // Draw 48-section tick ribs
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.18)';
+    ctx.lineWidth = 0.8;
+    for (let i = 2; i < sections; i += 3) {
+      ctx.beginPath();
+      ctx.moveTo(upperPts[i][0], upperPts[i][1]);
+      ctx.lineTo(lowerPts[i][0], lowerPts[i][1]);
+      ctx.stroke();
+    }
+
+    // Glowing palate & tongue walls
+    ctx.beginPath();
+    ctx.moveTo(upperPts[0][0], upperPts[0][1]);
+    for (let i = 1; i <= sections; i++) ctx.lineTo(upperPts[i][0], upperPts[i][1]);
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2.0;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(lowerPts[0][0], lowerPts[0][1]);
+    for (let i = 1; i <= sections; i++) ctx.lineTo(lowerPts[i][0], lowerPts[i][1]);
+    ctx.strokeStyle = '#c084fc';
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    // 4. Standing Pressure Wave along the 48-section centerline
+    ctx.beginPath();
+    const waveFreq = 2.5 + (fInfo.f[0] / 350);
+    for (let i = 0; i <= sections; i++) {
+      const s = i / sections;
+      const [px, py, rad] = centerPts[i];
+      const amp = (1.5 + act * 6.5) * Math.sin(s * Math.PI * waveFreq - timeSec * 14) * Math.sin(s * Math.PI);
+      const wx = px + (s < 0.45 ? amp : 0);
+      const wy = py + (s >= 0.45 ? amp : 0);
+      if (i === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+    }
+    ctx.strokeStyle = `rgba(125, 211, 252, ${0.45 + act * 0.55})`;
+    ctx.lineWidth = 1.8;
+    ctx.shadowColor = '#38bdf8';
+    ctx.shadowBlur = act > 0.05 ? 10 : 2;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // 5. Turbulent Airflow Particles (Breathiness & Fricatives)
+    const particleCount = Math.floor(10 + eff.breath * 28 + state.liveConsonantBurst * 16);
+    for (let i = 0; i < Math.min(airflowParticles.length, particleCount); i++) {
+      const p = airflowParticles[i];
+      p.t = (p.t + (0.008 + act * 0.018 + eff.breath * 0.014) * p.speed) % 1;
+      const idx = Math.min(sections, Math.floor(p.t * sections));
+      const [px, py, rad] = centerPts[idx];
+      const jitter = Math.sin(timeSec * 18 + i * 2.1) * rad * 0.38 * p.offset;
+      ctx.beginPath();
+      ctx.arc(px + jitter * 0.5, py + jitter, p.size * (0.65 + eff.breath * 0.7), 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(103, 232, 249, ${(0.22 + eff.breath * 0.55 + act * 0.3) * (1 - p.t * 0.35)})`;
+      ctx.fill();
+    }
+
+    // 6. Vibrating Glottis / Vocal Folds at Larynx
+    const glottisX = centerPts[0][0];
+    const glottisY = centerPts[0][1];
+    const vibOsc = Math.sin(timeSec * (28 + (state.livePitchHz / 35))) * (1.2 + act * 4.5);
+    const foldGap = Math.max(1.5, 4.5 + eff.breath * 5 - eff.tension * 3 + vibOsc * 0.5);
+    const glottisGlow = eff.tension > 0.25 ? '#f59e0b' : '#38bdf8';
+
+    ctx.save();
+    ctx.shadowColor = glottisGlow;
+    ctx.shadowBlur = 8 + act * 14 + Math.max(0, eff.tension) * 10;
+    ctx.fillStyle = glottisGlow;
+    ctx.beginPath();
+    ctx.ellipse(glottisX - foldGap, glottisY, 5.5, 2.8, 0, 0, Math.PI * 2);
+    ctx.ellipse(glottisX + foldGap, glottisY, 5.5, 2.8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Radiated Sound Waves exiting the Lips when singing
+    if (act > 0.03) {
+      const lipX = centerPts[sections][0] + 6;
+      const lipY = centerPts[sections][1];
+      for (let r = 0; r < 3; r++) {
+        const phase = (timeSec * 2.2 + r * 0.33) % 1;
+        ctx.beginPath();
+        ctx.arc(lipX, lipY, 8 + phase * 32, -0.75, 0.75);
+        ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - phase) * act * 0.7})`;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+    }
+
+    ctx.restore();
+
+    // Update HUD readouts
+    document.getElementById('tract-len-readout').textContent = `L: ${fInfo.tractCm.toFixed(1)} cm`;
+    document.getElementById('tract-phoneme-readout').textContent = `${fInfo.nearest.ipa} ${state.currentPhoneme}`;
+    const rd = (1.15 - eff.tension * 0.55 + eff.breath * 0.45).toFixed(2);
+    document.getElementById('hud-glottis').textContent = `GLOTTIS Rd ${rd} · F0 ${state.livePitchHz.toFixed(1)} Hz`;
+    document.getElementById('hud-velum').textContent = state.currentNasal > 0.3 ? `VELUM OPEN (${Math.round(state.currentNasal * 100)}%)` : 'VELUM CLOSED';
+  }
+
+  /* ========================================================================
+     7. HERO PANEL B — PRO-Q 4 FORMANT SPECTRUM & INSET LF GLOTTAL SCOPE
+     ======================================================================== */
+  const specCanvas = document.getElementById('canvas-spectrum');
+  let specFreqData = new Uint8Array(1024);
+  let specTimeData = new Uint8Array(1024);
+  let draggingFormantIdx = -1;
+
+  function freqToX(freq, w) {
+    const minF = 80, maxF = 8000;
+    return ((Math.log10(Math.max(minF, Math.min(maxF, freq))) - Math.log10(minF)) / (Math.log10(maxF) - Math.log10(minF))) * w;
+  }
+  function xToFreq(x, w) {
+    const minF = 80, maxF = 8000;
+    const t = Math.max(0, Math.min(1, x / w));
+    return Math.pow(10, Math.log10(minF) + t * (Math.log10(maxF) - Math.log10(minF)));
+  }
+
+  function evalFormantResponseDb(freq, fInfo) {
+    let mag = 0.08;
+    const weights = [1.0, 0.78, 0.52, 0.34, 0.22];
+    for (let i = 0; i < 5; i++) {
+      const fc = fInfo.f[i];
+      const bw = fc / Math.max(4, fInfo.q[i]);
+      const d = (freq - fc) / (bw * 0.65);
+      const boost = (i === 2 || i === 3) ? Math.pow(10, fInfo.singersBoost / 24) : 1;
+      mag += (weights[i] * boost) / Math.sqrt(1 + d * d);
+    }
+    return 20 * Math.log10(mag);
+  }
+
+  function drawSpectrum(timeSec) {
+    const { ctx, w, h } = resizeCanvas(specCanvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const eff = getEffectiveParams(state.playing ? state.playheadBeat : null);
+    const fInfo = computeFormantsFromXY(state.vowelXY.x, state.vowelXY.y, eff);
+
+    // Log frequency grid
+    const gridFreqs = [100, 200, 300, 500, 1000, 2000, 3000, 5000, 7000];
+    ctx.font = '600 8.5px var(--font-mono)';
+    ctx.textAlign = 'center';
+    for (const gf of gridFreqs) {
+      const gx = freqToX(gf, w);
+      ctx.strokeStyle = 'rgba(160, 185, 225, 0.08)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h - 22); ctx.stroke();
+      ctx.fillStyle = 'rgba(138, 155, 184, 0.6)';
+      ctx.fillText(gf >= 1000 ? `${gf / 1000}k` : `${gf}`, gx, h - 26);
+    }
+
+    // Singer's Formant Band highlight (2.5k - 3.5k Hz)
+    const sfX1 = freqToX(2500, w), sfX2 = freqToX(3500, w);
+    const sfGrad = ctx.createLinearGradient(sfX1, 0, sfX2, 0);
+    sfGrad.addColorStop(0, 'rgba(168, 85, 247, 0.0)');
+    sfGrad.addColorStop(0.5, `rgba(168, 85, 247, ${0.06 + (fInfo.singersBoost / 12) * 0.14})`);
+    sfGrad.addColorStop(1, 'rgba(168, 85, 247, 0.0)');
+    ctx.fillStyle = sfGrad;
+    ctx.fillRect(sfX1, 0, sfX2 - sfX1, h - 22);
+
+    // 1. Live FFT Spectrum Aurora from WebAudio Analyser
+    if (engine.analyser) {
+      if (specFreqData.length !== engine.analyser.frequencyBinCount) {
+        specFreqData = new Uint8Array(engine.analyser.frequencyBinCount);
+        specTimeData = new Uint8Array(engine.analyser.frequencyBinCount);
+      }
+      engine.analyser.getByteFrequencyData(specFreqData);
+      engine.analyser.getByteTimeDomainData(specTimeData);
+
+      const nyq = engine.ctx.sampleRate / 2;
+      ctx.beginPath();
+      ctx.moveTo(0, h - 22);
+      for (let px = 0; px <= w; px += 3) {
+        const f = xToFreq(px, w);
+        const bin = Math.min(specFreqData.length - 1, Math.round((f / nyq) * specFreqData.length));
+        const val = specFreqData[bin] / 255;
+        const py = (h - 24) - val * (h - 46);
+        ctx.lineTo(px, py);
+      }
+      ctx.lineTo(w, h - 22);
+      ctx.closePath();
+      const fftGrad = ctx.createLinearGradient(0, 12, 0, h - 22);
+      fftGrad.addColorStop(0, 'rgba(56, 189, 248, 0.42)');
+      fftGrad.addColorStop(0.6, 'rgba(59, 130, 246, 0.16)');
+      fftGrad.addColorStop(1, 'rgba(168, 85, 247, 0.03)');
+      ctx.fillStyle = fftGrad;
+      ctx.fill();
+    }
+
+    // 2. Analytic Pro-Q 4 Formant Transfer Curve
+    ctx.beginPath();
+    for (let px = 0; px <= w; px += 2) {
+      const f = xToFreq(px, w);
+      const db = evalFormantResponseDb(f, fInfo);
+      const py = (h - 32) - Math.max(0, Math.min(1, (db + 16) / 34)) * (h - 54);
+      if (px === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2.2;
+    ctx.shadowColor = '#38bdf8';
+    ctx.shadowBlur = 10;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // 3. Draggable F1 / F2 / F3 Control Nodes (plus F4/F5 markers)
+    const nodeColors = ['#38bdf8', '#a855f7', '#10b981', '#64748b', '#475569'];
+    for (let i = 0; i < 5; i++) {
+      const fx = freqToX(fInfo.f[i], w);
+      const db = evalFormantResponseDb(fInfo.f[i], fInfo);
+      const fy = (h - 32) - Math.max(0, Math.min(1, (db + 16) / 34)) * (h - 54);
+      const draggable = i < 3;
+      const r = draggable ? (draggingFormantIdx === i ? 8 : 6.2) : 3.5;
+
+      ctx.beginPath();
+      ctx.arc(fx, fy, r, 0, Math.PI * 2);
+      ctx.fillStyle = draggable ? '#090c12' : nodeColors[i];
+      ctx.fill();
+      ctx.lineWidth = draggable ? 2.2 : 1;
+      ctx.strokeStyle = nodeColors[i];
+      ctx.stroke();
+
+      ctx.fillStyle = draggable ? '#ffffff' : '#94a3b8';
+      ctx.font = draggable ? '700 9px var(--font-mono)' : '600 8px var(--font-mono)';
+      ctx.textAlign = 'center';
+      ctx.fillText(`F${i + 1}`, fx, fy - (draggable ? 10 : 7));
+    }
+
+    // 4. Inset Live LF Glottal Flow Derivative (Rd) & Output Scope (Top-Right)
+    const boxW = Math.min(138, w * 0.34);
+    const boxH = 56;
+    const bx = w - boxW - 8;
+    const by = 8;
+
+    ctx.fillStyle = 'rgba(7, 10, 17, 0.84)';
+    ctx.strokeStyle = 'rgba(160, 185, 225, 0.22)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, boxW, boxH, 7);
+    ctx.fill();
+    ctx.stroke();
+
+    // LF Glottal Derivative Curve (amber)
+    ctx.beginPath();
+    const oq = Math.max(0.32, Math.min(0.85, 0.62 - eff.tension * 0.24 + eff.breath * 0.16));
+    const midY = by + boxH * 0.56;
+    for (let i = 0; i <= 50; i++) {
+      const t = i / 50;
+      let val = 0;
+      if (t < oq) {
+        val = Math.sin((t / oq) * Math.PI) * Math.exp((t / oq) * (0.4 + eff.tension * 0.9)) * 0.45;
+      } else if (t < oq + 0.08) {
+        // Sharp return phase spike
+        const u = (t - oq) / 0.08;
+        val = -(1 - u) * (0.75 + eff.tension * 0.35);
+      }
+      const px = bx + 6 + t * (boxW - 12);
+      const py = midY - val * 18;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    // Live Output Waveform Overlay (cyan)
+    if (engine.analyser) {
+      ctx.beginPath();
+      const step = Math.floor(specTimeData.length / 60);
+      for (let i = 0; i < 60; i++) {
+        const s = (specTimeData[i * step] - 128) / 128;
+        const px = bx + 6 + (i / 59) * (boxW - 12);
+        const py = midY + s * 20;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = 'rgba(226, 238, 255, 0.72)';
+    ctx.font = '700 8px var(--font-mono)';
+    ctx.textAlign = 'left';
+    ctx.fillText('LF GLOTTAL + SCOPE', bx + 6, by + 11);
+
+    document.getElementById('hud-formants').textContent =
+      `F1 ${Math.round(fInfo.f[0])} · F2 ${Math.round(fInfo.f[1])} · F3 ${Math.round(fInfo.f[2])} · F4 ${Math.round(fInfo.f[3])} · F5 ${Math.round(fInfo.f[4])} Hz`;
+    document.getElementById('hud-singer-f').textContent = `SINGER'S F: +${fInfo.singersBoost.toFixed(1)} dB`;
+  }
+
+  // Spectrum Dragging for F1 / F2 / F3
+  specCanvas.addEventListener('pointerdown', (e) => {
+    const rect = specCanvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const eff = getEffectiveParams();
+    const fInfo = computeFormantsFromXY(state.vowelXY.x, state.vowelXY.y, eff);
+    for (let i = 0; i < 3; i++) {
+      const fx = freqToX(fInfo.f[i], rect.width);
+      const db = evalFormantResponseDb(fInfo.f[i], fInfo);
+      const fy = (rect.height - 32) - Math.max(0, Math.min(1, (db + 16) / 34)) * (rect.height - 54);
+      if (Math.hypot(x - fx, y - fy) < 16) {
+        draggingFormantIdx = i;
+        specCanvas.setPointerCapture(e.pointerId);
+        break;
+      }
+    }
+  });
+  specCanvas.addEventListener('pointermove', (e) => {
+    if (draggingFormantIdx < 0) return;
+    const rect = specCanvas.getBoundingClientRect();
+    const targetFreq = xToFreq(e.clientX - rect.left, rect.width);
+    const saved = state.formantOffsets[draggingFormantIdx];
+    state.formantOffsets[draggingFormantIdx] = 0;
+    const baseF = computeFormantsFromXY(state.vowelXY.x, state.vowelXY.y, getEffectiveParams()).f[draggingFormantIdx];
+    state.formantOffsets[draggingFormantIdx] = Math.max(-550, Math.min(550, targetFreq - baseF));
+    if (Number.isNaN(state.formantOffsets[draggingFormantIdx])) state.formantOffsets[draggingFormantIdx] = saved;
+    engine.updateLiveVoices();
+  });
+  specCanvas.addEventListener('pointerup', () => { draggingFormantIdx = -1; });
+  document.getElementById('btn-reset-formants').addEventListener('click', () => {
+    state.formantOffsets = [0, 0, 0];
+    engine.updateLiveVoices();
+  });
+
+  /* ========================================================================
+     8. HERO PANEL C — INTERACTIVE VOWEL QUADRANT XY MORPH PAD
+     ======================================================================== */
+  const vowelCanvas = document.getElementById('canvas-vowel');
+  let vowelDragging = false;
+
+  function drawVowelPad(timeSec) {
+    const { ctx, w, h } = resizeCanvas(vowelCanvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = 22;
+    const pw = w - pad * 2;
+    const ph = h - pad * 2 - 14;
+
+    // Vowel quadrilateral trapezoid outline
+    ctx.beginPath();
+    ctx.moveTo(pad + 0.08 * pw, pad + 0.08 * ph);
+    ctx.lineTo(pad + 0.94 * pw, pad + 0.08 * ph);
+    ctx.lineTo(pad + 0.90 * pw, pad + 0.92 * ph);
+    ctx.lineTo(pad + 0.30 * pw, pad + 0.92 * ph);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(16, 185, 129, 0.05)';
+    ctx.strokeStyle = 'rgba(160, 185, 225, 0.22)';
+    ctx.lineWidth = 1.2;
+    ctx.fill();
+    ctx.stroke();
+
+    // Cardinal vowel targets
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const key of Object.keys(VOWELS)) {
+      const v = VOWELS[key];
+      const vx = pad + v.x * pw;
+      const vy = pad + v.y * ph;
+      const d = Math.hypot(state.vowelXY.x - v.x, state.vowelXY.y - v.y);
+      const glow = Math.max(0, 1 - d * 3.2);
+
+      ctx.beginPath();
+      ctx.arc(vx, vy, 11 + glow * 4, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(16, 185, 129, ${0.08 + glow * 0.28})`;
+      ctx.strokeStyle = `rgba(16, 185, 129, ${0.28 + glow * 0.65})`;
+      ctx.lineWidth = 1.2;
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = glow > 0.4 ? '#ffffff' : '#94a3b8';
+      ctx.font = '700 10.5px var(--font-mono)';
+      ctx.fillText(v.ipa, vx, vy);
+    }
+
+    // Active Reticle with pulsing resonance rings
+    const rx = pad + state.vowelXY.x * pw;
+    const ry = pad + state.vowelXY.y * ph;
+    const pulse = (Math.sin(timeSec * 6) * 0.5 + 0.5) * (4 + state.liveActivity * 10);
+
+    ctx.beginPath();
+    ctx.arc(rx, ry, 14 + pulse, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(56, 189, 248, ${0.25 + state.liveActivity * 0.45})`;
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(rx, ry, 6, 0, Math.PI * 2);
+    ctx.fillStyle = '#38bdf8';
+    ctx.shadowColor = '#38bdf8';
+    ctx.shadowBlur = 12;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    const eff = getEffectiveParams();
+    const fInfo = computeFormantsFromXY(state.vowelXY.x, state.vowelXY.y, eff);
+    document.getElementById('hud-vowel-xy').textContent =
+      `${fInfo.nearest.ipa} · Front ${Math.round((1 - state.vowelXY.x) * 100)}% · Open ${Math.round(state.vowelXY.y * 100)}%`;
+  }
+
+  function setVowelFromPointer(e) {
+    const rect = vowelCanvas.getBoundingClientRect();
+    const pad = 22;
+    const pw = rect.width - pad * 2;
+    const ph = rect.height - pad * 2 - 14;
+    state.vowelXY.x = Math.max(0.05, Math.min(0.95, (e.clientX - rect.left - pad) / pw));
+    state.vowelXY.y = Math.max(0.05, Math.min(0.95, (e.clientY - rect.top - pad) / ph));
+    state.currentNasal = 0;
+    engine.updateLiveVoices();
+  }
+
+  vowelCanvas.addEventListener('pointerdown', (e) => {
+    vowelDragging = true;
+    vowelCanvas.setPointerCapture(e.pointerId);
+    setVowelFromPointer(e);
+    if (state.vowelAudition) {
+      const v = VOICES[state.voiceIdx];
+      engine.noteOn('vowel_pad', v.baseOct * 12 + 12, { vel: 0.8 });
+    }
+  });
+  vowelCanvas.addEventListener('pointermove', (e) => {
+    if (!vowelDragging) return;
+    setVowelFromPointer(e);
+  });
+  vowelCanvas.addEventListener('pointerup', () => {
+    if (!vowelDragging) return;
+    vowelDragging = false;
+    engine.noteOff('vowel_pad', 0.16);
+  });
+
+  document.getElementById('btn-vowel-audition').addEventListener('click', (e) => {
+    state.vowelAudition = !state.vowelAudition;
+    e.currentTarget.classList.toggle('active', state.vowelAudition);
+  });
+
+  /* ========================================================================
+     9. SYNTHV STUDIO 2 PIANO ROLL + SMART PITCH CURVE + PHONEME TIMING
+     ======================================================================== */
+  const rollCanvas = document.getElementById('canvas-pianoroll');
+  const ROLL_RULER_W = 46;
+  const ROLL_TOP_H = 22;
+  const ROLL_MIN_MIDI = 48; // C3
+  const ROLL_MAX_MIDI = 78; // F#5
+  let rollDrag = null; // { mode: 'move'|'resize'|'scrub', idx, startX, startY, origStart, origDur, origMidi }
+
+  function beatToRollX(beat, w) {
+    return ROLL_RULER_W + (beat / state.totalBeats) * (w - ROLL_RULER_W);
+  }
+  function rollXToBeat(x, w) {
+    return Math.max(0, Math.min(state.totalBeats, ((x - ROLL_RULER_W) / (w - ROLL_RULER_W)) * state.totalBeats));
+  }
+  function midiToRollY(midi, h) {
+    const rows = ROLL_MAX_MIDI - ROLL_MIN_MIDI + 1;
+    const rowH = (h - ROLL_TOP_H) / rows;
+    return ROLL_TOP_H + (ROLL_MAX_MIDI - midi) * rowH;
+  }
+  function rollYToMidi(y, h) {
+    const rows = ROLL_MAX_MIDI - ROLL_MIN_MIDI + 1;
+    const rowH = (h - ROLL_TOP_H) / rows;
+    return Math.max(ROLL_MIN_MIDI, Math.min(ROLL_MAX_MIDI, ROLL_MAX_MIDI - Math.floor((y - ROLL_TOP_H) / rowH)));
+  }
+
+  function drawPianoRoll() {
+    const { ctx, w, h } = resizeCanvas(rollCanvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const rows = ROLL_MAX_MIDI - ROLL_MIN_MIDI + 1;
+    const rowH = (h - ROLL_TOP_H) / rows;
+    const blackSet = new Set([1, 3, 6, 8, 10]);
+
+    // 1. Pitch Rows + Left Mini Keyboard Ruler
+    for (let m = ROLL_MIN_MIDI; m <= ROLL_MAX_MIDI; m++) {
+      const y = midiToRollY(m, h);
+      const isBlack = blackSet.has(m % 12);
+      ctx.fillStyle = isBlack ? 'rgba(9, 13, 22, 0.92)' : 'rgba(17, 24, 39, 0.55)';
+      ctx.fillRect(ROLL_RULER_W, y, w - ROLL_RULER_W, rowH);
+      ctx.strokeStyle = 'rgba(160, 185, 225, 0.05)';
+      ctx.beginPath(); ctx.moveTo(ROLL_RULER_W, y); ctx.lineTo(w, y); ctx.stroke();
+
+      // Ruler key
+      ctx.fillStyle = isBlack ? '#0d121d' : '#1e293b';
+      ctx.fillRect(0, y, ROLL_RULER_W - 1, rowH - 0.5);
+      if (m % 12 === 0) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '700 8.5px var(--font-mono)';
+        ctx.textAlign = 'right';
+        ctx.fillText(midiToName(m), ROLL_RULER_W - 5, y + rowH * 0.78);
+      }
+    }
+
+    // 2. Top Beat Ruler & Vertical Beat Grid
+    ctx.fillStyle = '#0d1320';
+    ctx.fillRect(0, 0, w, ROLL_TOP_H);
+    ctx.strokeStyle = 'rgba(160, 185, 225, 0.16)';
+    ctx.beginPath(); ctx.moveTo(0, ROLL_TOP_H); ctx.lineTo(w, ROLL_TOP_H); ctx.stroke();
+
+    for (let b = 0; b <= state.totalBeats * 2; b++) {
+      const beat = b * 0.5;
+      const x = beatToRollX(beat, w);
+      const isBar = beat % 4 === 0;
+      const isBeat = beat % 1 === 0;
+      ctx.strokeStyle = isBar ? 'rgba(56, 189, 248, 0.25)' : (isBeat ? 'rgba(160, 185, 225, 0.12)' : 'rgba(160, 185, 225, 0.04)');
+      ctx.beginPath(); ctx.moveTo(x, ROLL_TOP_H); ctx.lineTo(x, h); ctx.stroke();
+
+      if (isBeat && beat < state.totalBeats) {
+        ctx.fillStyle = isBar ? '#38bdf8' : '#64748b';
+        ctx.font = '700 9px var(--font-mono)';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${Math.floor(beat / 4) + 1}.${(beat % 4) + 1}`, x + 4, 14);
+      }
+    }
+
+    // 3. Notes + Phoneme Timing & Strength Bars
+    const sorted = state.notes.map((n, i) => ({ n, i })).sort((a, b) => a.n.start - b.n.start);
+    for (const { n, i } of sorted) {
+      const durJitter = (hashSeed(state.seeds.dur, i) - 0.5) * 0.08;
+      const x = beatToRollX(n.start, w);
+      const nw = Math.max(14, beatToRollX(n.start + n.dur + durJitter, w) - x);
+      const y = midiToRollY(n.midi, h);
+      const nh = Math.max(12, rowH * 1.12);
+      const isSel = i === state.selectedNoteIdx;
+
+      const grad = ctx.createLinearGradient(x, y, x, y + nh);
+      if (isSel) {
+        grad.addColorStop(0, 'rgba(56, 189, 248, 0.88)');
+        grad.addColorStop(1, 'rgba(59, 130, 246, 0.72)');
+      } else {
+        grad.addColorStop(0, 'rgba(59, 130, 246, 0.55)');
+        grad.addColorStop(1, 'rgba(30, 58, 138, 0.65)');
+      }
+
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = isSel ? '#e0f2fe' : 'rgba(125, 211, 252, 0.55)';
+      ctx.lineWidth = isSel ? 1.6 : 1;
+      ctx.beginPath();
+      ctx.roundRect(x + 1, y - 1, nw - 2, nh, 4);
+      ctx.fill();
+      ctx.stroke();
+
+      // Lyric + Phoneme text inside note
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 10px var(--font-sans)';
+      ctx.textAlign = 'left';
+      ctx.fillText(`${n.lyric}`, x + 5, y + nh * 0.68);
+      if (nw > 48) {
+        ctx.fillStyle = 'rgba(224, 242, 254, 0.78)';
+        ctx.font = '600 8.5px var(--font-mono)';
+        ctx.textAlign = 'right';
+        ctx.fillText(`[${n.phoneme}]`, x + nw - 5, y + nh * 0.68);
+      }
+
+      // Phoneme Timing & Strength bar directly underneath note
+      const phW = Math.max(4, nw * n.phDur);
+      const barY = y + nh + 1;
+      ctx.fillStyle = 'rgba(168, 85, 247, 0.22)';
+      ctx.fillRect(x + 1, barY, nw - 2, 4);
+      ctx.fillStyle = `rgba(245, 158, 11, ${0.45 + n.phStr * 0.55})`;
+      ctx.fillRect(x + 1, barY, phW, 4);
+    }
+
+    // 4. Smart Pitch Curve Overlay (Overshoot + Retake Pitch Seed + Vibrato + Pitch Deviation Lane)
+    if (sorted.length > 0) {
+      ctx.beginPath();
+      let started = false;
+      const effBase = getEffectiveParams();
+      for (let px = ROLL_RULER_W; px <= w; px += 2) {
+        const beat = rollXToBeat(px, w);
+        // Find active or nearest note
+        let active = null, idx = 0;
+        for (const item of sorted) {
+          if (beat >= item.n.start && beat <= item.n.start + item.n.dur) {
+            active = item.n; idx = item.i; break;
+          }
+        }
+        if (!active) { started = false; continue; }
+        const localT = beat - active.start;
+        const frac = localT / Math.max(0.05, active.dur);
+        const pitSeed = (hashSeed(state.seeds.pit, idx) - 0.5) * 0.28;
+        const overshoot = Math.exp(-localT * 7) * (-0.32 + pitSeed);
+        const vibEnv = (sampleLane('vibEnv', beat) / 100) * Math.min(1, localT / 0.45);
+        const vib = Math.sin(localT * effBase.vibRate * 2.2) * effBase.vibDepth * vibEnv * (state.singMode === 'rap' ? 0.1 : 0.36);
+        const laneCents = sampleLane('pitchDev', beat) / 100;
+        const rapDrop = state.singMode === 'rap' ? -frac * 0.65 : 0;
+
+        const pitchMidi = active.midi + overshoot + vib + laneCents + rapDrop;
+        const py = midiToRollY(pitchMidi, h) + rowH * 0.5;
+        if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = '#67e8f9';
+      ctx.lineWidth = 1.9;
+      ctx.shadowColor = '#38bdf8';
+      ctx.shadowBlur = 7;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
+
+    // 5. Playhead Line
+    const phX = beatToRollX(state.playheadBeat, w);
+    ctx.strokeStyle = '#f43f5e';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(phX, 0); ctx.lineTo(phX, h); ctx.stroke();
+    ctx.fillStyle = '#f43f5e';
+    ctx.beginPath();
+    ctx.moveTo(phX - 5, 0); ctx.lineTo(phX + 5, 0); ctx.lineTo(phX, 8);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function syncNoteInspector() {
+    const n = state.notes[state.selectedNoteIdx];
+    if (!n) return;
+    document.getElementById('insp-lyric').value = n.lyric;
+    document.getElementById('insp-phoneme').value = n.phoneme;
+    document.getElementById('insp-ph-dur').value = n.phDur;
+    document.getElementById('insp-ph-dur-val').textContent = `${Math.round(n.phDur * 100)}%`;
+    document.getElementById('insp-ph-str').value = n.phStr;
+    document.getElementById('insp-ph-str-val').textContent = `${Math.round(n.phStr * 100)}%`;
+  }
+
+  rollCanvas.addEventListener('pointerdown', (e) => {
+    const rect = rollCanvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    if (y <= ROLL_TOP_H && x >= ROLL_RULER_W) {
+      state.playheadBeat = rollXToBeat(x, rect.width);
+      rollDrag = { mode: 'scrub' };
+      rollCanvas.setPointerCapture(e.pointerId);
+      return;
+    }
+    if (x < ROLL_RULER_W) return;
+
+    // Hit test notes
+    const rows = ROLL_MAX_MIDI - ROLL_MIN_MIDI + 1;
+    const rowH = (rect.height - ROLL_TOP_H) / rows;
+    for (let i = state.notes.length - 1; i >= 0; i--) {
+      const n = state.notes[i];
+      const nx = beatToRollX(n.start, rect.width);
+      const nw = Math.max(14, beatToRollX(n.start + n.dur, rect.width) - nx);
+      const ny = midiToRollY(n.midi, rect.height);
+      const nh = Math.max(12, rowH * 1.15);
+      if (x >= nx && x <= nx + nw && y >= ny - 2 && y <= ny + nh + 2) {
+        state.selectedNoteIdx = i;
+        syncNoteInspector();
+        const isEdge = x > nx + nw - 9;
+        rollDrag = {
+          mode: isEdge ? 'resize' : 'move',
+          idx: i, startX: x, startY: y,
+          origStart: n.start, origDur: n.dur, origMidi: n.midi
+        };
+        rollCanvas.setPointerCapture(e.pointerId);
+        // Audition note on click
+        engine.noteOn('roll_preview', n.midi, { phoneme: n.phoneme, phStr: n.phStr, usePhonemeVowel: true, vel: 0.78 });
+        setTimeout(() => engine.noteOff('roll_preview', 0.14), 220);
+        return;
+      }
+    }
+  });
+
+  rollCanvas.addEventListener('pointermove', (e) => {
+    if (!rollDrag) return;
+    const rect = rollCanvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    if (rollDrag.mode === 'scrub') {
+      state.playheadBeat = rollXToBeat(x, rect.width);
+      return;
+    }
+    const n = state.notes[rollDrag.idx];
+    if (!n) return;
+    const dBeat = ((x - rollDrag.startX) / (rect.width - ROLL_RULER_W)) * state.totalBeats;
+    if (rollDrag.mode === 'move') {
+      n.start = Math.max(0, Math.min(state.totalBeats - 0.25, Math.round((rollDrag.origStart + dBeat) * 4) / 4));
+      n.midi = rollYToMidi(y, rect.height);
+    } else if (rollDrag.mode === 'resize') {
+      n.dur = Math.max(0.25, Math.min(state.totalBeats - n.start, Math.round((rollDrag.origDur + dBeat) * 4) / 4));
+    }
+  });
+  rollCanvas.addEventListener('pointerup', () => { rollDrag = null; });
+
+  rollCanvas.addEventListener('dblclick', (e) => {
+    const rect = rollCanvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    if (x < ROLL_RULER_W || y <= ROLL_TOP_H) return;
+    const beat = Math.floor(rollXToBeat(x, rect.width) * 4) / 4;
+    const midi = rollYToMidi(y, rect.height);
+    state.notes.push({ start: beat, dur: 0.75, midi, lyric: 'la', phoneme: 'la', phDur: 0.16, phStr: 0.70 });
+    state.selectedNoteIdx = state.notes.length - 1;
+    syncNoteInspector();
+  });
+
+  // Note Inspector Listeners
+  document.getElementById('insp-lyric').addEventListener('input', (e) => {
+    const n = state.notes[state.selectedNoteIdx];
+    if (n) n.lyric = e.target.value;
+  });
+  document.getElementById('insp-phoneme').addEventListener('change', (e) => {
+    const n = state.notes[state.selectedNoteIdx];
+    if (n) { n.phoneme = e.target.value; state.currentPhoneme = n.phoneme; }
+  });
+  document.getElementById('insp-ph-dur').addEventListener('input', (e) => {
+    const n = state.notes[state.selectedNoteIdx];
+    if (n) { n.phDur = parseFloat(e.target.value); document.getElementById('insp-ph-dur-val').textContent = `${Math.round(n.phDur * 100)}%`; }
+  });
+  document.getElementById('insp-ph-str').addEventListener('input', (e) => {
+    const n = state.notes[state.selectedNoteIdx];
+    if (n) { n.phStr = parseFloat(e.target.value); document.getElementById('insp-ph-str-val').textContent = `${Math.round(n.phStr * 100)}%`; }
+  });
+
+  /* ========================================================================
+     10. ALL 9 SYNTHV STUDIO 2 CUBIC-SPLINE PARAMETER LANES
+     ======================================================================== */
+  const laneCanvas = document.getElementById('canvas-lanes');
+  let laneDrawing = false;
+
+  function buildLaneTabs() {
+    const el = document.getElementById('lane-tabs');
+    el.innerHTML = '';
+    for (const def of LANE_DEFS) {
+      const btn = document.createElement('button');
+      btn.className = 'lane-tab' + (state.activeLane === def.id ? ' active' : '');
+      btn.style.setProperty('--lane-color', def.color);
+      btn.innerHTML = `<span class="lane-dot"></span>${def.name}`;
+      btn.addEventListener('click', () => {
+        state.activeLane = def.id;
+        buildLaneTabs();
+        document.getElementById('lane-active-readout').textContent = `${def.name} · ${def.min}..${def.max} ${def.unit}`;
+      });
+      el.appendChild(btn);
+    }
+  }
+
+  function drawParameterLane() {
+    const { ctx, w, h } = resizeCanvas(laneCanvas);
+    ctx.clearRect(0, 0, w, h);
+
+    const def = LANE_DEFS.find(l => l.id === state.activeLane);
+    const pts = state.lanes[def.id];
+    const padY = 12;
+    const valToY = (v) => padY + (1 - (v - def.min) / (def.max - def.min)) * (h - padY * 2);
+
+    // Horizontal reference line (default value)
+    const defY = valToY(def.def);
+    ctx.strokeStyle = 'rgba(160, 185, 225, 0.16)';
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(ROLL_RULER_W, defY); ctx.lineTo(w, defY); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Left scale labels
+    ctx.fillStyle = '#64748b';
+    ctx.font = '600 8.5px var(--font-mono)';
+    ctx.textAlign = 'right';
+    ctx.fillText(`${def.max}${def.unit}`, ROLL_RULER_W - 6, padY + 4);
+    ctx.fillText(`${def.def}${def.unit}`, ROLL_RULER_W - 6, defY + 3);
+    ctx.fillText(`${def.min}${def.unit}`, ROLL_RULER_W - 6, h - padY + 2);
+
+    // Beat grid lines
+    for (let b = 0; b <= state.totalBeats; b++) {
+      const x = beatToRollX(b, w);
+      ctx.strokeStyle = b % 4 === 0 ? 'rgba(56, 189, 248, 0.18)' : 'rgba(160, 185, 225, 0.06)';
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+    }
+
+    // Glowing Cubic-Spline Fill + Curve
+    ctx.beginPath();
+    ctx.moveTo(ROLL_RULER_W, defY);
+    for (let px = ROLL_RULER_W; px <= w; px += 2) {
+      const beat = rollXToBeat(px, w);
+      const val = sampleLane(def.id, beat);
+      ctx.lineTo(px, valToY(val));
+    }
+    ctx.lineTo(w, defY);
+    ctx.closePath();
+    ctx.fillStyle = def.color + '24';
+    ctx.fill();
+
+    ctx.beginPath();
+    for (let px = ROLL_RULER_W; px <= w; px += 2) {
+      const beat = rollXToBeat(px, w);
+      const val = sampleLane(def.id, beat);
+      const py = valToY(val);
+      if (px === ROLL_RULER_W) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = def.color;
+    ctx.lineWidth = 2.2;
+    ctx.shadowColor = def.color;
+    ctx.shadowBlur = 8;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Control Points
+    for (const pt of pts) {
+      const px = beatToRollX(pt.beat, w);
+      const py = valToY(pt.val);
+      ctx.beginPath();
+      ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#090c12';
+      ctx.fill();
+      ctx.strokeStyle = def.color;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    // Playhead
+    const phX = beatToRollX(state.playheadBeat, w);
+    ctx.strokeStyle = 'rgba(244, 63, 94, 0.85)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(phX, 0); ctx.lineTo(phX, h); ctx.stroke();
+  }
+
+  function paintLaneFromPointer(e) {
+    const rect = laneCanvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    if (x < ROLL_RULER_W) return;
+    const def = LANE_DEFS.find(l => l.id === state.activeLane);
+    const beat = rollXToBeat(x, rect.width);
+    const padY = 12;
+    const norm = 1 - Math.max(0, Math.min(1, (y - padY) / (rect.height - padY * 2)));
+    const val = def.min + norm * (def.max - def.min);
+    const idx = Math.max(0, Math.min(state.lanes[def.id].length - 1, Math.round(beat / 0.5)));
+    state.lanes[def.id][idx].val = val;
+    if (state.playing) engine.updateLiveVoices(state.playheadBeat);
+  }
+
+  laneCanvas.addEventListener('pointerdown', (e) => {
+    laneDrawing = true;
+    laneCanvas.setPointerCapture(e.pointerId);
+    paintLaneFromPointer(e);
+  });
+  laneCanvas.addEventListener('pointermove', (e) => { if (laneDrawing) paintLaneFromPointer(e); });
+  laneCanvas.addEventListener('pointerup', () => { laneDrawing = false; });
+
+  document.getElementById('btn-lane-reset').addEventListener('click', () => {
+    const def = LANE_DEFS.find(l => l.id === state.activeLane);
+    for (const pt of state.lanes[def.id]) pt.val = def.def;
+  });
+  document.getElementById('btn-lane-smooth').addEventListener('click', () => {
+    const pts = state.lanes[state.activeLane];
+    const copy = pts.map(p => p.val);
+    for (let i = 1; i < pts.length - 1; i++) {
+      pts[i].val = copy[i - 1] * 0.25 + copy[i] * 0.5 + copy[i + 1] * 0.25;
+    }
+  });
+
+  /* ========================================================================
+     11. RIGHT SIDEBAR: 8 VOCAL MODES, VECTOR ROTARY KNOBS & ROOM XY FX
+     ======================================================================== */
+  function buildVocalModesUI() {
+    const grid = document.getElementById('vocal-modes-grid');
+    grid.innerHTML = '';
+    for (const m of VOCAL_MODES) {
+      const w = state.modeWeights[m.id];
+      const avg = ((w.pitch + w.timbre + w.pron) / 3) * 100;
+      const btn = document.createElement('button');
+      btn.className = 'mode-btn' + (state.selectedMode === m.id ? ' selected' : '');
+      btn.innerHTML = `${m.id}<span class="mode-bar" style="width:${Math.min(100, avg / 1.5)}%"></span>`;
+      btn.addEventListener('click', () => {
+        state.selectedMode = m.id;
+        // If mode was 0 across the board, gently activate it at 85%
+        if (w.pitch === 0 && w.timbre === 0 && w.pron === 0) {
+          w.pitch = 0.85; w.timbre = 0.85; w.pron = 0.85;
+        }
+        syncVocalModesUI();
+        engine.updateLiveVoices();
+      });
+      grid.appendChild(btn);
+    }
+    syncModeSliders();
+  }
+
+  function syncModeSliders() {
+    const w = state.modeWeights[state.selectedMode];
+    document.getElementById('mode-wt-pitch').value = Math.round(w.pitch * 100);
+    document.getElementById('mode-wt-pitch-val').textContent = `${Math.round(w.pitch * 100)}%`;
+    document.getElementById('mode-wt-timbre').value = Math.round(w.timbre * 100);
+    document.getElementById('mode-wt-timbre-val').textContent = `${Math.round(w.timbre * 100)}%`;
+    document.getElementById('mode-wt-pron').value = Math.round(w.pron * 100);
+    document.getElementById('mode-wt-pron-val').textContent = `${Math.round(w.pron * 100)}%`;
+  }
+
+  function syncVocalModesUI() {
+    buildVocalModesUI();
+  }
+
+  ['pitch', 'timbre', 'pron'].forEach((axis) => {
+    const el = document.getElementById(`mode-wt-${axis}`);
+    el.addEventListener('input', () => {
+      const v = parseInt(el.value, 10) / 100;
+      state.modeWeights[state.selectedMode][axis] = v;
+      syncVocalModesUI();
+      engine.updateLiveVoices();
+    });
+  });
+
+  document.getElementById('btn-reset-modes').addEventListener('click', () => {
+    for (const m of VOCAL_MODES) {
+      state.modeWeights[m.id] = { pitch: m.id === 'Natural' ? 1 : 0, timbre: m.id === 'Natural' ? 1 : 0, pron: m.id === 'Natural' ? 1 : 0 };
+    }
+    state.selectedMode = 'Natural';
+    syncVocalModesUI();
+    engine.updateLiveVoices();
+  });
+
+  // VRIL Vector Rotary Knobs
+  const knobEls = {};
+  function formatKnobVal(def, v) {
+    if (def.int) return `${Math.round(v)}${def.unit}`;
+    if (def.pct) return `${Math.round(v * 100)}%`;
+    return `${v >= 0 && def.min < 0 ? '+' : ''}${v.toFixed(1)}${def.unit}`;
+  }
+
+  function renderKnobSVG(def, v) {
+    const norm = (v - def.min) / (def.max - def.min);
+    const startDeg = -135, endDeg = 135;
+    const deg = startDeg + norm * (endDeg - startDeg);
+    const rad = (d) => (d - 90) * Math.PI / 180;
+    const r = 17, cx = 22, cy = 22;
+    const sx = cx + r * Math.cos(rad(startDeg)), sy = cy + r * Math.sin(rad(startDeg));
+    const ex = cx + r * Math.cos(rad(deg)), ey = cy + r * Math.sin(rad(deg));
+    const largeArc = (deg - startDeg) > 180 ? 1 : 0;
+    const px = cx + 11 * Math.cos(rad(deg)), py = cy + 11 * Math.sin(rad(deg));
+    return `
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(160,185,225,0.14)" stroke-width="3" stroke-dasharray="80 30" transform="rotate(135 ${cx} ${cy})"/>
+      <path d="M ${sx.toFixed(2)} ${sy.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${ex.toFixed(2)} ${ey.toFixed(2)}" fill="none" stroke="${def.color}" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="${cx}" cy="${cy}" r="11.5" fill="#0d1320" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      <line x1="${cx}" y1="${cy}" x2="${px.toFixed(2)}" y2="${py.toFixed(2)}" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+    `;
+  }
+
+  function buildKnobsUI() {
+    const grid = document.getElementById('knobs-grid');
+    grid.innerHTML = '';
+    for (const def of KNOB_DEFS) {
+      const cell = document.createElement('div');
+      cell.className = 'knob-cell';
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'knob-svg');
+      svg.setAttribute('viewBox', '0 0 44 44');
+      const lbl = document.createElement('span');
+      lbl.className = 'knob-label';
+      lbl.textContent = def.label;
+      const valEl = document.createElement('span');
+      valEl.className = 'knob-val';
+
+      cell.appendChild(svg);
+      cell.appendChild(lbl);
+      cell.appendChild(valEl);
+      grid.appendChild(cell);
+      knobEls[def.id] = { cell, svg, valEl, def };
+
+      let dragY = 0, origVal = 0;
+      cell.addEventListener('pointerdown', (e) => {
+        dragY = e.clientY;
+        origVal = state.params[def.id];
+        cell.classList.add('dragging');
+        cell.setPointerCapture(e.pointerId);
+      });
+      cell.addEventListener('pointermove', (e) => {
+        if (!cell.classList.contains('dragging')) return;
+        const delta = (dragY - e.clientY) / 130;
+        let next = origVal + delta * (def.max - def.min);
+        next = Math.round(next / def.step) * def.step;
+        next = Math.max(def.min, Math.min(def.max, next));
+        state.params[def.id] = next;
+        updateKnobEl(def.id);
+        engine.updateLiveVoices();
+      });
+      cell.addEventListener('pointerup', () => cell.classList.remove('dragging'));
+      cell.addEventListener('dblclick', () => {
+        const v = VOICES[state.voiceIdx];
+        const map = { loudness: 0, tension: v.tension, breath: v.breath, voicing: v.voicing, gender: v.gender, toneShift: v.toneShift, mouth: v.mouth, vibRate: v.vibRate, vibDepth: v.vibDepth, choir: v.choir, choirSep: v.choirSep };
+        state.params[def.id] = map[def.id] ?? 0;
+        updateKnobEl(def.id);
+        engine.updateLiveVoices();
+      });
+      updateKnobEl(def.id);
+    }
+  }
+
+  function updateKnobEl(id) {
+    const k = knobEls[id];
+    if (!k) return;
+    const v = state.params[id];
+    k.svg.innerHTML = renderKnobSVG(k.def, v);
+    k.valEl.textContent = formatKnobVal(k.def, v);
+  }
+
+  // Room XY Stage Canvas
+  const roomCanvas = document.getElementById('canvas-room-xy');
+  let roomDragging = false;
+  function drawRoomXY() {
+    const { ctx, w, h } = resizeCanvas(roomCanvas);
+    ctx.clearRect(0, 0, w, h);
+
+    // Concentric acoustic stage arcs
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+    ctx.lineWidth = 1;
+    for (let r = 20; r <= 90; r += 22) {
+      ctx.beginPath(); ctx.arc(w * 0.5, h * 0.12, r, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.moveTo(w * 0.5, 0); ctx.lineTo(w * 0.5, h); ctx.stroke();
+
+    const px = (state.fx.roomX * 0.5 + 0.5) * (w - 16) + 8;
+    const py = state.fx.roomY * (h - 16) + 8;
+    ctx.beginPath();
+    ctx.arc(px, py, 10, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#10b981';
+    ctx.shadowColor = '#10b981';
+    ctx.shadowBlur = 8;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    const panTxt = Math.abs(state.fx.roomX) < 0.08 ? 'C' : (state.fx.roomX < 0 ? `L${Math.round(-state.fx.roomX * 100)}` : `R${Math.round(state.fx.roomX * 100)}`);
+    document.getElementById('room-xy-val').textContent = `${panTxt} · ${Math.round(state.fx.roomY * 100)}%`;
+  }
+
+  function updateRoomFromPointer(e) {
+    const rect = roomCanvas.getBoundingClientRect();
+    state.fx.roomX = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
+    state.fx.roomY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    drawRoomXY();
+    engine.updateFX();
+  }
+  roomCanvas.addEventListener('pointerdown', (e) => { roomDragging = true; roomCanvas.setPointerCapture(e.pointerId); updateRoomFromPointer(e); });
+  roomCanvas.addEventListener('pointermove', (e) => { if (roomDragging) updateRoomFromPointer(e); });
+  roomCanvas.addEventListener('pointerup', () => { roomDragging = false; });
+
+  // FX Strip Sliders
+  const fxBindings = [
+    ['fx-eq-low', 'eqLow', (v) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}`],
+    ['fx-eq-mid', 'eqMid', (v) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}`],
+    ['fx-eq-hi',  'eqHi',  (v) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}`],
+    ['fx-comp-th','compTh',(v) => `${v}dB`],
+    ['fx-comp-ra','compRa',(v) => `${v}:1`],
+    ['fx-rev-pre','revPre',(v) => `${v}ms`],
+    ['fx-rev-dec','revDec',(v) => `${v.toFixed(1)}s`],
+    ['fx-rev-mix','revMix',(v) => `${v}%`]
+  ];
+  for (const [id, key, fmt] of fxBindings) {
+    const el = document.getElementById(id);
+    const valEl = document.getElementById(`${id}-v`);
+    el.addEventListener('input', () => {
+      state.fx[key] = parseFloat(el.value);
+      valEl.textContent = fmt(state.fx[key]);
+      engine.updateFX();
+    });
+  }
+
+  /* ========================================================================
+     12. PHRASE SEQUENCER TRANSPORT & PRESETS
+     ======================================================================== */
+  const activeSeqNotes = new Map(); // noteIdx -> voiceId
+  let lastFrameMs = performance.now();
+
+  function loadPhrasePreset(idx) {
+    state.presetIdx = idx;
+    const p = PHRASE_PRESETS[idx];
+    state.bpm = p.bpm;
+    state.singMode = p.mode;
+    state.notes = p.notes.map(n => ({ ...n }));
+    state.selectedNoteIdx = 0;
+    state.playheadBeat = 0;
+
+    const vIdx = VOICES.findIndex(v => v.id === p.voice);
+    if (vIdx >= 0) selectVoice(vIdx, false);
+
+    document.getElementById('bpm-slider').value = state.bpm;
+    document.getElementById('bpm-val').textContent = state.bpm;
+    syncSingRapUI();
+    syncNoteInspector();
+    buildPresetStrip();
+  }
+
+  function buildPresetStrip() {
+    const el = document.getElementById('preset-strip');
+    el.innerHTML = '';
+    PHRASE_PRESETS.forEach((p, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'preset-chip' + (state.presetIdx === i ? ' active' : '');
+      btn.textContent = p.name;
+      btn.addEventListener('click', () => {
+        stopPlayback();
+        loadPhrasePreset(i);
+        startPlayback();
+      });
+      el.appendChild(btn);
+    });
+  }
+
+  function startPlayback() {
+    engine.init();
+    state.playing = true;
+    document.getElementById('btn-play').textContent = '■ STOP';
+    document.getElementById('btn-play').classList.add('active');
+  }
+
+  function stopPlayback() {
+    state.playing = false;
+    for (const vid of activeSeqNotes.values()) engine.noteOff(vid, 0.08);
+    activeSeqNotes.clear();
+    document.getElementById('btn-play').textContent = '▶ PLAY';
+    document.getElementById('btn-play').classList.remove('active');
+  }
+
+  function stepSequencer(dtSec) {
+    if (!state.playing) return;
+    const prevBeat = state.playheadBeat;
+    state.playheadBeat += (state.bpm / 60) * dtSec;
+
+    if (state.playheadBeat >= state.totalBeats) {
+      if (state.loop) {
+        state.playheadBeat %= state.totalBeats;
+        for (const vid of activeSeqNotes.values()) engine.noteOff(vid, 0.06);
+        activeSeqNotes.clear();
+      } else {
+        state.playheadBeat = 0;
+        stopPlayback();
+        return;
+      }
+    }
+
+    const b = state.playheadBeat;
+    const bar = Math.floor(b / 4) + 1;
+    const beatInBar = Math.floor(b % 4) + 1;
+    document.getElementById('playhead-readout').textContent = `BAR ${bar}.${beatInBar}`;
+
+    state.notes.forEach((n, i) => {
+      const durJit = (hashSeed(state.seeds.dur, i) - 0.5) * 0.08;
+      const start = Math.max(0, n.start);
+      const end = n.start + Math.max(0.15, n.dur + durJit);
+      const inside = b >= start && b < end;
+      const vid = `seq_${i}`;
+
+      if (inside && !activeSeqNotes.has(i)) {
+        const timJit = (hashSeed(state.seeds.tim, i) - 0.5) * 0.16;
+        engine.noteOn(vid, n.midi, {
+          beat: b,
+          phoneme: n.phoneme,
+          phStr: n.phStr,
+          usePhonemeVowel: true,
+          vel: Math.max(0.55, Math.min(1, 0.85 + timJit))
+        });
+        activeSeqNotes.set(i, vid);
+      } else if (!inside && activeSeqNotes.has(i)) {
+        engine.noteOff(vid, state.singMode === 'rap' ? 0.05 : 0.12);
+        activeSeqNotes.delete(i);
+      }
+    });
+
+    if (activeSeqNotes.size > 0 && Math.abs(b - prevBeat) > 0.001) {
+      engine.updateLiveVoices(b);
+    }
+  }
+
+  /* ========================================================================
+     13. 2-OCTAVE PLAYABLE KEYBOARD + COMPUTER KEYS + WEBMIDI INPUT
+     ======================================================================== */
+  const WHITE_OFFSETS = [0, 2, 4, 5, 7, 9, 11];
+  const BLACK_SLOTS = [
+    { semitone: 1, afterWhite: 0 }, { semitone: 3, afterWhite: 1 },
+    { semitone: 6, afterWhite: 3 }, { semitone: 8, afterWhite: 4 }, { semitone: 10, afterWhite: 5 }
+  ];
+  const KEY_BINDINGS = {
+    z: 0, s: 1, x: 2, d: 3, c: 4, v: 5, g: 6, b: 7, h: 8, n: 9, j: 10, m: 11,
+    q: 12, '2': 13, w: 14, '3': 15, e: 16, r: 17, '5': 18, t: 19, '6': 20, y: 21, '7': 22, u: 23, i: 24
+  };
+  const keyElsByMidi = new Map();
+  let mouseKbdDown = false;
+
+  function buildKeyboard() {
+    const container = document.getElementById('piano-keys');
+    container.innerHTML = '';
+    keyElsByMidi.clear();
+    const baseMidi = (state.kbdOctave + 1) * 12;
+    document.getElementById('oct-display').textContent = `C${state.kbdOctave}–C${state.kbdOctave + 2}`;
+
+    const totalWhites = 15; // 2 octaves + top C
+    const bindByOffset = Object.fromEntries(Object.entries(KEY_BINDINGS).map(([k, v]) => [v, k.toUpperCase()]));
+
+    for (let w = 0; w < totalWhites; w++) {
+      const oct = Math.floor(w / 7);
+      const semi = oct * 12 + WHITE_OFFSETS[w % 7];
+      const midi = baseMidi + semi;
+      const key = document.createElement('div');
+      key.className = 'white-key';
+      key.innerHTML = `<span class="k-note">${midiToName(midi)}</span><span class="k-bind">${bindByOffset[semi] || ''}</span>`;
+      attachKeyEvents(key, midi);
+      container.appendChild(key);
+      keyElsByMidi.set(midi, key);
+    }
+
+    for (let oct = 0; oct < 2; oct++) {
+      for (const b of BLACK_SLOTS) {
+        const semi = oct * 12 + b.semitone;
+        const midi = baseMidi + semi;
+        const leftPct = ((oct * 7 + b.afterWhite + 0.72) / totalWhites) * 100;
+        const key = document.createElement('div');
+        key.className = 'black-key';
+        key.style.left = `${leftPct}%`;
+        key.innerHTML = `<span class="k-bind">${bindByOffset[semi] || ''}</span>`;
+        attachKeyEvents(key, midi);
+        container.appendChild(key);
+        keyElsByMidi.set(midi, key);
+      }
+    }
+    updateKeyboardHighlights();
+  }
+
+  function triggerLiveKeyOn(midi, vel = 0.88) {
+    if (state.activeMidiNotes.has(midi)) return;
+    state.activeMidiNotes.add(midi);
+    engine.noteOn(`key_${midi}`, midi, { vel });
+    document.getElementById('kbd-active-note').textContent = `${midiToName(midi)} · ${midiToHz(midi).toFixed(1)} Hz · /${state.currentPhoneme}/`;
+    updateKeyboardHighlights();
+  }
+
+  function triggerLiveKeyOff(midi) {
+    if (!state.activeMidiNotes.has(midi)) return;
+    state.activeMidiNotes.delete(midi);
+    engine.noteOff(`key_${midi}`, 0.14);
+    updateKeyboardHighlights();
+  }
+
+  function attachKeyEvents(el, midi) {
+    el.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      mouseKbdDown = true;
+      triggerLiveKeyOn(midi);
+    });
+    el.addEventListener('pointerenter', () => {
+      if (mouseKbdDown) triggerLiveKeyOn(midi);
+    });
+    el.addEventListener('pointerleave', () => {
+      if (mouseKbdDown) triggerLiveKeyOff(midi);
+    });
+    el.addEventListener('pointerup', () => {
+      mouseKbdDown = false;
+      triggerLiveKeyOff(midi);
+    });
+  }
+  window.addEventListener('pointerup', () => {
+    if (mouseKbdDown) {
+      mouseKbdDown = false;
+      for (const m of [...state.activeMidiNotes]) triggerLiveKeyOff(m);
+    }
+  });
+
+  function updateKeyboardHighlights() {
+    for (const [m, el] of keyElsByMidi.entries()) {
+      el.classList.toggle('active', state.activeMidiNotes.has(m));
+    }
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.repeat) return;
+    if (e.code === 'Space') {
+      e.preventDefault();
+      state.playing ? stopPlayback() : startPlayback();
+      return;
+    }
+    if ((e.key === 'Backspace' || e.key === 'Delete') && state.notes.length > 1) {
+      state.notes.splice(state.selectedNoteIdx, 1);
+      state.selectedNoteIdx = Math.max(0, state.selectedNoteIdx - 1);
+      syncNoteInspector();
+      return;
+    }
+    const off = KEY_BINDINGS[e.key.toLowerCase()];
+    if (off !== undefined) {
+      triggerLiveKeyOn((state.kbdOctave + 1) * 12 + off);
+    }
+  });
+  window.addEventListener('keyup', (e) => {
+    const off = KEY_BINDINGS[e.key.toLowerCase()];
+    if (off !== undefined) {
+      triggerLiveKeyOff((state.kbdOctave + 1) * 12 + off);
+    }
+  });
+
+  // WebMIDI Integration
+  function initWebMIDI() {
+    const pill = document.getElementById('midi-pill');
+    const txt = document.getElementById('midi-status');
+    if (!navigator.requestMIDIAccess) {
+      txt.textContent = 'NO MIDI';
+      return;
+    }
+    navigator.requestMIDIAccess().then((access) => {
+      const bindInputs = () => {
+        let count = 0;
+        for (const input of access.inputs.values()) {
+          count++;
+          input.onmidimessage = (msg) => {
+            const [st, d1, d2] = msg.data;
+            const cmd = st & 0xf0;
+            pill.classList.add('flash');
+            setTimeout(() => pill.classList.remove('flash'), 120);
+            if (cmd === 0x90 && d2 > 0) triggerLiveKeyOn(d1, d2 / 127);
+            else if (cmd === 0x80 || (cmd === 0x90 && d2 === 0)) triggerLiveKeyOff(d1);
+            else if (cmd === 0xb0 && d1 === 1) {
+              // Mod wheel -> Vibrato Depth
+              state.params.vibDepth = d2 / 127;
+              updateKnobEl('vibDepth');
+              engine.updateLiveVoices();
+            }
+          };
+        }
+        pill.classList.toggle('ready', count > 0);
+        txt.textContent = count > 0 ? `MIDI (${count})` : 'MIDI READY';
+      };
+      bindInputs();
+      access.onstatechange = bindInputs;
+    }).catch(() => { txt.textContent = 'MIDI OFF'; });
+  }
+
+  /* ========================================================================
+     14. TOP BAR & UI WIRING
+     ======================================================================== */
+  function selectVoice(idx, updateMode = true) {
+    state.voiceIdx = (idx + VOICES.length) % VOICES.length;
+    const v = VOICES[state.voiceIdx];
+    document.getElementById('voice-select').value = state.voiceIdx;
+    document.getElementById('voice-badge').textContent = `${v.tractCm.toFixed(1)} cm · ${v.range}`;
+
+    state.params.tension = v.tension;
+    state.params.breath = v.breath;
+    state.params.voicing = v.voicing;
+    state.params.gender = v.gender;
+    state.params.toneShift = v.toneShift;
+    state.params.mouth = v.mouth;
+    state.params.vibRate = v.vibRate;
+    state.params.vibDepth = v.vibDepth;
+    state.params.choir = v.choir;
+    state.params.choirSep = v.choirSep;
+
+    if (updateMode) {
+      for (const m of VOCAL_MODES) {
+        const active = m.id === v.mode;
+        state.modeWeights[m.id] = { pitch: active ? 1 : 0, timbre: active ? 1 : 0, pron: active ? 1 : 0 };
+      }
+      state.selectedMode = v.mode;
+    }
+    syncAllUI();
+    engine.updateLiveVoices();
+  }
+
+  function syncSingRapUI() {
+    const sBtn = document.getElementById('mode-sing');
+    const rBtn = document.getElementById('mode-rap');
+    sBtn.className = state.singMode === 'sing' ? 'active' : '';
+    rBtn.className = state.singMode === 'rap' ? 'rap-active' : '';
+  }
+
+  function syncSeedPills() {
+    document.getElementById('seed-dur').textContent = `Dur #${String(state.seeds.dur).padStart(2, '0')}`;
+    document.getElementById('seed-pit').textContent = `Pit #${String(state.seeds.pit).padStart(2, '0')}`;
+    document.getElementById('seed-tim').textContent = `Tim #${String(state.seeds.tim).padStart(2, '0')}`;
+  }
+
+  function syncAllUI() {
+    const v = VOICES[state.voiceIdx];
+    document.getElementById('voice-select').value = state.voiceIdx;
+    document.getElementById('voice-badge').textContent = `${v.tractCm.toFixed(1)} cm · ${v.range}`;
+    for (const def of KNOB_DEFS) updateKnobEl(def.id);
+    syncVocalModesUI();
+    syncSingRapUI();
+    drawRoomXY();
+    for (const [id, key, fmt] of fxBindings) {
+      document.getElementById(id).value = state.fx[key];
+      document.getElementById(`${id}-v`).textContent = fmt(state.fx[key]);
+    }
+  }
+
+  // Populate 12-Voice Selector
+  const voiceSel = document.getElementById('voice-select');
+  VOICES.forEach((v, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = v.name;
+    voiceSel.appendChild(opt);
+  });
+  voiceSel.addEventListener('change', (e) => selectVoice(parseInt(e.target.value, 10)));
+  document.getElementById('btn-voice-prev').addEventListener('click', () => selectVoice(state.voiceIdx - 1));
+  document.getElementById('btn-voice-next').addEventListener('click', () => selectVoice(state.voiceIdx + 1));
+
+  document.getElementById('mode-sing').addEventListener('click', () => { state.singMode = 'sing'; syncSingRapUI(); engine.updateLiveVoices(); });
+  document.getElementById('mode-rap').addEventListener('click', () => { state.singMode = 'rap'; syncSingRapUI(); engine.updateLiveVoices(); });
+
+  // Expressive RETAKE buttons
+  document.getElementById('btn-retake').addEventListener('click', () => {
+    state.seeds.dur = (state.seeds.dur % 99) + 1;
+    state.seeds.pit = (state.seeds.pit % 99) + 1;
+    state.seeds.tim = (state.seeds.tim % 99) + 1;
+    syncSeedPills();
+  });
+  document.getElementById('seed-dur').addEventListener('click', () => { state.seeds.dur = (state.seeds.dur % 99) + 1; syncSeedPills(); });
+  document.getElementById('seed-pit').addEventListener('click', () => { state.seeds.pit = (state.seeds.pit % 99) + 1; syncSeedPills(); });
+  document.getElementById('seed-tim').addEventListener('click', () => { state.seeds.tim = (state.seeds.tim % 99) + 1; syncSeedPills(); });
+
+  // A / B Compare
+  document.getElementById('btn-ab').addEventListener('click', (e) => {
+    state.abStore[state.abSlot] = cloneSnapshot();
+    state.abSlot = state.abSlot === 'A' ? 'B' : 'A';
+    if (!state.abStore[state.abSlot]) state.abStore[state.abSlot] = cloneSnapshot();
+    applySnapshot(state.abStore[state.abSlot]);
+    e.currentTarget.textContent = `A / B: ${state.abSlot}`;
+  });
+  document.getElementById('btn-ab-copy').addEventListener('click', () => {
+    const other = state.abSlot === 'A' ? 'B' : 'A';
+    state.abStore[other] = cloneSnapshot();
+  });
+
+  document.getElementById('btn-panic').addEventListener('click', () => {
+    stopPlayback();
+    engine.panic();
+  });
+
+  // Transport controls
+  document.getElementById('btn-play').addEventListener('click', () => { state.playing ? stopPlayback() : startPlayback(); });
+  document.getElementById('btn-loop').addEventListener('click', (e) => {
+    state.loop = !state.loop;
+    e.currentTarget.classList.toggle('active', state.loop);
+  });
+  document.getElementById('bpm-slider').addEventListener('input', (e) => {
+    state.bpm = parseInt(e.target.value, 10);
+    document.getElementById('bpm-val').textContent = state.bpm;
+  });
+
+  document.getElementById('btn-oct-down').addEventListener('click', () => { state.kbdOctave = Math.max(2, state.kbdOctave - 1); buildKeyboard(); });
+  document.getElementById('btn-oct-up').addEventListener('click', () => { state.kbdOctave = Math.min(5, state.kbdOctave + 1); buildKeyboard(); });
+
+  /* ========================================================================
+     15. 60FPS ANIMATION LOOP & LIVE METERING
+     ======================================================================== */
+  const meterBufL = new Uint8Array(128);
+  const meterBufR = new Uint8Array(128);
+
+  function updateMeters() {
+    let rmsL = 0, rmsR = 0;
+    if (engine.analyserL && engine.analyserR) {
+      engine.analyserL.getByteTimeDomainData(meterBufL);
+      engine.analyserR.getByteTimeDomainData(meterBufR);
+      for (let i = 0; i < meterBufL.length; i++) {
+        const l = (meterBufL[i] - 128) / 128;
+        const r = (meterBufR[i] - 128) / 128;
+        rmsL += l * l;
+        rmsR += r * r;
+      }
+      rmsL = Math.sqrt(rmsL / meterBufL.length);
+      rmsR = Math.sqrt(rmsR / meterBufR.length);
+    }
+    const lvl = Math.min(1, (rmsL + rmsR) * 2.4);
+    state.liveActivity = state.liveActivity * 0.78 + Math.max(lvl, engine.voices.size > 0 ? 0.35 : 0) * 0.22;
+    state.liveConsonantBurst *= 0.86;
+
+    document.getElementById('meter-l').style.width = `${Math.min(100, rmsL * 320)}%`;
+    document.getElementById('meter-r').style.width = `${Math.min(100, rmsR * 320)}%`;
+
+    if (engine.comp) {
+      const gr = Math.max(0, -engine.comp.reduction);
+      document.getElementById('fx-gr-readout').textContent = `GR: -${gr.toFixed(1)} dB`;
+      document.getElementById('gr-meter-fill').style.width = `${Math.min(100, gr * 6.5)}%`;
+    }
+  }
+
+  function frame(nowMs) {
+    const dt = Math.min(0.05, (nowMs - lastFrameMs) / 1000);
+    lastFrameMs = nowMs;
+    const t = nowMs / 1000;
+
+    stepSequencer(dt);
+    updateMeters();
+    drawVocalTract(t);
+    drawSpectrum(t);
+    drawVowelPad(t);
+    drawPianoRoll();
+    drawParameterLane();
+
+    requestAnimationFrame(frame);
+  }
+
+  /* ========================================================================
+     16. BOOTSTRAP WORKSTATION
+     ======================================================================== */
+  buildKnobsUI();
+  buildLaneTabs();
+  buildKeyboard();
+  loadPhrasePreset(0);
+  syncSeedPills();
+  state.abStore.A = cloneSnapshot();
+  state.abStore.B = cloneSnapshot();
+  initWebMIDI();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.0.0",
+  "voice_name": "female_soprano_mezzo",
+  "source_mode": "benchmark_wav_folder",
+  "vocal_tract_length_cm": 15.62,
+  "glottal_source": {
+    "base_rd": 0.905,
+    "base_h1_h2_corrected_db": 2.44,
+    "post_voiceless_breathiness": {
+      "delta_h1_h2_db": 6.2,
+      "delta_rd": 0.85,
+      "decay_tau_ms": 35.0,
+      "window_ms": [
+        0.0,
+        65.0
+      ],
+      "source": "literature_prior"
+    }
+  },
+  "vibrato": {
+    "rate_hz": 5.6,
+    "depth_cents": 45.0,
+    "onset_delay_ms": 240.0,
+    "source": "literature_prior"
+  },
+  "locus_equations": {
+    "bilabial": {
+      "slope_k": 0.83,
+      "intercept_c_hz": 295.0,
+      "r_squared": null,
+      "source": "literature_prior"
+    },
+    "alveolar": {
+      "slope_k": 0.41,
+      "intercept_c_hz": 1140.0,
+      "r_squared": null,
+      "source": "literature_prior"
+    },
+    "velar": {
+      "slope_k": 0.68,
+      "intercept_c_hz": 540.0,
+      "r_squared": null,
+      "source": "literature_prior"
+    }
+  },
+  "vowels": {
+    "a": {
+      "formants_hz": [
+        805.9,
+        1193.0,
+        2831.7,
+        3890.7
+      ],
+      "rd_estimate": 0.905,
+      "h1_h2_corrected_db": 2.44,
+      "n_samples": 1
+    },
+    "e": {
+      "formants_hz": [
+        560.3,
+        2360.5,
+        2943.2,
+        3951.3
+      ],
+      "rd_estimate": 1.27,
+      "h1_h2_corrected_db": 6.49,
+      "n_samples": 1
+    },
+    "i": {
+      "formants_hz": [
+        308.4,
+        2811.9,
+        3298.6,
+        4260.0
+      ],
+      "rd_estimate": 0.904,
+      "h1_h2_corrected_db": 2.44,
+      "n_samples": 1
+    },
+    "o": {
+      "formants_hz": [
+        526.0,
+        975.3,
+        2677.8,
+        3869.6
+      ],
+      "rd_estimate": 0.862,
+      "h1_h2_corrected_db": 1.97,
+      "n_samples": 1
+    },
+    "u": {
+      "formants_hz": [
+        480.0,
+        1034.0,
+        2643.8,
+        3766.5
+      ],
+      "rd_estimate": 2.092,
+      "h1_h2_corrected_db": 15.62,
+      "n_samples": 1
+    }
+  },
+  "parameter_sweeps": {
+    "tension": {
+      "parameter": "tension",
+      "centroid_start_hz": 1063.2,
+      "centroid_mid_hz": 1092.2,
+      "centroid_end_hz": 1125.3,
+      "rd_start": 1.59,
+      "rd_end": 0.666,
+      "h1_h2_delta_db": -10.26,
+      "hnr_delta_db": 0.48,
+      "rms_delta_db": 7.53,
+      "f1_end_to_start_ratio": 1.025,
+      "vtl_start_cm": 15.65,
+      "vtl_end_cm": 15.57
+    },
+    "breathiness": {
+      "parameter": "breathiness",
+      "centroid_start_hz": 1089.1,
+      "centroid_mid_hz": 1086.2,
+      "centroid_end_hz": 1088.6,
+      "rd_start": 0.903,
+      "rd_end": 0.903,
+      "h1_h2_delta_db": 0.01,
+      "hnr_delta_db": -0.73,
+      "rms_delta_db": 0.01,
+      "f1_end_to_start_ratio": 1.005,
+      "vtl_start_cm": 15.55,
+      "vtl_end_cm": 15.56
+    },
+    "gender": {
+      "parameter": "gender",
+      "centroid_start_hz": 1238.0,
+      "centroid_mid_hz": 1092.1,
+      "centroid_end_hz": 960.8,
+      "rd_start": 0.869,
+      "rd_end": 0.785,
+      "h1_h2_delta_db": -0.92,
+      "hnr_delta_db": 2.82,
+      "rms_delta_db": 2.37,
+      "f1_end_to_start_ratio": 0.771,
+      "vtl_start_cm": 14.02,
+      "vtl_end_cm": 17.8
+    },
+    "mouthOpening": {
+      "parameter": "mouthOpening",
+      "centroid_start_hz": 992.0,
+      "centroid_mid_hz": 1093.5,
+      "centroid_end_hz": 1171.9,
+      "rd_start": 0.809,
+      "rd_end": 0.837,
+      "h1_h2_delta_db": 0.31,
+      "hnr_delta_db": -8.79,
+      "rms_delta_db": 7.19,
+      "f1_end_to_start_ratio": 1.357,
+      "vtl_start_cm": 15.54,
+      "vtl_end_cm": 15.6
+    },
+    "toneShift": {
+      "parameter": "toneShift",
+      "centroid_start_hz": 960.4,
+      "centroid_mid_hz": 1089.2,
+      "centroid_end_hz": 1257.6,
+      "rd_start": 0.763,
+      "rd_end": 0.898,
+      "h1_h2_delta_db": 1.5,
+      "hnr_delta_db": -1.89,
+      "rms_delta_db": -0.19,
+      "f1_end_to_start_ratio": 1.37,
+      "vtl_start_cm": 18.41,
+      "vtl_end_cm": 13.68
+    },
+    "voicing": {
+      "parameter": "voicing",
+      "centroid_start_hz": 1107.8,
+      "centroid_mid_hz": 1181.9,
+      "centroid_end_hz": 1224.4,
+      "rd_start": 0.903,
+      "rd_end": 0.796,
+      "h1_h2_delta_db": -1.19,
+      "hnr_delta_db": -13.33,
+      "rms_delta_db": -3.29,
+      "f1_end_to_start_ratio": 1.087,
+      "vtl_start_cm": 15.61,
+      "vtl_end_cm": 15.71
+    }
+  },
+  "extra": {
+    "all_benchmark_voices": {
+      "female_soprano_mezzo": {
+        "estimated_vtl_cm": 15.62,
+        "mean_rd": 1.207,
+        "vowels": {
+          "a": [
+            805.9,
+            1193.0,
+            2831.7,
+            3890.7
+          ],
+          "e": [
+            560.3,
+            2360.5,
+            2943.2,
+            3951.3
+          ],
+          "i": [
+            308.4,
+            2811.9,
+            3298.6,
+            4260.0
+          ],
+          "o": [
+            526.0,
+            975.3,
+            2677.8,
+            3869.6
+          ],
+          "u": [
+            480.0,
+            1034.0,
+            2643.8,
+            3766.5
+          ]
+        }
+      },
+      "male_baritone_tenor": {
+        "estimated_vtl_cm": 18.11,
+        "mean_rd": 0.719,
+        "vowels": {
+          "a": [
+            717.0,
+            1087.2,
+            2448.7,
+            3381.9,
+            4325.6
+          ],
+          "e": [
+            525.5,
+            1825.4,
+            2497.1,
+            3487.5,
+            4348.5
+          ],
+          "i": [
+            265.6,
+            2276.0,
+            3006.5,
+            3687.4,
+            4526.2
+          ],
+          "o": [
+            446.2,
+            801.0,
+            2397.0,
+            3276.5
+          ],
+          "u": [
+            280.8,
+            850.1,
+            2234.6,
+            3226.8
+          ]
+        }
+      }
+    }
+  }
+}

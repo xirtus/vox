@@ -1,0 +1,1672 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Synthesizer V Studio 2 Parity & Human Vocal Acoustics Reference Specification",
+  "sources": [
+    "Dreamtonics Synthesizer V Studio 2 Pro (v2.0.x, component_version=131841, .svp schema v204) public AU metadata, .svp schema, and translation strings",
+    "Peterson, G. E., & Barney, H. L. (1952). Control methods used in a study of the vowels. JASA, 24(2), 175-184.",
+    "Hillenbrand, J., Getty, L. A., Clark, M. J., & Wheeler, K. (1995). Acoustic characteristics of American English vowels. JASA, 97(5), 3099-3111.",
+    "Fant, G., Liljencrants, J., & Lin, Q. (1985). A four-parameter model of glottal flow. STL-QPSR, 26(4), 1-13.",
+    "Fant, G. (1995). The LF-model revisited. Transformations and frequency domain analysis. STL-QPSR, 36(2-3), 119-156.",
+    "Sundberg, J. (1974). Articulatory interpretation of the 'singing formant'. JASA, 55(4), 838-844.",
+    "Sundberg, J. (1987). The Science of the Singing Voice. Northern Illinois University Press.",
+    "Story, B. H. (2008). Comparison of magnetic resonance imaging-based vocal tract area functions obtained from the same speaker in 1994 and 2002. JASA, 123(1), 327-335.",
+    "Klatt, D. H. (1980). Software for a cascade/parallel formant synthesizer. JASA, 67(3), 971-995."
+  ],
+  "environment_audit": {
+    "app_bundle": "/Applications/Synthesizer V Studio 2 Pro.app",
+    "system_support_dir": "/Library/Application Support/Dreamtonics/Synthesizer V Studio 2",
+    "user_support_dir": "/Users/xmacbookm5/Library/Application Support/Dreamtonics/Synthesizer V Studio 2",
+    "au_components": {
+      "instrument": {
+        "code": "aumu SVS2 Dtnc",
+        "name": "Dreamtonics Co., Ltd.: Synthesizer V Studio 2 Plugin",
+        "component_version": 131841,
+        "output_buses": 16,
+        "flat_au_parameter_count": 0,
+        "state_mechanism": "fullState['jucePluginState'] embeds UTF-8 JSON {'projectPath', 'projectContent'} containing .svp v204 JSON",
+        "au_params_file": "/Users/xmacbookm5/Projects/pms-education/ref/vocal_synth/au_params.json"
+      },
+      "ara_effect": {
+        "code": "aumf SV2A Dtnc",
+        "name": "Dreamtonics Co., Ltd.: Synthesizer V Studio 2 ARA Plugin",
+        "component_version": 131841,
+        "input_buses": 1,
+        "output_buses": 1,
+        "flat_au_parameter_count": 0
+      }
+    },
+    "installed_voice_databases_count": 8,
+    "installed_voice_databases": [
+      {
+        "uuid": "03dd5f24-7d2b-4f29-ae95-296e2641a18b",
+        "versions": [
+          "109"
+        ],
+        "total_bytes": 40870683,
+        "tier_estimate": "compact_or_choir"
+      },
+      {
+        "uuid": "07b4a0b0-d489-4750-aeb6-4d5fec846b31",
+        "versions": [
+          "205"
+        ],
+        "total_bytes": 132907946,
+        "tier_estimate": "full_ai_v2"
+      },
+      {
+        "uuid": "22465cf7-80ca-4bff-9009-b6863d5f874b",
+        "versions": [
+          "205"
+        ],
+        "total_bytes": 132914623,
+        "tier_estimate": "full_ai_v2"
+      },
+      {
+        "uuid": "31cebfdf-738f-4051-935c-744cff61848d",
+        "versions": [
+          "104"
+        ],
+        "total_bytes": 40873371,
+        "tier_estimate": "compact_or_choir"
+      },
+      {
+        "uuid": "8ffb1aca-e5e9-4840-a1ab-041ea3e2df0a",
+        "versions": [
+          "205"
+        ],
+        "total_bytes": 132911672,
+        "tier_estimate": "full_ai_v2"
+      },
+      {
+        "uuid": "a1396c08-b18b-4e6d-8440-51aa8484de2e",
+        "versions": [
+          "201"
+        ],
+        "total_bytes": 142964564,
+        "tier_estimate": "full_ai_v2"
+      },
+      {
+        "uuid": "c4a9969b-1a4d-43af-9e95-98f7f84814d2",
+        "versions": [
+          "112"
+        ],
+        "total_bytes": 41174408,
+        "tier_estimate": "compact_or_choir"
+      },
+      {
+        "uuid": "e600acbb-a2b2-4c34-9e56-e5b85c241fac",
+        "versions": [
+          "112"
+        ],
+        "total_bytes": 40874287,
+        "tier_estimate": "compact_or_choir"
+      }
+    ],
+    "catalog_meta_entries_count": 110,
+    "offline_au_render_probe": {
+      "tested_candidates": [
+        "Liam",
+        "Mai 2",
+        "Mo Xu",
+        "Natalie 2",
+        "SOLARIA II"
+      ],
+      "result": "silence (maxPeak=0.0)",
+      "reason": "Synthesizer V Studio 2 Pro encrypts installed database manifests by UUID and requires interactive GUI voicebank selection / live-render loop to populate audio buffers."
+    },
+    "cc0_vocal_corpus_on_disk": {
+      "found": false,
+      "checked_locations": [
+        "/Users/xmacbookm5/Projects/pms-education/ref/",
+        "/Users/xmacbookm5/Projects/pms-education/tools/render_cc0_sfz.py"
+      ],
+      "benchmark_wavs_strategy": "Synthesized clean 48 kHz 24-bit-equivalent float/PCM16 LF-glottal + 5-formant cascade + aspiration reference WAVs directly from the published acoustic equations below."
+    }
+  },
+  "synthv2_parameters": {
+    "automation_curves": {
+      "pitchDelta": {
+        "display_name": "Pitch Deviation",
+        "svp_key": "pitchDelta",
+        "unit": "cents",
+        "min": -1200.0,
+        "max": 1200.0,
+        "default": 0.0,
+        "interpolation": [
+          "cubic",
+          "linear",
+          "cosine"
+        ],
+        "physical_meaning": "Continuous F0 deviation from the note's nominal MIDI pitch (100 cents = 1 semitone), including portamento, scoop, overshoot, and micro-intonation."
+      },
+      "vibratoEnv": {
+        "display_name": "Vibrato Envelope",
+        "svp_key": "vibratoEnv",
+        "unit": "normalized_multiplier",
+        "min": 0.0,
+        "max": 2.0,
+        "default": 1.0,
+        "typical_vibrato_rate_hz": [
+          4.8,
+          6.5
+        ],
+        "typical_vibrato_depth_cents": [
+          20.0,
+          90.0
+        ],
+        "physical_meaning": "Time-varying envelope scaling vibrato depth (both FM pitch modulation and coupled AM/formant-breathing vibrato)."
+      },
+      "loudness": {
+        "display_name": "Loudness",
+        "svp_key": "loudness",
+        "unit": "dB",
+        "min": -48.0,
+        "max": 12.0,
+        "default": 0.0,
+        "physical_meaning": "Perceptual vocal intensity (subglottal pressure Ps proxy); higher loudness also increases high-frequency harmonic energy (spectral tilt flattens ~1-2 dB/oct per +6 dB SPL)."
+      },
+      "tension": {
+        "display_name": "Tension",
+        "svp_key": "tension",
+        "unit": "normalized_bipolar",
+        "min": -1.0,
+        "max": 1.0,
+        "default": 0.0,
+        "physical_meaning": "Vocal fold adduction / medial compression. Maps inversely to LF glottal Rd: -1.0 = relaxed/fluty (Rd ~ 2.2, steep spectral tilt, high H1-H2), 0.0 = modal (Rd ~ 1.0), +1.0 = pressed/belted (Rd ~ 0.35, strong upper harmonics, low H1-H2)."
+      },
+      "breathiness": {
+        "display_name": "Breathiness",
+        "svp_key": "breathiness",
+        "unit": "normalized_bipolar",
+        "min": -1.0,
+        "max": 1.0,
+        "default": 0.0,
+        "physical_meaning": "Glottal chink turbulent aspiration noise level. Modulated by the glottal open phase (glottal-synchronous aspiration) and filtered by the upper vocal tract (F2-F5)."
+      },
+      "voicing": {
+        "display_name": "Voicing",
+        "svp_key": "voicing",
+        "unit": "normalized_unipolar",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 1.0,
+        "physical_meaning": "Periodic-to-aperiodic excitation mix. 1.0 = fully voiced glottal pulse train; 0.0 = completely unvoiced/whispered turbulent noise exciting the same vocal tract formants."
+      },
+      "gender": {
+        "display_name": "Gender",
+        "svp_key": "gender",
+        "unit": "normalized_bipolar",
+        "min": -1.0,
+        "max": 1.0,
+        "default": 0.0,
+        "physical_meaning": "Vocal tract length (VTL) scaling independent of F0. -1.0 = shorter/brighter female/child tract (formants x1.18 to x1.25); 0.0 = nominal (x1.0); +1.0 = longer/darker male/bass tract (formants x0.80 to x0.85)."
+      },
+      "toneShift": {
+        "display_name": "Tone Shift",
+        "svp_key": "toneShift",
+        "unit": "cents",
+        "min": -400.0,
+        "max": 400.0,
+        "default": 0.0,
+        "physical_meaning": "Shifts the spectral/timbral register envelope in cents without changing F0 (analogous to singing the same note with a higher/lower register placement or formant-envelope transposition)."
+      },
+      "mouthOpening": {
+        "display_name": "Mouth Opening",
+        "svp_key": "mouthOpening",
+        "unit": "normalized_bipolar",
+        "min": -1.0,
+        "max": 1.0,
+        "default": 0.0,
+        "physical_meaning": "Mandible/lip aperture control (new in SynthV Studio 2). +1.0 widens jaw opening (raises F1 by +15% to +25%, boosts high-frequency lip radiation +3 to +5 dB); -1.0 closes jaw/lips (lowers F1 by -15% to -25%, damps radiation above 2.5 kHz)."
+      }
+    },
+    "vocal_modes": {
+      "svp_keys": [
+        "vocalModePreset",
+        "vocalModeParams",
+        "vocalModeInherited"
+      ],
+      "weight_range": [
+        0.0,
+        1.5
+      ],
+      "sub_dimensions": {
+        "pitch": {
+          "range": [
+            0.0,
+            1.0
+          ],
+          "default": 1.0,
+          "description": "Controls how strongly the vocal mode influences F0 contour, onset scoops, and vibrato style."
+        },
+        "timbre": {
+          "range": [
+            0.0,
+            1.0
+          ],
+          "default": 1.0,
+          "description": "Controls how strongly the vocal mode influences glottal Rd, formant brightness, and aspiration."
+        },
+        "pronunciation": {
+          "range": [
+            0.0,
+            1.0
+          ],
+          "default": 1.0,
+          "description": "Controls how strongly the vocal mode influences vowel coloration, consonant crispness, and coarticulation."
+        }
+      },
+      "canonical_archetypes": [
+        "Clear",
+        "Soft",
+        "Power",
+        "Belt",
+        "Solid",
+        "Airy",
+        "Dark",
+        "Light",
+        "Chest",
+        "Falsetto",
+        "Opera",
+        "Soul"
+      ]
+    },
+    "choir_seating_separation": {
+      "svp_key": "choirSeatingSeparation",
+      "display_name": "Choir Spread",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "default": 0.7,
+      "physical_meaning": "Stereo/spatial spread and per-singer micro-timing/pitch/formant decorrelation across ensemble members; includes member position shuffle."
+    },
+    "retakes": {
+      "svp_key": "takes",
+      "fields": [
+        "activeTakeId",
+        "seedDuration",
+        "seedPitch",
+        "seedTimbre",
+        "liked"
+      ],
+      "note_level_keys": [
+        "pitchTakes",
+        "timbreTakes"
+      ],
+      "expressiveness_range": [
+        0.0,
+        2.0
+      ],
+      "physical_meaning": "Deterministic PRNG seeds controlling independent stochastic micro-variations in phoneme durations (seedDuration), F0 gestures/vibrato (seedPitch), and glottal/formant timbre (seedTimbre)."
+    },
+    "phoneme_timing_and_strength": {
+      "consonant_duration_scale": {
+        "range": [
+          0.2,
+          2.0
+        ],
+        "default": 1.0,
+        "description": "Scales duration of plosives and sibilants."
+      },
+      "consonant_strength": {
+        "range": [
+          -1.0,
+          1.0
+        ],
+        "default": 0.0,
+        "description": "Scales burst/frication amplitude of consonants."
+      },
+      "per_phoneme_duration_multiplier": {
+        "range": [
+          0.2,
+          2.0
+        ],
+        "default": 1.0
+      },
+      "per_phoneme_strength": {
+        "range": [
+          -1.0,
+          1.0
+        ],
+        "default": 0.0
+      },
+      "phoneme_classes": [
+        "Vowel",
+        "Semivowel",
+        "Diphthong",
+        "Stop",
+        "Fricative",
+        "Affricate",
+        "Nasal",
+        "Liquid",
+        "Coda",
+        "Silence",
+        "Closure",
+        "Vocal Fry",
+        "Breath"
+      ]
+    },
+    "sing_rap_modes": {
+      "modes": [
+        "singing",
+        "rap"
+      ],
+      "sing_controls": [
+        "pitchControlCurves",
+        "pitchControlPoints",
+        "vibratoModulation",
+        "instantMode"
+      ],
+      "rap_controls": {
+        "rapIntonation": {
+          "range": [
+            -1.0,
+            1.0
+          ],
+          "default": 0.0,
+          "description": "Pitch inflection excursion for rhythmic speech-singing."
+        },
+        "rapAccent": {
+          "range": [
+            -1.0,
+            1.0
+          ],
+          "default": 0.0,
+          "description": "Syllabic stress and transient onset punch."
+        },
+        "toneShift": {
+          "range": [
+            -400.0,
+            400.0
+          ],
+          "default": 0.0
+        }
+      }
+    },
+    "aspiration_output": {
+      "svp_key": "renderConfig.aspirationFormat",
+      "modes": [
+        "noAspiration",
+        "aspirationOnly",
+        "aspirationIsolated"
+      ],
+      "description": "Separates the aperiodic/turbulent aspiration component from the harmonic voiced component onto dedicated mixer/output buses."
+    },
+    "channel_strip_fx": {
+      "room": {
+        "svp_key": "fxParams.room",
+        "params": {
+          "enabled": false,
+          "positionX": {
+            "range": [
+              -1.0,
+              1.0
+            ],
+            "default": 0.0
+          },
+          "positionY": {
+            "range": [
+              -1.0,
+              1.0
+            ],
+            "default": 0.0
+          },
+          "size": {
+            "unit": "meters",
+            "range": [
+              3.0,
+              40.0
+            ],
+            "default": 15.0
+          },
+          "reflectionGain": {
+            "unit": "dB",
+            "range": [
+              -24.0,
+              6.0
+            ],
+            "default": 0.0
+          }
+        }
+      },
+      "postRoomEq": {
+        "svp_key": "fxParams.postRoomEq",
+        "params": {
+          "enabled": false,
+          "lowShelf": {
+            "freq_hz": 25.0,
+            "gain_db": 0.0
+          },
+          "peaking_bands": [
+            {
+              "band": 1,
+              "default_freq_hz": 117.7,
+              "default_gain_db": 0.0,
+              "default_q": 0.71
+            },
+            {
+              "band": 2,
+              "default_freq_hz": 692.8,
+              "default_gain_db": 0.0,
+              "default_q": 0.71
+            },
+            {
+              "band": 3,
+              "default_freq_hz": 4077.7,
+              "default_gain_db": 0.0,
+              "default_q": 0.71
+            }
+          ]
+        }
+      },
+      "compressor": {
+        "svp_key": "fxParams.compressor",
+        "params": {
+          "enabled": false,
+          "attack_ms": {
+            "default": 0.0,
+            "range": [
+              0.0,
+              100.0
+            ]
+          },
+          "ratio": {
+            "default": 4.0,
+            "range": [
+              1.0,
+              20.0
+            ]
+          },
+          "threshold_db": {
+            "default": -10.0,
+            "range": [
+              -48.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "reverb": {
+        "svp_key": "fxParams.reverb",
+        "params": {
+          "enabled": false,
+          "type": "clean",
+          "preDelay_s": {
+            "default": 0.05,
+            "range": [
+              0.0,
+              0.2
+            ]
+          },
+          "decay_s": {
+            "default": 1.0,
+            "range": [
+              0.2,
+              8.0
+            ]
+          },
+          "dryWetRatio": {
+            "default": 0.5,
+            "range": [
+              0.0,
+              1.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "human_vocal_acoustics": {
+    "voice_classifications": {
+      "bass": {
+        "sex": "male",
+        "f0_range_hz": [
+          82.4,
+          329.6
+        ],
+        "midi_range": [
+          40,
+          64
+        ],
+        "vtl_cm": 18.2,
+        "formant_scale": 0.94,
+        "singers_formant_hz": 2750.0
+      },
+      "baritone": {
+        "sex": "male",
+        "f0_range_hz": [
+          98.0,
+          392.0
+        ],
+        "midi_range": [
+          43,
+          67
+        ],
+        "vtl_cm": 17.5,
+        "formant_scale": 1.0,
+        "singers_formant_hz": 2850.0
+      },
+      "tenor": {
+        "sex": "male",
+        "f0_range_hz": [
+          130.8,
+          523.3
+        ],
+        "midi_range": [
+          48,
+          72
+        ],
+        "vtl_cm": 16.8,
+        "formant_scale": 1.04,
+        "singers_formant_hz": 2950.0
+      },
+      "alto": {
+        "sex": "female",
+        "f0_range_hz": [
+          174.6,
+          698.5
+        ],
+        "midi_range": [
+          53,
+          77
+        ],
+        "vtl_cm": 15.0,
+        "formant_scale": 0.96,
+        "singers_formant_hz": 3050.0
+      },
+      "soprano": {
+        "sex": "female",
+        "f0_range_hz": [
+          261.6,
+          1046.5
+        ],
+        "midi_range": [
+          60,
+          84
+        ],
+        "vtl_cm": 14.1,
+        "formant_scale": 1.02,
+        "singers_formant_hz": 3200.0
+      }
+    },
+    "vowel_formants_hz": {
+      "description": "F1-F5 center frequencies and B1-B5 bandwidths (Hz) synthesized from Peterson & Barney (1952), Hillenbrand et al. (1995), and Story (2008). Male baseline = Baritone (VTL 17.5 cm); Female baseline = Mezzo/Soprano (VTL 14.5 cm). Apply voice_classifications[type].formant_scale for Bass/Tenor/Alto/Soprano.",
+      "male": {
+        "a": {
+          "ipa": "\u0251",
+          "example": "father",
+          "F": [
+            730,
+            1090,
+            2440,
+            3400,
+            4400
+          ],
+          "B": [
+            80,
+            90,
+            120,
+            180,
+            250
+          ]
+        },
+        "ae": {
+          "ipa": "\u00e6",
+          "example": "had",
+          "F": [
+            660,
+            1720,
+            2410,
+            3350,
+            4350
+          ],
+          "B": [
+            75,
+            100,
+            130,
+            180,
+            250
+          ]
+        },
+        "e": {
+          "ipa": "e",
+          "example": "bed/eh",
+          "F": [
+            530,
+            1840,
+            2480,
+            3500,
+            4450
+          ],
+          "B": [
+            65,
+            95,
+            125,
+            180,
+            250
+          ]
+        },
+        "eh": {
+          "ipa": "\u025b",
+          "example": "head",
+          "F": [
+            580,
+            1790,
+            2450,
+            3450,
+            4400
+          ],
+          "B": [
+            70,
+            100,
+            130,
+            180,
+            250
+          ]
+        },
+        "i": {
+          "ipa": "i",
+          "example": "heed",
+          "F": [
+            270,
+            2290,
+            3010,
+            3700,
+            4600
+          ],
+          "B": [
+            55,
+            90,
+            140,
+            190,
+            260
+          ]
+        },
+        "ih": {
+          "ipa": "\u026a",
+          "example": "hid",
+          "F": [
+            390,
+            1990,
+            2550,
+            3550,
+            4450
+          ],
+          "B": [
+            60,
+            90,
+            130,
+            180,
+            250
+          ]
+        },
+        "o": {
+          "ipa": "o",
+          "example": "go/oh",
+          "F": [
+            450,
+            840,
+            2410,
+            3300,
+            4250
+          ],
+          "B": [
+            65,
+            80,
+            120,
+            175,
+            240
+          ]
+        },
+        "aw": {
+          "ipa": "\u0254",
+          "example": "hawed",
+          "F": [
+            570,
+            840,
+            2410,
+            3320,
+            4280
+          ],
+          "B": [
+            70,
+            85,
+            120,
+            175,
+            240
+          ]
+        },
+        "u": {
+          "ipa": "u",
+          "example": "who'd",
+          "F": [
+            300,
+            870,
+            2240,
+            3250,
+            4200
+          ],
+          "B": [
+            55,
+            75,
+            115,
+            175,
+            240
+          ]
+        },
+        "uh": {
+          "ipa": "\u028a",
+          "example": "hood",
+          "F": [
+            440,
+            1020,
+            2240,
+            3280,
+            4250
+          ],
+          "B": [
+            65,
+            85,
+            115,
+            175,
+            240
+          ]
+        },
+        "ah": {
+          "ipa": "\u028c",
+          "example": "hud",
+          "F": [
+            640,
+            1190,
+            2390,
+            3380,
+            4350
+          ],
+          "B": [
+            75,
+            90,
+            125,
+            180,
+            250
+          ]
+        },
+        "er": {
+          "ipa": "\u025d",
+          "example": "heard",
+          "F": [
+            490,
+            1350,
+            1690,
+            3300,
+            4300
+          ],
+          "B": [
+            65,
+            95,
+            115,
+            180,
+            250
+          ]
+        }
+      },
+      "female": {
+        "a": {
+          "ipa": "\u0251",
+          "example": "father",
+          "F": [
+            850,
+            1220,
+            2810,
+            3900,
+            4950
+          ],
+          "B": [
+            90,
+            105,
+            140,
+            200,
+            280
+          ]
+        },
+        "ae": {
+          "ipa": "\u00e6",
+          "example": "had",
+          "F": [
+            860,
+            2050,
+            2850,
+            3950,
+            4950
+          ],
+          "B": [
+            90,
+            115,
+            150,
+            200,
+            280
+          ]
+        },
+        "e": {
+          "ipa": "e",
+          "example": "bed/eh",
+          "F": [
+            610,
+            2330,
+            2990,
+            4050,
+            5050
+          ],
+          "B": [
+            75,
+            110,
+            150,
+            205,
+            285
+          ]
+        },
+        "eh": {
+          "ipa": "\u025b",
+          "example": "head",
+          "F": [
+            690,
+            2150,
+            2900,
+            4000,
+            5000
+          ],
+          "B": [
+            80,
+            110,
+            145,
+            200,
+            280
+          ]
+        },
+        "i": {
+          "ipa": "i",
+          "example": "heed",
+          "F": [
+            310,
+            2790,
+            3310,
+            4250,
+            5200
+          ],
+          "B": [
+            60,
+            105,
+            160,
+            210,
+            290
+          ]
+        },
+        "ih": {
+          "ipa": "\u026a",
+          "example": "hid",
+          "F": [
+            430,
+            2480,
+            3070,
+            4100,
+            5050
+          ],
+          "B": [
+            65,
+            105,
+            150,
+            205,
+            285
+          ]
+        },
+        "o": {
+          "ipa": "o",
+          "example": "go/oh",
+          "F": [
+            500,
+            920,
+            2710,
+            3850,
+            4850
+          ],
+          "B": [
+            70,
+            90,
+            135,
+            195,
+            275
+          ]
+        },
+        "aw": {
+          "ipa": "\u0254",
+          "example": "hawed",
+          "F": [
+            590,
+            920,
+            2710,
+            3850,
+            4850
+          ],
+          "B": [
+            75,
+            95,
+            135,
+            195,
+            275
+          ]
+        },
+        "u": {
+          "ipa": "u",
+          "example": "who'd",
+          "F": [
+            370,
+            950,
+            2670,
+            3800,
+            4800
+          ],
+          "B": [
+            60,
+            85,
+            130,
+            195,
+            270
+          ]
+        },
+        "uh": {
+          "ipa": "\u028a",
+          "example": "hood",
+          "F": [
+            470,
+            1160,
+            2680,
+            3820,
+            4820
+          ],
+          "B": [
+            70,
+            95,
+            135,
+            195,
+            275
+          ]
+        },
+        "ah": {
+          "ipa": "\u028c",
+          "example": "hud",
+          "F": [
+            760,
+            1400,
+            2780,
+            3900,
+            4900
+          ],
+          "B": [
+            85,
+            105,
+            140,
+            200,
+            280
+          ]
+        },
+        "er": {
+          "ipa": "\u025d",
+          "example": "heard",
+          "F": [
+            500,
+            1640,
+            1960,
+            3850,
+            4850
+          ],
+          "B": [
+            70,
+            105,
+            130,
+            200,
+            280
+          ]
+        }
+      },
+      "soprano_high_pitch_formant_tuning": {
+        "description": "Above F0 > 500 Hz (C5+), sopranos widen jaw opening so F1 tracks F0 (F1 >= 1.05 * F0) to prevent loss of fundamental energy (Sundberg 1987)."
+      }
+    },
+    "lf_glottal_model": {
+      "description": "Liljencrants-Fant (LF) differentiated glottal flow model parameterized by Fant (1995) global waveshape Rd.",
+      "rd_parameter_range": {
+        "pressed_belt": {
+          "Rd": 0.35,
+          "synthv_tension": 1.0,
+          "Oq": 0.38,
+          "Ra": 0.008,
+          "Rk": 0.25,
+          "Rg": 1.35,
+          "spectral_tilt_db_per_oct": -9.0,
+          "H1_minus_H2_db": -2.0
+        },
+        "firm_chest": {
+          "Rd": 0.7,
+          "synthv_tension": 0.5,
+          "Oq": 0.48,
+          "Ra": 0.015,
+          "Rk": 0.3,
+          "Rg": 1.22,
+          "spectral_tilt_db_per_oct": -11.5,
+          "H1_minus_H2_db": 1.5
+        },
+        "modal": {
+          "Rd": 1.0,
+          "synthv_tension": 0.0,
+          "Oq": 0.56,
+          "Ra": 0.023,
+          "Rk": 0.34,
+          "Rg": 1.15,
+          "spectral_tilt_db_per_oct": -13.5,
+          "H1_minus_H2_db": 4.0
+        },
+        "soft_relaxed": {
+          "Rd": 1.7,
+          "synthv_tension": -0.5,
+          "Oq": 0.72,
+          "Ra": 0.055,
+          "Rk": 0.43,
+          "Rg": 1.02,
+          "spectral_tilt_db_per_oct": -17.5,
+          "H1_minus_H2_db": 9.5
+        },
+        "breathy_falsetto": {
+          "Rd": 2.5,
+          "synthv_tension": -1.0,
+          "Oq": 0.88,
+          "Ra": 0.11,
+          "Rk": 0.52,
+          "Rg": 0.92,
+          "spectral_tilt_db_per_oct": -22.0,
+          "H1_minus_H2_db": 15.0
+        }
+      },
+      "fant_1995_regression_equations": {
+        "Ra_percent": "(-1.0 + 4.8 * Rd)  [clamped >= 0.4%]",
+        "Rk_percent": "(22.4 + 11.8 * Rd)",
+        "Rg_percent": "Rg = Rk * (0.5 + 1.2 * Rk) / (0.11 * Rd / (0.5 + 1.2 * Rk) - Ra)  [or linear approx: 1.45 - 0.22 * Rd]",
+        "Fa_hz": "F0 / (2 * pi * Ra)  [return-phase spectral tilt corner frequency]",
+        "tension_to_rd": "Rd = 1.0 * pow(0.35, tension) for tension >= 0; Rd = 1.0 * pow(2.5, -tension) for tension < 0"
+      },
+      "glottal_jitter_shimmer": {
+        "healthy_singing_jitter_percent": [
+          0.15,
+          0.55
+        ],
+        "healthy_singing_shimmer_db": [
+          0.1,
+          0.35
+        ],
+        "vocal_fry_f0_hz": [
+          35.0,
+          70.0
+        ],
+        "vocal_fry_jitter_percent": [
+          2.0,
+          8.0
+        ]
+      }
+    },
+    "singers_formant": {
+      "center_freq_hz": [
+        2800.0,
+        3200.0
+      ],
+      "bandwidth_hz": [
+        220.0,
+        350.0
+      ],
+      "prominence_db": [
+        8.0,
+        15.0
+      ],
+      "mechanism": "Epilaryngeal tube (~2.5-3.0 cm) acts as a quarter-wave resonator coupled to a widened pharynx (area ratio >= 1:6), clustering F3, F4, and F5 near 3 kHz."
+    },
+    "consonant_acoustic_targets": {
+      "nasals": {
+        "m": {
+          "ipa": "m",
+          "murmur_F1_hz": 260,
+          "antiformant_zero_hz": 1000,
+          "pole_F2_hz": 1250,
+          "pole_F3_hz": 2250,
+          "duration_ms": [
+            60,
+            110
+          ]
+        },
+        "n": {
+          "ipa": "n",
+          "murmur_F1_hz": 270,
+          "antiformant_zero_hz": 1700,
+          "pole_F2_hz": 1450,
+          "pole_F3_hz": 2400,
+          "duration_ms": [
+            55,
+            105
+          ]
+        },
+        "ng": {
+          "ipa": "\u014b",
+          "murmur_F1_hz": 280,
+          "antiformant_zero_hz": 2800,
+          "pole_F2_hz": 1900,
+          "pole_F3_hz": 2500,
+          "duration_ms": [
+            65,
+            120
+          ]
+        }
+      },
+      "fricatives": {
+        "f": {
+          "ipa": "f",
+          "voiced": false,
+          "peak_hz": [
+            3500,
+            7500
+          ],
+          "bandwidth_hz": 3500,
+          "relative_level_db": -18.0,
+          "duration_ms": [
+            80,
+            140
+          ]
+        },
+        "v": {
+          "ipa": "v",
+          "voiced": true,
+          "peak_hz": [
+            3200,
+            7000
+          ],
+          "bandwidth_hz": 3500,
+          "relative_level_db": -22.0,
+          "duration_ms": [
+            60,
+            110
+          ]
+        },
+        "th": {
+          "ipa": "\u03b8",
+          "voiced": false,
+          "peak_hz": [
+            4000,
+            8000
+          ],
+          "bandwidth_hz": 4000,
+          "relative_level_db": -20.0,
+          "duration_ms": [
+            80,
+            140
+          ]
+        },
+        "s": {
+          "ipa": "s",
+          "voiced": false,
+          "peak_hz": [
+            5500,
+            8500
+          ],
+          "bandwidth_hz": 1800,
+          "relative_level_db": -8.0,
+          "duration_ms": [
+            90,
+            160
+          ]
+        },
+        "z": {
+          "ipa": "z",
+          "voiced": true,
+          "peak_hz": [
+            5200,
+            8000
+          ],
+          "bandwidth_hz": 1800,
+          "relative_level_db": -12.0,
+          "duration_ms": [
+            70,
+            130
+          ]
+        },
+        "sh": {
+          "ipa": "\u0283",
+          "voiced": false,
+          "peak_hz": [
+            2400,
+            4200
+          ],
+          "bandwidth_hz": 1400,
+          "relative_level_db": -6.0,
+          "duration_ms": [
+            95,
+            165
+          ]
+        },
+        "zh": {
+          "ipa": "\u0292",
+          "voiced": true,
+          "peak_hz": [
+            2300,
+            4000
+          ],
+          "bandwidth_hz": 1400,
+          "relative_level_db": -10.0,
+          "duration_ms": [
+            75,
+            130
+          ]
+        },
+        "h": {
+          "ipa": "h",
+          "voiced": false,
+          "peak_hz": [
+            1000,
+            4500
+          ],
+          "bandwidth_hz": 3000,
+          "relative_level_db": -16.0,
+          "duration_ms": [
+            50,
+            110
+          ],
+          "note": "Filtered by following vowel's formants"
+        }
+      },
+      "plosives": {
+        "p": {
+          "ipa": "p",
+          "voiced": false,
+          "closure_ms": [
+            60,
+            90
+          ],
+          "vot_ms": [
+            45,
+            75
+          ],
+          "burst_peak_hz": 900,
+          "burst_bw_hz": 800,
+          "f2_locus_hz": 720
+        },
+        "b": {
+          "ipa": "b",
+          "voiced": true,
+          "closure_ms": [
+            55,
+            80
+          ],
+          "vot_ms": [
+            -20,
+            12
+          ],
+          "burst_peak_hz": 850,
+          "burst_bw_hz": 750,
+          "f2_locus_hz": 720
+        },
+        "t": {
+          "ipa": "t",
+          "voiced": false,
+          "closure_ms": [
+            55,
+            85
+          ],
+          "vot_ms": [
+            55,
+            85
+          ],
+          "burst_peak_hz": 3600,
+          "burst_bw_hz": 1200,
+          "f2_locus_hz": 1800
+        },
+        "d": {
+          "ipa": "d",
+          "voiced": true,
+          "closure_ms": [
+            50,
+            75
+          ],
+          "vot_ms": [
+            -20,
+            15
+          ],
+          "burst_peak_hz": 3400,
+          "burst_bw_hz": 1200,
+          "f2_locus_hz": 1800
+        },
+        "k": {
+          "ipa": "k",
+          "voiced": false,
+          "closure_ms": [
+            60,
+            90
+          ],
+          "vot_ms": [
+            60,
+            95
+          ],
+          "burst_peak_hz": 2000,
+          "burst_bw_hz": 900,
+          "f2_locus_hz": 2200
+        },
+        "g": {
+          "ipa": "g",
+          "voiced": true,
+          "closure_ms": [
+            55,
+            80
+          ],
+          "vot_ms": [
+            -15,
+            20
+          ],
+          "burst_peak_hz": 1900,
+          "burst_bw_hz": 900,
+          "f2_locus_hz": 2200
+        }
+      },
+      "liquids_and_semivowels": {
+        "l": {
+          "ipa": "l",
+          "F": [
+            350,
+            1050,
+            2650
+          ],
+          "antiformant_zero_hz": 2200,
+          "transition_ms": [
+            45,
+            75
+          ]
+        },
+        "r": {
+          "ipa": "\u0279",
+          "F": [
+            420,
+            1300,
+            1650
+          ],
+          "note": "Characteristic steep F3 dip to 1500-1750 Hz",
+          "transition_ms": [
+            50,
+            85
+          ]
+        },
+        "w": {
+          "ipa": "w",
+          "F": [
+            300,
+            650,
+            2250
+          ],
+          "transition_ms": [
+            50,
+            90
+          ]
+        },
+        "j": {
+          "ipa": "j",
+          "F": [
+            280,
+            2250,
+            3050
+          ],
+          "transition_ms": [
+            45,
+            80
+          ]
+        }
+      }
+    }
+  },
+  "benchmark_wav_manifest": {
+    "source": "analytical_lf_glottal_5formant_benchmark",
+    "sample_rate": 48000,
+    "bit_depth": 16,
+    "channels": 1,
+    "note": "Synthesized from Peterson & Barney (1952) / Hillenbrand (1995) / Fant (1995) LF-glottal equations in synthv2_spec.json because Synthesizer V Studio 2 AU requires interactive GUI voicebank selection.",
+    "files": [
+      {
+        "filename": "vowel_a_female_C4.wav",
+        "category": "sustained_vowel",
+        "vowel": "a",
+        "ipa": "\u0251",
+        "voice": "female_soprano_mezzo",
+        "f0_hz": 261.63,
+        "duration_s": 2.0,
+        "target_formants_hz": [
+          850,
+          1220,
+          2810,
+          3900,
+          4950
+        ],
+        "measured_centroid_hz": 975.6
+      },
+      {
+        "filename": "vowel_a_male_C3.wav",
+        "category": "sustained_vowel",
+        "vowel": "a",
+        "ipa": "\u0251",
+        "voice": "male_baritone_tenor",
+        "f0_hz": 130.81,
+        "duration_s": 2.0,
+        "target_formants_hz": [
+          730,
+          1090,
+          2440,
+          3400,
+          4400
+        ],
+        "measured_centroid_hz": 810.2
+      },
+      {
+        "filename": "vowel_e_female_C4.wav",
+        "category": "sustained_vowel",
+        "vowel": "e",
+        "ipa": "e",
+        "voice": "female_soprano_mezzo",
+        "f0_hz": 261.63,
+        "duration_s": 2.0,
+        "target_formants_hz": [
+          610,
+          2330,
+          2990,
+          4050,
+          5050
+        ],
+        "measured_centroid_hz": 1426.6
+      },
+      {
+        "filename": "vowel_e_male_C3.wav",
+        "category": "sustained_vowel",
+        "vowel": "e",
+        "ipa": "e",
+        "voice": "male_baritone_tenor",
+        "f0_hz": 130.81,
+        "duration_s": 2.0,
+        "target_formants_hz": [
+          530,
+          1840,
+          2480,
+          3500,
+          4450
+        ],
+        "measured_centroid_hz": 893.4
+      },
+      {
+        "filename": "vowel_i_female_C4.wav",
+        "category": "sustained_vowel",
+        "vowel": "i",
+        "ipa": "i",
+        "voice": "female_soprano_mezzo",
+        "f0_hz": 261.63,
+        "duration_s": 2.0,
+        "target_formants_hz": [
+          310,
+          2790,
+          3310,
+          4250,
+          5200
+        ],
+        "measured_centroid_hz": 1107.6
+      },
+      {
+        "filename": "vowel_i_male_C3.wav",
+        "category": "sustained_vowel",
+        "vowel": "i",
+        "ipa": "i",
+        "voice": "male_baritone_tenor",
+        "f0_hz": 130.81,
+        "duration_s": 2.0,
+        "target_formants_hz": [
+          270,
+          2290,
+          3010,
+          3700,
+          4600
+        ],
+        "measured_centroid_hz": 574.5
+      },
+      {
+        "filename": "vowel_o_female_C4.wav",
+        "category": "sustained_vowel",
+        "vowel": "o",
+        "ipa": "o",
+        "voice": "female_soprano_mezzo",
+        "f0_hz": 261.63,
+        "duration_s": 2.0,
+        "target_formants_hz": [
+          500,
+          920,
+          2710,
+          3850,
+          4850
+        ],
+        "measured_centroid_hz": 591.6
+      },
+      {
+        "filename": "vowel_o_male_C3.wav",
+        "category": "sustained_vowel",
+        "vowel": "o",
+        "ipa": "o",
+        "voice": "male_baritone_tenor",
+        "f0_hz": 130.81,
+        "duration_s": 2.0,
+        "target_formants_hz": [
+          450,
+          840,
+          2410,
+          3300,
+          4250
+        ],
+        "measured_centroid_hz": 505.4
+      },
+      {
+        "filename": "vowel_u_female_C4.wav",
+        "category": "sustained_vowel",
+        "vowel": "u",
+        "ipa": "u",
+        "voice": "female_soprano_mezzo",
+        "f0_hz": 261.63,
+        "duration_s": 2.0,
+        "target_formants_hz": [
+          370,
+          950,
+          2670,
+          3800,
+          4800
+        ],
+        "measured_centroid_hz": 540.5
+      },
+      {
+        "filename": "vowel_u_male_C3.wav",
+        "category": "sustained_vowel",
+        "vowel": "u",
+        "ipa": "u",
+        "voice": "male_baritone_tenor",
+        "f0_hz": 130.81,
+        "duration_s": 2.0,
+        "target_formants_hz": [
+          300,
+          870,
+          2240,
+          3250,
+          4200
+        ],
+        "measured_centroid_hz": 352.6
+      },
+      {
+        "filename": "sweep_tension.wav",
+        "category": "parameter_sweep",
+        "parameter": "tension",
+        "sweep_range": "-1.0 -> +1.0 (Rd 2.5 -> 0.35)",
+        "vowel": "a",
+        "f0_hz": 261.63,
+        "duration_s": 3.0,
+        "centroid_start_hz": 937.8,
+        "centroid_end_hz": 1042.9
+      },
+      {
+        "filename": "sweep_breathiness.wav",
+        "category": "parameter_sweep",
+        "parameter": "breathiness",
+        "sweep_range": "-1.0 -> +1.0",
+        "vowel": "a",
+        "f0_hz": 261.63,
+        "duration_s": 3.0,
+        "centroid_start_hz": 1005.6,
+        "centroid_end_hz": 996.6
+      },
+      {
+        "filename": "sweep_gender.wav",
+        "category": "parameter_sweep",
+        "parameter": "gender",
+        "sweep_range": "-1.0 -> +1.0 (VTL x1.18->0.82)",
+        "vowel": "a",
+        "f0_hz": 261.63,
+        "duration_s": 3.0,
+        "centroid_start_hz": 1112.9,
+        "centroid_end_hz": 895.3
+      },
+      {
+        "filename": "sweep_mouth_opening.wav",
+        "category": "parameter_sweep",
+        "parameter": "mouthOpening",
+        "sweep_range": "-1.0 -> +1.0 (F1 -22%->+22%)",
+        "vowel": "a",
+        "f0_hz": 261.63,
+        "duration_s": 3.0,
+        "centroid_start_hz": 895.7,
+        "centroid_end_hz": 1088.5
+      },
+      {
+        "filename": "sweep_tone_shift.wav",
+        "category": "parameter_sweep",
+        "parameter": "toneShift",
+        "sweep_range": "-400 -> +400 cents",
+        "vowel": "a",
+        "f0_hz": 261.63,
+        "duration_s": 3.0,
+        "centroid_start_hz": 882.4,
+        "centroid_end_hz": 1146.4
+      },
+      {
+        "filename": "sweep_voicing.wav",
+        "category": "parameter_sweep",
+        "parameter": "voicing",
+        "sweep_range": "1.0 -> 0.0 (voiced->whisper)",
+        "vowel": "a",
+        "f0_hz": 261.63,
+        "duration_s": 3.0,
+        "centroid_start_hz": 999.7,
+        "centroid_end_hz": 1197.1
+      }
+    ]
+  }
+}
