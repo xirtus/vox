@@ -1,3 +1,4 @@
 target/
 *.tmp
 .DS_Store
+ref/captures/*/*.wav

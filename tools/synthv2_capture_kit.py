@@ -41,6 +41,11 @@ DEFAULT_BPM = 120.0
 SECONDS_PER_QUARTER = 60.0 / DEFAULT_BPM  # 0.5 s
 BLICKS_PER_SECOND = int(BLICKS_PER_QUARTER / SECONDS_PER_QUARTER)  # 1,411,200,000
 
+DEFAULT_VOICE_NAME = "Natalie 2"
+DEFAULT_VOICE_LANGUAGE = "english"
+DEFAULT_BACKEND_TYPE = "SVR3"
+DEFAULT_VOICE_VERSION = "-1"
+
 ALL_9_LANES = [
     "pitchDelta",
     "vibratoEnv",
@@ -87,25 +92,34 @@ def make_note(
     accent: str = "",
     attributes: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    note_attrs: dict[str, Any] = {
+        "muted": False,
+        "evenSyllableDuration": True,
+    }
+    if attributes:
+        note_attrs.update(attributes)
     return {
+        "uuid": uuid.uuid4().hex[:16],
         "musicalType": "singing",
-        "onset": sec_to_blicks(onset_s),
-        "duration": sec_to_blicks(duration_s),
         "lyrics": lyrics,
         "phonemes": phonemes,
         "accent": accent,
+        "onset": sec_to_blicks(onset_s),
+        "duration": sec_to_blicks(duration_s),
         "pitch": int(pitch),
         "detune": 0,
-        "instantMode": True,
-        "attributes": attributes or {},
-        "systemAttributes": {},
-        "pitchTakes": {
+        "attributes": note_attrs,
+        "takes": {
             "activeTakeId": 0,
-            "takes": [{"id": 0, "expr": 0.0, "liked": False}],
-        },
-        "timbreTakes": {
-            "activeTakeId": 0,
-            "takes": [{"id": 0, "expr": 0.0, "liked": False}],
+            "takes": [
+                {
+                    "id": 0,
+                    "seedDuration": 0,
+                    "seedPitch": 0,
+                    "seedTimbre": 0,
+                    "liked": False,
+                }
+            ],
         },
     }
 
@@ -116,6 +130,10 @@ def make_svp_project(
     notes: list[dict[str, Any]],
     param_points: dict[str, list[float]] | None = None,
     disp_color: str = "ff7db235",
+    voice_name: str = DEFAULT_VOICE_NAME,
+    voice_language: str = DEFAULT_VOICE_LANGUAGE,
+    backend_type: str = DEFAULT_BACKEND_TYPE,
+    voice_version: str = DEFAULT_VOICE_VERSION,
 ) -> dict[str, Any]:
     """Build a 100% schema-valid Synthesizer V Studio 2 v204 .svp dictionary."""
     project_uuid = str(uuid.uuid4())
@@ -212,11 +230,11 @@ def make_svp_project(
                     "mute": False,
                     "isInstrumental": False,
                     "database": {
-                        "name": "",
-                        "language": "english",
+                        "name": voice_name,
+                        "language": voice_language,
                         "languageOverride": "",
-                        "backendType": "",
-                        "version": "-2",
+                        "backendType": backend_type,
+                        "version": voice_version,
                     },
                     "dictionary": "",
                     "voice": {
@@ -283,7 +301,10 @@ def add_lane_segment(
     pts.extend([sec_to_blicks(t_last + pad_s), float(default_val)])
 
 
-def build_01_vowels_and_pitch_grid() -> tuple[dict[str, Any], list[dict[str, Any]]]:
+def build_01_vowels_and_pitch_grid(
+    voice_name: str = DEFAULT_VOICE_NAME,
+    voice_language: str = DEFAULT_VOICE_LANGUAGE,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Project 1: 8 English vowels x 5 pitches (C3, G3, C4, G4, C5) with 0.5s gaps."""
     vowels = [
         ("ah", "aa", "ɑ"),
@@ -342,11 +363,16 @@ def build_01_vowels_and_pitch_grid() -> tuple[dict[str, Any], list[dict[str, Any
         notes=notes,
         param_points=param_points,
         disp_color="ff4a90e2",
+        voice_name=voice_name,
+        voice_language=voice_language,
     )
     return svp, events
 
 
-def build_02_cv_vcv_coarticulation_matrix() -> tuple[dict[str, Any], list[dict[str, Any]]]:
+def build_02_cv_vcv_coarticulation_matrix(
+    voice_name: str = DEFAULT_VOICE_NAME,
+    voice_language: str = DEFAULT_VOICE_LANGUAGE,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Project 2: 24 CV syllables + 5 VCV transitions for locus equations & breathiness."""
     # (syllable, arpabet, consonant, vowel, place, voicing_class)
     cv_items = [
@@ -453,11 +479,16 @@ def build_02_cv_vcv_coarticulation_matrix() -> tuple[dict[str, Any], list[dict[s
         notes=notes,
         param_points=param_points,
         disp_color="ff50c878",
+        voice_name=voice_name,
+        voice_language=voice_language,
     )
     return svp, events
 
 
-def build_03_all_9_parameter_sweeps() -> tuple[dict[str, Any], list[dict[str, Any]]]:
+def build_03_all_9_parameter_sweeps(
+    voice_name: str = DEFAULT_VOICE_NAME,
+    voice_language: str = DEFAULT_VOICE_LANGUAGE,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Project 3: All 9 SynthV 2 automation lanes swept on /a/ and /i/."""
     # (lane, start_val, mid_val, end_val, unit)
     sweeps = [
@@ -535,11 +566,16 @@ def build_03_all_9_parameter_sweeps() -> tuple[dict[str, Any], list[dict[str, An
         notes=notes,
         param_points=param_points,
         disp_color="fff5a623",
+        voice_name=voice_name,
+        voice_language=voice_language,
     )
     return svp, events
 
 
-def build_04_singing_and_rap_phrases() -> tuple[dict[str, Any], list[dict[str, Any]]]:
+def build_04_singing_and_rap_phrases(
+    voice_name: str = DEFAULT_VOICE_NAME,
+    voice_language: str = DEFAULT_VOICE_LANGUAGE,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Project 4: Expressive singing leaps, melisma, breathy ending, whisper-to-belt, rap."""
     notes: list[dict[str, Any]] = []
     events: list[dict[str, Any]] = []
@@ -678,24 +714,24 @@ def build_04_singing_and_rap_phrases() -> tuple[dict[str, Any], list[dict[str, A
     )
     t += 1.0
 
-    # Phrase 5: Rhythmic rap plosives (tight 16th/8th cadence)
+    # Phrase 5: Rhythmic rap plosives (tight 16th/8th cadence, >= 187.5ms contiguous for SynthV 2)
     p5_start = t
     rap_seq = [
-        (55, 0.125, "pa", "p aa"),
-        (55, 0.125, "ta", "t aa"),
-        (57, 0.125, "ka", "k aa"),
-        (55, 0.125, "ta", "t aa"),
-        (53, 0.1875, "ba", "b aa"),
-        (55, 0.1875, "da", "d aa"),
-        (57, 0.125, "ga", "g aa"),
+        (55, 0.1875, "pa", "p aa"),
+        (55, 0.1875, "ta", "t aa"),
+        (57, 0.1875, "ka", "k aa"),
+        (55, 0.1875, "ta", "t aa"),
+        (53, 0.25, "ba", "b aa"),
+        (55, 0.25, "da", "d aa"),
+        (57, 0.1875, "ga", "g aa"),
         (55, 0.25, "sa", "s aa"),
-        (55, 0.125, "sha", "sh aa"),
-        (57, 0.125, "pa", "p aa"),
-        (55, 0.125, "ta", "t aa"),
+        (55, 0.1875, "sha", "sh aa"),
+        (57, 0.1875, "pa", "p aa"),
+        (55, 0.1875, "ta", "t aa"),
         (53, 0.25, "ka", "k aa"),
     ]
     for midi, d, lyr, ph in rap_seq:
-        notes.append(make_note(t, d * 0.9, midi, lyrics=lyr, phonemes=ph))
+        notes.append(make_note(t, d, midi, lyrics=lyr, phonemes=ph))
         t += d
     add_lane_segment(
         param_points,
@@ -721,11 +757,17 @@ def build_04_singing_and_rap_phrases() -> tuple[dict[str, Any], list[dict[str, A
         notes=notes,
         param_points=param_points,
         disp_color="ffe05a7a",
+        voice_name=voice_name,
+        voice_language=voice_language,
     )
     return svp, events
 
 
-def generate_all(output_dir: Path) -> Path:
+def generate_all(
+    output_dir: Path,
+    voice_name: str = DEFAULT_VOICE_NAME,
+    voice_language: str = DEFAULT_VOICE_LANGUAGE,
+) -> Path:
     output_dir.mkdir(parents=True, exist_ok=True)
 
     builders = [
@@ -738,6 +780,12 @@ def generate_all(output_dir: Path) -> Path:
     manifest: dict[str, Any] = {
         "schema_version": "1.0.0",
         "svp_version": 204,
+        "voice": {
+            "name": voice_name,
+            "language": voice_language,
+            "backendType": DEFAULT_BACKEND_TYPE,
+            "version": DEFAULT_VOICE_VERSION,
+        },
         "bpm": DEFAULT_BPM,
         "blicks_per_quarter": BLICKS_PER_QUARTER,
         "blicks_per_second": BLICKS_PER_SECOND,
@@ -751,7 +799,7 @@ def generate_all(output_dir: Path) -> Path:
     }
 
     for filename, fn in builders:
-        svp_obj, events = fn()
+        svp_obj, events = fn(voice_name=voice_name, voice_language=voice_language)
         svp_path = output_dir / filename
         svp_path.write_text(json.dumps(svp_obj, indent=2), encoding="utf-8")
         stem = svp_path.stem
@@ -788,8 +836,20 @@ def main() -> None:
         default=default_out,
         help=f"Output directory (default: {default_out})",
     )
+    parser.add_argument(
+        "--voice",
+        type=str,
+        default=DEFAULT_VOICE_NAME,
+        help=f"Voice database name (default: {DEFAULT_VOICE_NAME})",
+    )
+    parser.add_argument(
+        "--language",
+        type=str,
+        default=DEFAULT_VOICE_LANGUAGE,
+        help=f"Voice database language (default: {DEFAULT_VOICE_LANGUAGE})",
+    )
     args = parser.parse_args()
-    generate_all(args.out)
+    generate_all(args.out, voice_name=args.voice, voice_language=args.language)
 
 
 if __name__ == "__main__":

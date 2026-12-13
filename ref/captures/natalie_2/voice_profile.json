@@ -1,0 +1,402 @@
+{
+  "schema_version": "1.0.0",
+  "voice_name": "Natalie 2",
+  "source_mode": "synthv2_capture_kit",
+  "vocal_tract_length_cm": 14.69,
+  "glottal_source": {
+    "base_rd": 1.687,
+    "base_h1_h2_corrected_db": 11.13,
+    "post_voiceless_breathiness": {
+      "delta_h1_h2_db": 0.0,
+      "delta_rd": 0.0,
+      "decay_tau_ms": 35.0,
+      "window_ms": [
+        0.0,
+        65.0
+      ],
+      "n_tokens": 15,
+      "source": "measured"
+    }
+  },
+  "vibrato": {
+    "rate_hz": 4.59,
+    "depth_cents": 257.1,
+    "onset_delay_ms": 25.0,
+    "source": "measured"
+  },
+  "locus_equations": {
+    "bilabial": {
+      "slope_k": 0.731,
+      "intercept_c_hz": 559.6,
+      "r_squared": 0.196,
+      "n_tokens": 6,
+      "source": "measured"
+    },
+    "alveolar": {
+      "slope_k": 0.367,
+      "intercept_c_hz": 1196.8,
+      "r_squared": 0.675,
+      "n_tokens": 10,
+      "source": "measured"
+    },
+    "velar": {
+      "slope_k": 0.727,
+      "intercept_c_hz": 433.6,
+      "r_squared": 0.684,
+      "n_tokens": 4,
+      "source": "measured"
+    }
+  },
+  "vowels": {
+    "ae": {
+      "formants_hz": [
+        803.8,
+        1881.1,
+        3379.8,
+        4411.7,
+        4618.2
+      ],
+      "rd_estimate": 1.678,
+      "h1_h2_corrected_db": 11.03,
+      "n_samples": 5
+    },
+    "ah": {
+      "formants_hz": [
+        924.9,
+        1603.6,
+        3616.4,
+        4688.8,
+        4981.5
+      ],
+      "rd_estimate": 1.696,
+      "h1_h2_corrected_db": 11.23,
+      "n_samples": 5
+    },
+    "ee": {
+      "formants_hz": [
+        287.3,
+        2552.0,
+        2895.0,
+        4157.9,
+        4727.5
+      ],
+      "rd_estimate": 1.099,
+      "h1_h2_corrected_db": 4.6,
+      "n_samples": 5
+    },
+    "eh": {
+      "formants_hz": [
+        507.5,
+        1995.9,
+        3056.6,
+        4061.2,
+        4709.5
+      ],
+      "rd_estimate": 1.903,
+      "h1_h2_corrected_db": 13.52,
+      "n_samples": 5
+    },
+    "er": {
+      "formants_hz": [
+        607.7,
+        1784.1,
+        2945.6,
+        4182.0,
+        5070.9
+      ],
+      "rd_estimate": 2.165,
+      "h1_h2_corrected_db": 16.44,
+      "n_samples": 5
+    },
+    "oh": {
+      "formants_hz": [
+        506.9,
+        1093.6,
+        3323.0,
+        4263.7,
+        4875.1
+      ],
+      "rd_estimate": 2.116,
+      "h1_h2_corrected_db": 15.89,
+      "n_samples": 5
+    },
+    "oo": {
+      "formants_hz": [
+        271.3,
+        1468.7,
+        3107.4,
+        4356.0,
+        5159.1
+      ],
+      "rd_estimate": 0.827,
+      "h1_h2_corrected_db": 1.58,
+      "n_samples": 5
+    },
+    "uh": {
+      "formants_hz": [
+        786.5,
+        1571.1,
+        3530.9,
+        4470.1,
+        4905.8
+      ],
+      "rd_estimate": 1.594,
+      "h1_h2_corrected_db": 10.1,
+      "n_samples": 5
+    }
+  },
+  "parameter_sweeps": {
+    "loudness_ah": {
+      "parameter": "loudness",
+      "centroid_start_hz": 3126.3,
+      "centroid_mid_hz": 3052.7,
+      "centroid_end_hz": 3110.7,
+      "rd_start": 1.625,
+      "rd_end": 1.762,
+      "h1_h2_delta_db": 1.53,
+      "hnr_delta_db": -1.82,
+      "rms_delta_db": 17.73,
+      "f1_end_to_start_ratio": 1.059,
+      "vtl_start_cm": 12.84,
+      "vtl_end_cm": 14.78
+    },
+    "tension_ah": {
+      "parameter": "tension",
+      "centroid_start_hz": 4211.4,
+      "centroid_mid_hz": 3006.7,
+      "centroid_end_hz": 3959.4,
+      "rd_start": 2.227,
+      "rd_end": 1.284,
+      "h1_h2_delta_db": -10.47,
+      "hnr_delta_db": 8.01,
+      "rms_delta_db": 11.17,
+      "f1_end_to_start_ratio": 1.103,
+      "vtl_start_cm": 14.35,
+      "vtl_end_cm": 14.76
+    },
+    "breathiness_ah": {
+      "parameter": "breathiness",
+      "centroid_start_hz": 2424.0,
+      "centroid_mid_hz": 3044.0,
+      "centroid_end_hz": 4260.7,
+      "rd_start": 1.579,
+      "rd_end": 1.765,
+      "h1_h2_delta_db": 2.07,
+      "hnr_delta_db": -13.87,
+      "rms_delta_db": -6.56,
+      "f1_end_to_start_ratio": 1.012,
+      "vtl_start_cm": 13.15,
+      "vtl_end_cm": 14.56
+    },
+    "voicing_ah": {
+      "parameter": "voicing",
+      "centroid_start_hz": 3038.3,
+      "centroid_mid_hz": 3616.1,
+      "centroid_end_hz": 4747.0,
+      "rd_start": 1.575,
+      "rd_end": 1.812,
+      "h1_h2_delta_db": 2.64,
+      "hnr_delta_db": -21.28,
+      "rms_delta_db": -19.81,
+      "f1_end_to_start_ratio": 0.991,
+      "vtl_start_cm": 13.21,
+      "vtl_end_cm": 14.32
+    },
+    "gender_ah": {
+      "parameter": "gender",
+      "centroid_start_hz": 2909.6,
+      "centroid_mid_hz": 3018.2,
+      "centroid_end_hz": 3141.9,
+      "rd_start": 1.352,
+      "rd_end": 1.318,
+      "h1_h2_delta_db": -0.37,
+      "hnr_delta_db": -1.02,
+      "rms_delta_db": -3.83,
+      "f1_end_to_start_ratio": 0.94,
+      "vtl_start_cm": 16.0,
+      "vtl_end_cm": 16.85
+    },
+    "toneShift_ah": {
+      "parameter": "toneShift",
+      "centroid_start_hz": 2942.7,
+      "centroid_mid_hz": 3044.5,
+      "centroid_end_hz": 3241.0,
+      "rd_start": 1.722,
+      "rd_end": 0.902,
+      "h1_h2_delta_db": -9.1,
+      "hnr_delta_db": -0.94,
+      "rms_delta_db": -0.79,
+      "f1_end_to_start_ratio": 1.056,
+      "vtl_start_cm": 15.01,
+      "vtl_end_cm": 14.98
+    },
+    "mouthOpening_ah": {
+      "parameter": "mouthOpening",
+      "centroid_start_hz": 2324.6,
+      "centroid_mid_hz": 3033.5,
+      "centroid_end_hz": 3019.3,
+      "rd_start": 2.36,
+      "rd_end": 1.466,
+      "h1_h2_delta_db": -9.92,
+      "hnr_delta_db": -4.27,
+      "rms_delta_db": -0.8,
+      "f1_end_to_start_ratio": 1.855,
+      "vtl_start_cm": 15.36,
+      "vtl_end_cm": 13.1
+    },
+    "vibratoEnv_ah": {
+      "parameter": "vibratoEnv",
+      "centroid_start_hz": 2969.7,
+      "centroid_mid_hz": 3012.5,
+      "centroid_end_hz": 2091.4,
+      "rd_start": 1.534,
+      "rd_end": 1.824,
+      "h1_h2_delta_db": 3.22,
+      "hnr_delta_db": -12.15,
+      "rms_delta_db": -2.91,
+      "f1_end_to_start_ratio": 1.266,
+      "vtl_start_cm": 14.77,
+      "vtl_end_cm": 12.88
+    },
+    "pitchDelta_ah": {
+      "parameter": "pitchDelta",
+      "centroid_start_hz": 2689.5,
+      "centroid_mid_hz": 2966.3,
+      "centroid_end_hz": 2900.1,
+      "rd_start": 1.757,
+      "rd_end": 1.566,
+      "h1_h2_delta_db": -2.12,
+      "hnr_delta_db": -0.27,
+      "rms_delta_db": -2.24,
+      "f1_end_to_start_ratio": 1.187,
+      "vtl_start_cm": 14.75,
+      "vtl_end_cm": 15.12
+    },
+    "loudness_ee": {
+      "parameter": "loudness",
+      "centroid_start_hz": 2628.9,
+      "centroid_mid_hz": 2996.7,
+      "centroid_end_hz": 2615.6,
+      "rd_start": 0.894,
+      "rd_end": 0.666,
+      "h1_h2_delta_db": -2.54,
+      "hnr_delta_db": -2.05,
+      "rms_delta_db": 16.92,
+      "f1_end_to_start_ratio": 1.058,
+      "vtl_start_cm": 15.82,
+      "vtl_end_cm": 15.68
+    },
+    "tension_ee": {
+      "parameter": "tension",
+      "centroid_start_hz": 2984.6,
+      "centroid_mid_hz": 3053.0,
+      "centroid_end_hz": 3496.9,
+      "rd_start": 1.195,
+      "rd_end": 0.88,
+      "h1_h2_delta_db": -3.49,
+      "hnr_delta_db": -0.67,
+      "rms_delta_db": 1.07,
+      "f1_end_to_start_ratio": 1.289,
+      "vtl_start_cm": 15.72,
+      "vtl_end_cm": 15.62
+    },
+    "breathiness_ee": {
+      "parameter": "breathiness",
+      "centroid_start_hz": 2069.3,
+      "centroid_mid_hz": 3040.3,
+      "centroid_end_hz": 4026.4,
+      "rd_start": 0.875,
+      "rd_end": 0.72,
+      "h1_h2_delta_db": -1.73,
+      "hnr_delta_db": -11.36,
+      "rms_delta_db": -7.81,
+      "f1_end_to_start_ratio": 1.058,
+      "vtl_start_cm": 15.97,
+      "vtl_end_cm": 15.53
+    },
+    "voicing_ee": {
+      "parameter": "voicing",
+      "centroid_start_hz": 2734.7,
+      "centroid_mid_hz": 3694.4,
+      "centroid_end_hz": 4812.3,
+      "rd_start": 0.903,
+      "rd_end": 0.589,
+      "h1_h2_delta_db": -3.48,
+      "hnr_delta_db": -20.79,
+      "rms_delta_db": -22.59,
+      "f1_end_to_start_ratio": 1.078,
+      "vtl_start_cm": 16.03,
+      "vtl_end_cm": 15.13
+    },
+    "gender_ee": {
+      "parameter": "gender",
+      "centroid_start_hz": 2763.9,
+      "centroid_mid_hz": 3096.1,
+      "centroid_end_hz": 2415.7,
+      "rd_start": 0.991,
+      "rd_end": 1.231,
+      "h1_h2_delta_db": 2.66,
+      "hnr_delta_db": -5.8,
+      "rms_delta_db": -3.6,
+      "f1_end_to_start_ratio": 0.787,
+      "vtl_start_cm": 16.0,
+      "vtl_end_cm": 16.64
+    },
+    "toneShift_ee": {
+      "parameter": "toneShift",
+      "centroid_start_hz": 2971.0,
+      "centroid_mid_hz": 3036.3,
+      "centroid_end_hz": 2574.1,
+      "rd_start": 0.947,
+      "rd_end": 1.264,
+      "h1_h2_delta_db": 3.52,
+      "hnr_delta_db": -2.01,
+      "rms_delta_db": -2.04,
+      "f1_end_to_start_ratio": 1.416,
+      "vtl_start_cm": 16.69,
+      "vtl_end_cm": 15.12
+    },
+    "mouthOpening_ee": {
+      "parameter": "mouthOpening",
+      "centroid_start_hz": 2183.1,
+      "centroid_mid_hz": 2944.0,
+      "centroid_end_hz": 3143.1,
+      "rd_start": 0.879,
+      "rd_end": 1.664,
+      "h1_h2_delta_db": 8.72,
+      "hnr_delta_db": -7.37,
+      "rms_delta_db": -3.88,
+      "f1_end_to_start_ratio": 2.181,
+      "vtl_start_cm": 16.91,
+      "vtl_end_cm": 15.21
+    },
+    "vibratoEnv_ee": {
+      "parameter": "vibratoEnv",
+      "centroid_start_hz": 2662.1,
+      "centroid_mid_hz": 3110.8,
+      "centroid_end_hz": 1979.9,
+      "rd_start": 0.903,
+      "rd_end": 0.801,
+      "h1_h2_delta_db": -1.13,
+      "hnr_delta_db": -9.41,
+      "rms_delta_db": -4.91,
+      "f1_end_to_start_ratio": 1.078,
+      "vtl_start_cm": 15.91,
+      "vtl_end_cm": 15.22
+    },
+    "pitchDelta_ee": {
+      "parameter": "pitchDelta",
+      "centroid_start_hz": 2664.6,
+      "centroid_mid_hz": 2988.4,
+      "centroid_end_hz": 2486.3,
+      "rd_start": 0.903,
+      "rd_end": 0.777,
+      "h1_h2_delta_db": -1.4,
+      "hnr_delta_db": -0.31,
+      "rms_delta_db": -3.6,
+      "f1_end_to_start_ratio": 1.18,
+      "vtl_start_cm": 16.2,
+      "vtl_end_cm": 15.19
+    }
+  }
+}
