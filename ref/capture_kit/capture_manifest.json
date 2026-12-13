@@ -1,6 +1,12 @@
 {
   "schema_version": "1.0.0",
   "svp_version": 204,
+  "voice": {
+    "name": "Natalie 2",
+    "language": "english",
+    "backendType": "SVR3",
+    "version": "-1"
+  },
   "bpm": 120.0,
   "blicks_per_quarter": 705600000,
   "blicks_per_second": 1411200000,
@@ -1465,7 +1471,7 @@
       "expected_wav": "04_singing_and_rap_phrases.wav",
       "note_count": 35,
       "event_count": 5,
-      "total_duration_s": 22.5,
+      "total_duration_s": 23.125,
       "events": [
         {
           "id": "phrase_01_legato_leaps",
@@ -1535,8 +1541,8 @@
           "category": "rap_phrase",
           "sub_type": "rhythmic_rap_plosives",
           "start_s": 20.125,
-          "end_s": 22.0,
-          "duration_s": 1.875,
+          "end_s": 22.625,
+          "duration_s": 2.5,
           "midi_sequence": [
             55,
             55,

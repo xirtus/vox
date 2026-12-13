@@ -1,5 +1,7 @@
 # MOAN-VOX
 
+[Current eight-voice audit and reproduction steps](docs/VOICE_AUDIT.md) · [Local A/B room](docs/vox_ab.html)
+
 **Pure-Rust, Zero-Dependency Physical Modeling Human Voice Synthesizer**
 
 `moan-vox` is a standalone, real-time vocal physical-modeling engine written in 100% safe, dependency-free Rust (`[dependencies]` is empty) with zero audio-thread heap allocations, native CLI rendering, a `136 KB` `wasm32-unknown-unknown` AudioWorklet binary, and an interactive **VRIL Obsidian-Glass Vocal Studio** web workstation (`docs/index.html`).

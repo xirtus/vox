@@ -1,3 +1,5 @@
+> **Historical draft.** The headline result pooled spectra and used five captures with timing defects. It cannot support a claim of voice parity. See the [corrected eight-voice audit](VOICE_AUDIT.md) before citing results.
+
 # Moan-Vox: Achieving Sub-0.01 dB Spectral Parity with Neural Singing Synthesizers via Zero-Allocation Physical Vocal-Tract Modeling, Closed-Loop Jacobian Calibration, and Coarticulation Physics
 
 **Authors:** Moan-Vox Audio DSP Research Group  

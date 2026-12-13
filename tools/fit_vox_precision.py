@@ -323,7 +323,7 @@ def render_voice_clips(voice_key: str) -> Dict[str, Any]:
     manifest = json.loads((vdir / "capture_manifest.json").read_text())
     profile = json.loads((vdir / "voice_profile.json").read_text())
 
-    sr_ref, ref_wav = sv.read_wav_mono(vdir / "01_vowels_and_pitch_grid.wav")
+    sr_ref, ref_wav = sv.read_wav_mono(sv.audio_dir(voice_key) / "01_vowels_and_pitch_grid.wav")
     ref_dur_s = len(ref_wav) / sr_ref
     t_scale = float(vcfg.get("time_scale", 1.0))
     lag_s = float(vcfg.get("lag_s", 0.0))

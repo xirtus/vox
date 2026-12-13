@@ -162,6 +162,11 @@ fn cmd_bench(spec_path: &str, out_dir: &str) -> Result<(), String> {
             synth.set_control("comp_amount", 0.0);
         }
 
+        // Optional eighth field: MIDI pitches, one per consonant/vowel pair.
+        // Move the pitch through closure without retriggering the glottis.
+        let pitches = cols.get(7).map_or(Ok(Vec::new()), |lane| {
+            lane.split(',').map(|v| v.parse::<u8>().map_err(|_| "Invalid pitch lane")).collect()
+        })?;
         let mut sweeps: Vec<(String, f64, f64)> = Vec::new();
         if !extra.is_empty() {
             for item in extra.split(';') {
@@ -204,6 +209,22 @@ fn cmd_bench(spec_path: &str, out_dir: &str) -> Result<(), String> {
             }
         }
 
+        let mut pitch_events = Vec::new();
+        if !pitches.is_empty() {
+            if seq.len() != pitches.len() * 2 {
+                return Err("Pitch lane requires one note per CV pair".into());
+            }
+            let mut time = 0.0;
+            for (pair, pitch) in seq.chunks_exact(2).zip(pitches) {
+                let delta = pitch as f64 - note as f64;
+                if delta.abs() > 2.0 {
+                    return Err("Bench pitch lane exceeds ±2 semitones".into());
+                }
+                pitch_events.push(((time * SAMPLE_RATE).round() as usize, 0.5 + delta / 4.0));
+                time += pair[0].1 + pair[1].1;
+            }
+        }
+        let mut lane = pitch_events.into_iter().peekable();
         let total_frames = (dur_s * SAMPLE_RATE).round() as usize;
         let mut out_l = vec![0.0_f32; total_frames];
         let mut out_r = vec![0.0_f32; total_frames];
@@ -233,7 +254,13 @@ fn cmd_bench(spec_path: &str, out_dir: &str) -> Result<(), String> {
                     synth.set_control(k, s + (e - s) * frac);
                 }
             }
-            let end = (pos + 256).min(total_frames);
+            while let Some(&(frame, value)) = lane.peek() {
+                if frame > pos { break; }
+                synth.set_control("pitch_delta", value);
+                lane.next();
+            }
+            let boundary = lane.peek().map_or(total_frames, |p| p.0);
+            let end = (pos + 256).min(total_frames).min(boundary);
             synth.render(&mut out_l[pos..end], &mut out_r[pos..end]);
             pos = end;
         }

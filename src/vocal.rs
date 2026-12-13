@@ -103,7 +103,7 @@ impl VocalVoiceKind {
                 default_mode: VocalMode::Natural,
                 default_choir: 1,
                 rap_default: 0.0,
-                gain_trim: 1.749,
+                gain_trim: 1.672,
                 locus_bilabial: LocusCoeffs { slope_k: 0.731, intercept_c_hz: 559.6 },
                 locus_alveolar: LocusCoeffs { slope_k: 0.367, intercept_c_hz: 1196.8 },
                 locus_velar: LocusCoeffs { slope_k: 0.727, intercept_c_hz: 433.6 },
@@ -125,7 +125,7 @@ impl VocalVoiceKind {
                 default_mode: VocalMode::Natural,
                 default_choir: 1,
                 rap_default: 0.0,
-                gain_trim: 2.143,
+                gain_trim: 1.712,
                 locus_bilabial: LocusCoeffs::DEFAULT_BILABIAL,
                 locus_alveolar: LocusCoeffs::DEFAULT_ALVEOLAR,
                 locus_velar: LocusCoeffs::DEFAULT_VELAR,
@@ -147,7 +147,7 @@ impl VocalVoiceKind {
                 default_mode: VocalMode::Natural,
                 default_choir: 1,
                 rap_default: 0.0,
-                gain_trim: 7.281,
+                gain_trim: 2.505,
                 locus_bilabial: LocusCoeffs { slope_k: 1.032, intercept_c_hz: -165.5 },
                 locus_alveolar: LocusCoeffs { slope_k: 0.466, intercept_c_hz: 958.6 },
                 locus_velar: LocusCoeffs { slope_k: 0.804, intercept_c_hz: 450.9 },
@@ -169,7 +169,7 @@ impl VocalVoiceKind {
                 default_mode: VocalMode::Natural,
                 default_choir: 1,
                 rap_default: 0.0,
-                gain_trim: 3.389,
+                gain_trim: 3.049,
                 locus_bilabial: LocusCoeffs::DEFAULT_BILABIAL,
                 locus_alveolar: LocusCoeffs::DEFAULT_ALVEOLAR,
                 locus_velar: LocusCoeffs::DEFAULT_VELAR,
@@ -191,7 +191,7 @@ impl VocalVoiceKind {
                 default_mode: VocalMode::Natural,
                 default_choir: 3,
                 rap_default: 0.0,
-                gain_trim: 8.745,
+                gain_trim: 9.536,
                 locus_bilabial: LocusCoeffs::DEFAULT_BILABIAL,
                 locus_alveolar: LocusCoeffs { slope_k: 0.905, intercept_c_hz: 234.3 },
                 locus_velar: LocusCoeffs::DEFAULT_VELAR,
@@ -213,7 +213,7 @@ impl VocalVoiceKind {
                 default_mode: VocalMode::Natural,
                 default_choir: 1,
                 rap_default: 0.0,
-                gain_trim: 1.036,
+                gain_trim: 0.932,
                 locus_bilabial: LocusCoeffs::DEFAULT_BILABIAL,
                 locus_alveolar: LocusCoeffs { slope_k: 0.707, intercept_c_hz: 393.7 },
                 locus_velar: LocusCoeffs { slope_k: 0.494, intercept_c_hz: 815.4 },
@@ -235,7 +235,7 @@ impl VocalVoiceKind {
                 default_mode: VocalMode::Natural,
                 default_choir: 1,
                 rap_default: 0.0,
-                gain_trim: 0.52,
+                gain_trim: 0.161,
                 locus_bilabial: LocusCoeffs { slope_k: 0.696, intercept_c_hz: 397.9 },
                 locus_alveolar: LocusCoeffs { slope_k: 0.382, intercept_c_hz: 1370.6 },
                 locus_velar: LocusCoeffs::DEFAULT_VELAR,
@@ -299,7 +299,7 @@ impl VocalVoiceKind {
                 default_mode: VocalMode::Natural,
                 default_choir: 1,
                 rap_default: 0.0,
-                gain_trim: 15.499,
+                gain_trim: 5.256,
                 locus_bilabial: LocusCoeffs { slope_k: 0.605, intercept_c_hz: 805.7 },
                 locus_alveolar: LocusCoeffs { slope_k: 0.247, intercept_c_hz: 1302.1 },
                 locus_velar: LocusCoeffs { slope_k: 0.903, intercept_c_hz: 244.8 },
@@ -366,22 +366,29 @@ impl LocusCoeffs {
     const DEFAULT_VELAR: Self = Self { slope_k: 0.85, intercept_c_hz: 300.0 };
 }
 
-/// Per-voice measured vowel formant table (F1..F5 in Hz at the voice's calibrated VTL).
+/// Per-vowel measured formants (F1..F5 in Hz) and bandwidths (B1..B5 in Hz) at calibrated VTL.
+#[derive(Clone, Copy)]
+struct VowelSpec {
+    f: [f64; 5],
+    bw: [f64; 5],
+}
+
+/// Per-voice measured vowel formant & bandwidth table (F1..F5, B1..B5 in Hz at calibrated VTL).
 /// Adding a new captured voice (e.g. Sheena 2, Mo Xu) requires only defining one `const` table!
 #[derive(Clone, Copy)]
 struct CalibratedVowelTable {
-    aa: [f64; 5], // "ah"
-    ae: [f64; 5], // "ae"
-    ah: [f64; 5], // "uh"
-    eh: [f64; 5], // "eh"
-    er: [f64; 5], // "er"
-    iy: [f64; 5], // "ee"
-    ow: [f64; 5], // "oh"
-    uw: [f64; 5], // "oo"
+    aa: VowelSpec, // "ah"
+    ae: VowelSpec, // "ae"
+    ah: VowelSpec, // "uh"
+    eh: VowelSpec, // "eh"
+    er: VowelSpec, // "er"
+    iy: VowelSpec, // "ee"
+    ow: VowelSpec, // "oh"
+    uw: VowelSpec, // "oo"
 }
 
 impl CalibratedVowelTable {
-    const fn formants_for(&self, p: Phoneme) -> Option<[f64; 5]> {
+    const fn vowel_for(&self, p: Phoneme) -> Option<VowelSpec> {
         match p {
             Phoneme::AA => Some(self.aa),
             Phoneme::AE => Some(self.ae),
@@ -396,7 +403,7 @@ impl CalibratedVowelTable {
     }
 }
 
-/// Calibrated Vocal-Tract Radiation & Chest/Head Body Resonance Filter Bank parameters.
+/// Calibrated Vocal-Tract Radiation, Piriform Antiformant, Pitch-Register & Body Resonance Filter Bank parameters.
 #[derive(Clone, Copy)]
 struct BodyEqSpec {
     low_shelf_hz: f64,
@@ -425,6 +432,16 @@ struct BodyEqSpec {
     wg_blend: f64,
     bw_scale: f64,
     chest_breath: f64,
+    // Physical piriform-fossa antiformant spectral zero (Dang & Honda 1997; 4.2-5.2 kHz)
+    piriform_hz: f64,
+    piriform_q: f64,
+    piriform_db: f64,
+    // Pitch-dependent vocal register physics (chest -> mix -> head/belt)
+    ref_f0_hz: f64,
+    rd_pitch_slope: f64,
+    tilt_pitch_slope_db: f64,
+    air_pitch_slope_db: f64,
+    chest_rolloff_exp: f64,
     fine_hz: [f64; 6],
     fine_q: [f64; 6],
     fine_db: [f64; 6],
@@ -461,357 +478,429 @@ impl BodyEqSpec {
         wg_blend: 0.10,
         bw_scale: 1.95,
         chest_breath: 0.0,
+        piriform_hz: 4650.0,
+        piriform_q: 3.0,
+        piriform_db: -6.5,
+        ref_f0_hz: 220.0,
+        rd_pitch_slope: -0.18,
+        tilt_pitch_slope_db: 3.5,
+        air_pitch_slope_db: 3.0,
+        chest_rolloff_exp: 2.0,
         fine_hz: Self::DEFAULT_FINE_HZ,
         fine_q: Self::DEFAULT_FINE_Q,
         fine_db: [0.0; 6],
     };
 }
 
-// Measured Synthesizer V Studio 2 Vowel Formant Tables (from ref/captures/*)
+// Measured Synthesizer V Studio 2 Vowel Formant & Bandwidth Tables (tract-matched harmonic-envelope fit)
 const VOWELS_NATALIE_2: CalibratedVowelTable = CalibratedVowelTable {
-    aa: [840.0, 1796.7, 3476.1, 4688.8, 4981.5],
-    ae: [803.9, 1923.4, 3489.8, 4411.7, 4618.2],
-    ah: [776.3, 1647.4, 3829.1, 4470.1, 4905.8],
-    eh: [714.6, 1985.9, 3110.1, 4061.2, 4709.5],
-    er: [740.3, 1458.7, 2997.2, 4182.0, 5070.9],
-    iy: [313.6, 2615.0, 2895.0, 4157.9, 4727.5],
-    ow: [644.4, 1101.2, 3816.8, 4263.7, 4875.1],
-    uw: [316.1, 1468.9, 2940.0, 4356.0, 5159.1],
+    aa: VowelSpec { f: [869.3, 1449.5, 3550.0, 4550.0, 5192.4], bw: [88.0, 107.8, 150.0, 210.0, 272.8] },
+    ae: VowelSpec { f: [896.5, 1752.8, 3550.0, 4550.0, 5022.8], bw: [69.2, 95.0, 150.0, 210.0, 264.8] },
+    ah: VowelSpec { f: [724.0, 1447.5, 3550.0, 4550.0, 5114.8], bw: [65.6, 77.0, 150.0, 210.0, 269.2] },
+    eh: VowelSpec { f: [676.5, 1927.1, 3271.9, 4528.1, 4847.4], bw: [68.0, 124.2, 150.0, 210.0, 277.2] },
+    er: VowelSpec { f: [498.8, 1128.8, 2650.0, 4400.0, 5171.0], bw: [130.0, 161.4, 267.2, 210.0, 272.0] },
+    iy: VowelSpec { f: [347.3, 2569.8, 3425.5, 4537.5, 4919.0], bw: [90.0, 105.0, 150.0, 210.0, 270.8] },
+    ow: VowelSpec { f: [627.5, 1162.1, 3550.0, 4500.0, 5117.0], bw: [87.2, 65.0, 150.0, 210.0, 269.2] },
+    uw: VowelSpec { f: [333.5, 1212.0, 3450.0, 4500.0, 5354.0], bw: [63.6, 122.6, 150.0, 210.0, 280.0] },
 };
 
 const VOWELS_HAYDEN_2: CalibratedVowelTable = CalibratedVowelTable {
-    aa: [837.6, 1415.1, 2603.7, 3704.8, 5028.9],
-    ae: [836.7, 1661.1, 2503.9, 4049.5, 5048.6],
-    ah: [639.1, 1342.1, 3082.9, 4213.2, 5040.5],
-    eh: [538.1, 1778.8, 2598.9, 4081.8, 4798.9],
-    er: [543.2, 1366.3, 2371.3, 3734.6, 4784.2],
-    iy: [413.5, 2255.8, 2721.0, 4223.9, 4795.9],
-    ow: [618.3, 1063.7, 3549.9, 4315.4, 5007.2],
-    uw: [430.6, 1138.9, 2493.7, 4975.6, 5008.8],
+    aa: VowelSpec { f: [704.8, 1327.1, 2628.6, 4550.0, 5192.4], bw: [67.6, 122.6, 201.6, 210.0, 272.0] },
+    ae: VowelSpec { f: [666.8, 1546.6, 2575.0, 4550.0, 5192.4], bw: [72.8, 127.4, 234.4, 210.0, 272.0] },
+    ah: VowelSpec { f: [680.0, 1386.7, 3550.0, 4550.0, 5321.8], bw: [69.2, 94.2, 150.0, 210.0, 280.0] },
+    eh: VowelSpec { f: [532.1, 1735.9, 2668.8, 4550.0, 5155.0], bw: [71.6, 127.0, 216.4, 210.0, 269.2] },
+    er: VowelSpec { f: [552.9, 1328.6, 2387.5, 4400.0, 5129.0], bw: [65.2, 138.6, 204.8, 210.0, 269.2] },
+    iy: VowelSpec { f: [368.6, 2358.4, 3750.0, 4700.0, 5321.0], bw: [85.2, 105.0, 150.0, 210.0, 280.0] },
+    ow: VowelSpec { f: [558.1, 990.0, 2825.0, 4500.0, 5150.0], bw: [85.6, 69.4, 227.2, 210.0, 269.2] },
+    uw: VowelSpec { f: [314.2, 1000.0, 2569.1, 4500.0, 5096.0], bw: [74.8, 105.0, 240.8, 210.0, 268.0] },
 };
 
 const VOWELS_RITCHY_2: CalibratedVowelTable = CalibratedVowelTable {
-    aa: [917.0, 1422.0, 3008.1, 3843.1, 4986.6],
-    ae: [900.8, 1862.6, 2831.8, 3992.0, 5039.1],
-    ah: [743.3, 1328.1, 3027.8, 3855.8, 4659.9],
-    eh: [530.4, 1996.9, 2834.0, 3936.4, 4992.4],
-    er: [637.5, 1477.9, 2371.2, 3708.1, 4427.2],
-    iy: [284.3, 2535.2, 3097.8, 3997.8, 5221.4],
-    ow: [457.0, 736.3, 3024.7, 3981.2, 5026.5],
-    uw: [314.5, 876.5, 3620.5, 4519.8, 5525.6],
+    aa: VowelSpec { f: [792.9, 1358.2, 3303.6, 4550.0, 5321.8], bw: [105.6, 155.4, 150.0, 210.0, 280.0] },
+    ae: VowelSpec { f: [659.7, 1825.0, 2987.8, 4550.0, 5270.0], bw: [90.8, 147.8, 186.4, 210.0, 275.6] },
+    ah: VowelSpec { f: [631.0, 1236.6, 3350.9, 4550.0, 5264.2], bw: [86.4, 137.8, 150.0, 210.0, 275.6] },
+    eh: VowelSpec { f: [430.5, 2065.2, 3012.5, 4315.6, 5215.4], bw: [40.0, 105.0, 180.8, 210.0, 273.6] },
+    er: VowelSpec { f: [498.8, 1456.4, 2471.5, 4400.0, 5018.0], bw: [47.2, 151.0, 223.6, 210.0, 265.2] },
+    iy: VowelSpec { f: [230.0, 2683.8, 3370.5, 4700.0, 5261.0], bw: [40.0, 105.0, 150.0, 210.0, 276.4] },
+    ow: VowelSpec { f: [375.0, 680.0, 3278.1, 4152.2, 5204.0], bw: [40.0, 60.6, 150.0, 210.0, 272.0] },
+    uw: VowelSpec { f: [240.0, 650.0, 3450.0, 4500.0, 5348.0], bw: [40.0, 162.6, 150.0, 210.0, 280.0] },
 };
 
 const VOWELS_SHEENA_2: CalibratedVowelTable = CalibratedVowelTable {
-    aa: [396.5, 1078.7, 1793.2, 3983.5, 5037.9],
-    ae: [678.4, 1371.8, 2117.7, 4042.0, 5096.5],
-    ah: [599.6, 1294.3, 3585.1, 3983.5, 5037.9],
-    eh: [520.5, 1467.4, 2299.5, 4100.6, 5155.1],
-    er: [386.2, 1322.8, 1709.1, 3924.9, 4979.3],
-    iy: [378.7, 1290.5, 3125.8, 4159.2, 5272.2],
-    ow: [488.1, 1090.3, 1687.1, 3866.3, 4979.3],
-    uw: [349.7, 1099.9, 1650.0, 3749.1, 4920.7],
+    aa: VowelSpec { f: [757.5, 1449.5, 3327.2, 4550.0, 5212.5], bw: [94.8, 139.4, 150.0, 210.0, 274.8] },
+    ae: VowelSpec { f: [734.5, 1863.2, 3403.8, 4550.0, 5318.9], bw: [76.4, 129.8, 150.0, 210.0, 280.0] },
+    ah: VowelSpec { f: [698.0, 1398.1, 3550.0, 4550.0, 5192.4], bw: [69.6, 122.6, 150.0, 210.0, 272.0] },
+    eh: VowelSpec { f: [465.6, 2152.4, 3259.4, 4550.0, 5114.8], bw: [56.4, 105.0, 150.0, 210.0, 269.2] },
+    er: VowelSpec { f: [438.9, 1341.2, 2650.0, 4400.0, 5129.0], bw: [74.4, 177.8, 240.8, 210.0, 269.2] },
+    iy: VowelSpec { f: [341.0, 2676.6, 3719.8, 4700.0, 5186.0], bw: [56.8, 105.0, 150.0, 210.0, 272.8] },
+    ow: VowelSpec { f: [470.2, 1123.3, 3550.0, 4500.0, 5204.0], bw: [78.4, 59.4, 150.0, 210.0, 272.0] },
+    uw: VowelSpec { f: [325.2, 1250.0, 3450.0, 4500.0, 5039.0], bw: [40.0, 137.8, 150.0, 210.0, 265.2] },
 };
 
 const VOWELS_MO_XU: CalibratedVowelTable = CalibratedVowelTable {
-    aa: [387.4, 1533.3, 2633.0, 3997.2, 5055.3],
-    ae: [612.6, 1719.5, 2989.9, 4056.0, 5114.1],
-    ah: [648.2, 1516.1, 3349.4, 3997.2, 5055.3],
-    eh: [489.3, 1771.7, 2285.8, 4114.8, 5172.9],
-    er: [375.6, 1701.8, 2664.2, 3938.5, 4996.5],
-    iy: [428.9, 1460.5, 2847.0, 4173.6, 5290.5],
-    ow: [782.9, 1131.2, 2667.7, 3879.7, 4996.5],
-    uw: [374.2, 1110.7, 1995.3, 3762.1, 4937.8],
+    aa: VowelSpec { f: [765.0, 1698.5, 3212.5, 4443.8, 5370.6], bw: [62.0, 89.8, 150.0, 210.0, 280.0] },
+    ae: VowelSpec { f: [736.5, 1897.2, 3335.5, 4550.0, 5500.0], bw: [56.4, 99.8, 150.0, 210.0, 280.0] },
+    ah: VowelSpec { f: [732.0, 1590.0, 3550.0, 4550.0, 5350.5], bw: [50.0, 87.0, 150.0, 210.0, 280.0] },
+    eh: VowelSpec { f: [567.2, 1997.2, 3203.1, 4550.0, 5419.5], bw: [72.0, 105.0, 150.0, 210.0, 280.0] },
+    er: VowelSpec { f: [612.8, 1701.2, 2650.0, 4400.0, 5207.0], bw: [59.2, 133.4, 194.8, 210.0, 272.8] },
+    iy: VowelSpec { f: [368.6, 2676.6, 3076.2, 4581.2, 5336.0], bw: [86.0, 105.0, 173.2, 210.0, 280.0] },
+    ow: VowelSpec { f: [554.4, 1098.5, 3550.0, 4376.5, 5450.0], bw: [133.2, 132.6, 150.0, 210.0, 280.0] },
+    uw: VowelSpec { f: [304.9, 1086.0, 2913.5, 4500.0, 5198.0], bw: [69.6, 145.0, 182.8, 210.0, 272.8] },
 };
 
 const VOWELS_KEVIN: CalibratedVowelTable = CalibratedVowelTable {
-    aa: [465.0, 1298.2, 2470.7, 3825.3, 4837.9],
-    ae: [341.0, 1584.8, 2309.5, 3881.5, 4894.1],
-    ah: [322.8, 1290.5, 2582.0, 3825.3, 4837.9],
-    eh: [499.9, 1735.9, 2463.2, 3937.8, 4950.4],
-    er: [551.3, 1277.8, 2080.7, 3769.0, 4781.6],
-    iy: [354.5, 2070.5, 2635.8, 3994.0, 5062.9],
-    ow: [355.4, 1108.5, 2649.0, 3712.8, 4781.6],
-    uw: [305.0, 985.4, 2135.0, 3600.3, 4725.3],
+    aa: VowelSpec { f: [689.8, 1341.6, 3512.9, 4293.8, 5500.0], bw: [47.6, 99.0, 150.0, 210.0, 280.0] },
+    ae: VowelSpec { f: [671.0, 1665.6, 2900.0, 4431.2, 5318.9], bw: [40.0, 89.4, 206.4, 210.0, 280.0] },
+    ah: VowelSpec { f: [635.0, 1301.2, 3489.2, 4237.5, 5500.0], bw: [42.8, 69.0, 150.0, 210.0, 280.0] },
+    eh: VowelSpec { f: [515.0, 1886.8, 3528.1, 4550.0, 5500.0], bw: [47.6, 100.6, 150.0, 210.0, 280.0] },
+    er: VowelSpec { f: [485.5, 1280.0, 2096.1, 4400.0, 5036.0], bw: [47.2, 67.8, 208.0, 210.0, 264.8] },
+    iy: VowelSpec { f: [359.4, 2375.0, 3750.0, 4700.0, 5450.0], bw: [40.0, 105.0, 150.0, 210.0, 280.0] },
+    ow: VowelSpec { f: [510.0, 1031.8, 3310.8, 4298.5, 5450.0], bw: [69.2, 79.8, 194.0, 210.0, 280.0] },
+    uw: VowelSpec { f: [337.3, 1118.0, 2337.1, 4500.0, 5117.0], bw: [40.0, 60.6, 222.8, 210.0, 269.2] },
 };
 
 const VOWELS_NYL_II: CalibratedVowelTable = CalibratedVowelTable {
-    aa: [383.6, 680.0, 1783.7, 3465.2, 4382.5],
-    ae: [339.2, 1435.6, 2098.1, 3516.2, 4433.5],
-    ah: [545.6, 1043.8, 1963.2, 3465.2, 4382.5],
-    eh: [473.5, 1713.2, 2288.1, 3567.1, 4484.4],
-    er: [432.7, 1378.6, 2231.3, 3414.3, 4331.5],
-    iy: [359.2, 1158.5, 2536.9, 3618.1, 4586.3],
-    ow: [345.5, 787.7, 1800.4, 3363.3, 4331.5],
-    uw: [359.4, 906.1, 1911.1, 3261.4, 4280.6],
+    aa: VowelSpec { f: [718.8, 1327.1, 2905.4, 4550.0, 5500.0], bw: [76.4, 99.0, 186.4, 210.0, 280.0] },
+    ae: VowelSpec { f: [674.0, 1714.5, 2695.2, 4550.0, 5448.2], bw: [61.6, 89.8, 176.4, 210.0, 280.0] },
+    ah: VowelSpec { f: [662.0, 1413.3, 3236.1, 4550.0, 5413.8], bw: [72.8, 112.2, 150.0, 210.0, 280.0] },
+    eh: VowelSpec { f: [502.6, 1784.8, 2656.2, 4550.0, 5356.2], bw: [61.2, 93.4, 194.8, 210.0, 280.0] },
+    er: VowelSpec { f: [490.2, 1460.0, 2531.9, 4400.0, 5225.0], bw: [65.6, 109.4, 191.2, 210.0, 274.8] },
+    iy: VowelSpec { f: [384.1, 2289.5, 2699.5, 4700.0, 5165.0], bw: [63.6, 105.0, 218.4, 210.0, 272.0] },
+    ow: VowelSpec { f: [379.6, 875.3, 2596.6, 4500.0, 5252.0], bw: [110.8, 100.6, 174.4, 210.0, 275.6] },
+    uw: VowelSpec { f: [284.0, 1060.0, 2536.5, 4500.0, 5264.0], bw: [72.8, 163.4, 166.4, 210.0, 275.6] },
 };
 
 const VOWELS_SOLARIA: CalibratedVowelTable = CalibratedVowelTable {
-    aa: [853.5, 1274.4, 2852.8, 3975.2, 5027.5],
-    ae: [401.3, 1488.1, 2715.2, 4033.7, 5086.0],
-    ah: [426.9, 686.1, 2276.8, 3975.2, 5027.5],
-    eh: [434.9, 1448.3, 2915.5, 4092.2, 5144.4],
-    er: [572.9, 1578.4, 1975.9, 3916.8, 4969.1],
-    iy: [463.4, 2069.4, 3089.2, 4150.6, 5261.3],
-    ow: [349.5, 1047.3, 3044.7, 3858.3, 4969.1],
-    uw: [328.8, 1185.5, 2476.1, 3741.4, 4910.6],
+    aa: VowelSpec { f: [853.1, 1358.2, 3097.8, 4493.8, 4899.1], bw: [76.8, 140.6, 150.0, 210.0, 266.4] },
+    ae: VowelSpec { f: [815.5, 1893.0, 3247.8, 4528.1, 4945.1], bw: [45.2, 124.2, 150.0, 210.0, 274.4] },
+    ah: VowelSpec { f: [753.0, 1363.9, 3273.2, 4321.9, 5479.9], bw: [54.0, 131.4, 150.0, 210.0, 280.0] },
+    eh: VowelSpec { f: [627.1, 2099.2, 3259.4, 4387.5, 5155.0], bw: [72.0, 119.8, 150.0, 210.0, 280.0] },
+    er: VowelSpec { f: [520.6, 1141.4, 2440.0, 4231.0, 5339.0], bw: [77.2, 161.4, 204.8, 210.0, 280.0] },
+    iy: VowelSpec { f: [410.5, 2693.2, 3530.0, 4493.8, 5048.0], bw: [87.2, 105.0, 150.0, 210.0, 270.0] },
+    ow: VowelSpec { f: [623.8, 1145.0, 3550.0, 4321.2, 5450.0], bw: [70.4, 60.6, 150.0, 210.0, 280.0] },
+    uw: VowelSpec { f: [336.2, 1050.0, 2797.5, 4314.4, 5345.0], bw: [75.6, 73.0, 213.2, 210.0, 280.0] },
 };
 
 // Calibrated Vocal-Tract Radiation & Chest/Head Body Resonance Filter Bank presets
 // Fitted closed-loop against real Synthesizer V Studio 2 captures (7-band Studio EQ + 1/3-Oct + H1..H16)
 const BODY_EQ_NATALIE_2: BodyEqSpec = BodyEqSpec {
     low_shelf_hz: 150.0,
-    low_shelf_db: -8.0000,
+    low_shelf_db: -1.1391,
     warm_hz: 175.0,
     warm_q: 0.90,
-    warm_db: -8.3102,
+    warm_db: 11.1604,
     mud_hz: 360.0,
     mud_q: 0.90,
-    mud_db: 6.6519,
+    mud_db: 6.1812,
     body_hz: 900.0,
     body_q: 0.80,
-    body_db: 0.5614,
+    body_db: -2.8266,
     pres_hz: 2500.0,
     pres_q: 0.70,
-    pres_db: 11.0654,
+    pres_db: 10.8204,
     bril_hz: 5600.0,
     bril_q: 0.70,
-    bril_db: 4.2520,
+    bril_db: 13.7074,
     air_shelf_hz: 11500.0,
-    air_shelf_db: 5.6684,
-    asp_air_gain: 3.0927,
-    sub_hz: 248.0,
-    sub_rumble: 0.0340,
-    tilt_fa_scale: 2.1567,
+    air_shelf_db: 15.1610,
+    asp_air_gain: 0.5500,
+    sub_hz: 52.0,
+    sub_rumble: 0.0040,
+    tilt_fa_scale: 2.6500,
     wg_blend: 0.08,
-    bw_scale: 2.2000,
+    bw_scale: 2.0000,
     chest_breath: 0.0000,
+    piriform_hz: 5379.0,
+    piriform_q: 3.6,
+    piriform_db: -9.1,
+    ref_f0_hz: 392.0,
+    rd_pitch_slope: -0.12,
+    tilt_pitch_slope_db: 0.0000,
+    air_pitch_slope_db: 2.0,
+    chest_rolloff_exp: 2.2,
     fine_hz: [315.0, 630.0, 1250.0, 2500.0, 4000.0, 6300.0],
     fine_q: [3.00, 3.00, 3.00, 3.00, 2.60, 2.60],
-    fine_db: [10.0000, -2.1739, 5.1861, -10.0000, -1.9576, -2.8256],
+    fine_db: [-11.0154, -0.3257, 2.5114, -10.5617, -8.8961, 2.2451],
 };
 
 const BODY_EQ_HAYDEN_2: BodyEqSpec = BodyEqSpec {
     low_shelf_hz: 85.0,
-    low_shelf_db: -8.0000,
+    low_shelf_db: -10.4693,
     warm_hz: 165.0,
     warm_q: 0.90,
-    warm_db: -2.3385,
+    warm_db: 1.4337,
     mud_hz: 360.0,
     mud_q: 0.90,
-    mud_db: -10.2688,
+    mud_db: -7.9265,
     body_hz: 900.0,
     body_q: 0.80,
-    body_db: 2.8412,
+    body_db: 3.2123,
     pres_hz: 2500.0,
     pres_q: 0.70,
-    pres_db: 0.8862,
+    pres_db: 8.4108,
     bril_hz: 5600.0,
     bril_q: 0.70,
-    bril_db: 13.1002,
+    bril_db: 18.0000,
     air_shelf_hz: 11500.0,
-    air_shelf_db: 6.8170,
-    asp_air_gain: 0.4867,
+    air_shelf_db: 14.6336,
+    asp_air_gain: 0.2200,
     sub_hz: 52.0,
-    sub_rumble: 0.0040,
-    tilt_fa_scale: 1.4026,
+    sub_rumble: 0.0025,
+    tilt_fa_scale: 1.8500,
     wg_blend: 0.08,
-    bw_scale: 2.2000,
+    bw_scale: 2.0000,
     chest_breath: 0.0000,
+    piriform_hz: 5391.0,
+    piriform_q: 5.7,
+    piriform_db: -13.5,
+    ref_f0_hz: 196.0,
+    rd_pitch_slope: -0.35,
+    tilt_pitch_slope_db: 0.0000,
+    air_pitch_slope_db: 3.5,
+    chest_rolloff_exp: 3.2,
     fine_hz: [315.0, 630.0, 1250.0, 3150.0, 5000.0, 10000.0],
     fine_q: [3.00, 3.00, 3.00, 3.00, 2.60, 2.60],
-    fine_db: [-1.7768, -1.4147, -2.7195, -4.7696, 2.2442, 3.8347],
+    fine_db: [3.3013, 1.7204, -1.0830, -7.9067, 3.8298, 3.3759],
 };
 
 const BODY_EQ_RITCHY_2: BodyEqSpec = BodyEqSpec {
     low_shelf_hz: 140.0,
-    low_shelf_db: 0.1741,
+    low_shelf_db: -8.2047,
     warm_hz: 165.0,
     warm_q: 0.90,
-    warm_db: -11.1174,
+    warm_db: -2.1506,
     mud_hz: 360.0,
     mud_q: 0.90,
-    mud_db: 3.9645,
+    mud_db: 1.4428,
     body_hz: 900.0,
     body_q: 0.80,
-    body_db: -8.9590,
+    body_db: -1.1287,
     pres_hz: 2500.0,
     pres_q: 0.70,
-    pres_db: 1.3628,
+    pres_db: 11.8197,
     bril_hz: 5600.0,
     bril_q: 0.70,
-    bril_db: 7.6690,
+    bril_db: 13.0542,
     air_shelf_hz: 11500.0,
-    air_shelf_db: -0.0197,
-    asp_air_gain: 0.3877,
+    air_shelf_db: 9.3748,
+    asp_air_gain: 0.2000,
     sub_hz: 52.0,
-    sub_rumble: 0.0066,
-    tilt_fa_scale: 1.4907,
+    sub_rumble: 0.0021,
+    tilt_fa_scale: 1.9500,
     wg_blend: 0.08,
     bw_scale: 1.9000,
     chest_breath: 0.0000,
+    piriform_hz: 5180.0,
+    piriform_q: 3.8,
+    piriform_db: -9.1,
+    ref_f0_hz: 196.0,
+    rd_pitch_slope: -0.10,
+    tilt_pitch_slope_db: 0.0000,
+    air_pitch_slope_db: 1.0,
+    chest_rolloff_exp: 3.4,
     fine_hz: [315.0, 1000.0, 1600.0, 4000.0, 6300.0, 10000.0],
     fine_q: [3.00, 3.00, 3.00, 2.60, 2.60, 2.60],
-    fine_db: [-8.6911, 6.4672, 0.4780, 4.7759, 7.0946, 2.8928],
+    fine_db: [-3.7283, 4.7099, 1.6055, 12.0000, 0.0014, 1.8518],
 };
 
 const BODY_EQ_SHEENA_2: BodyEqSpec = BodyEqSpec {
     low_shelf_hz: 140.0,
-    low_shelf_db: -4.6427,
+    low_shelf_db: -6.5754,
     warm_hz: 165.0,
     warm_q: 0.90,
-    warm_db: -1.9240,
+    warm_db: -1.4860,
     mud_hz: 360.0,
     mud_q: 0.90,
-    mud_db: -12.4927,
+    mud_db: -4.3216,
     body_hz: 900.0,
     body_q: 0.80,
-    body_db: 2.8305,
+    body_db: 2.7177,
     pres_hz: 2500.0,
     pres_q: 0.70,
-    pres_db: 16.1663,
+    pres_db: 6.0038,
     bril_hz: 5600.0,
     bril_q: 0.70,
-    bril_db: -0.3738,
+    bril_db: 7.7092,
     air_shelf_hz: 11500.0,
-    air_shelf_db: 8.6183,
-    asp_air_gain: 0.4578,
+    air_shelf_db: 12.8267,
+    asp_air_gain: 0.2200,
     sub_hz: 52.0,
-    sub_rumble: 0.2450,
-    tilt_fa_scale: 1.3724,
+    sub_rumble: 0.0035,
+    tilt_fa_scale: 1.8500,
     wg_blend: 0.08,
-    bw_scale: 2.2000,
-    chest_breath: 0.2877,
+    bw_scale: 2.0000,
+    chest_breath: 0.0040,
+    piriform_hz: 4031.0,
+    piriform_q: 3.0,
+    piriform_db: -6.8,
+    ref_f0_hz: 196.0,
+    rd_pitch_slope: -0.28,
+    tilt_pitch_slope_db: 0.0000,
+    air_pitch_slope_db: 5.5,
+    chest_rolloff_exp: 1.6,
     fine_hz: [315.0, 800.0, 1250.0, 3150.0, 5000.0, 8000.0],
     fine_q: [3.00, 3.00, 3.00, 3.00, 2.60, 2.60],
-    fine_db: [6.0694, 7.9656, -8.5094, 10.0000, 8.2622, 5.5954],
+    fine_db: [-2.1958, -4.0960, 1.0051, 4.6766, 7.3227, 6.7255],
 };
 
 const BODY_EQ_MO_XU: BodyEqSpec = BodyEqSpec {
     low_shelf_hz: 140.0,
-    low_shelf_db: 10.0000,
+    low_shelf_db: -0.3599,
     warm_hz: 165.0,
     warm_q: 0.90,
-    warm_db: 4.8407,
+    warm_db: 9.1588,
     mud_hz: 360.0,
     mud_q: 0.90,
-    mud_db: -12.0614,
+    mud_db: -1.2296,
     body_hz: 900.0,
     body_q: 0.80,
-    body_db: 5.2620,
+    body_db: 7.1372,
     pres_hz: 2500.0,
     pres_q: 0.70,
-    pres_db: 8.2332,
+    pres_db: 6.0879,
     bril_hz: 5600.0,
     bril_q: 0.70,
-    bril_db: 5.2963,
+    bril_db: 14.5775,
     air_shelf_hz: 11500.0,
-    air_shelf_db: 9.4655,
-    asp_air_gain: 0.8592,
+    air_shelf_db: 18.0000,
+    asp_air_gain: 0.3000,
     sub_hz: 52.0,
-    sub_rumble: 0.8347,
-    tilt_fa_scale: 1.0862,
+    sub_rumble: 0.0033,
+    tilt_fa_scale: 1.5500,
     wg_blend: 0.08,
-    bw_scale: 2.2000,
-    chest_breath: 0.9921,
+    bw_scale: 2.0000,
+    chest_breath: 0.0080,
+    piriform_hz: 4828.0,
+    piriform_q: 3.4,
+    piriform_db: -14.5,
+    ref_f0_hz: 196.0,
+    rd_pitch_slope: -0.35,
+    tilt_pitch_slope_db: 0.0000,
+    air_pitch_slope_db: 5.0,
+    chest_rolloff_exp: 1.3,
     fine_hz: [315.0, 800.0, 1250.0, 2000.0, 3150.0, 5000.0],
     fine_q: [3.00, 3.00, 3.00, 3.00, 3.00, 2.60],
-    fine_db: [10.0000, 9.4965, -7.6662, 5.7020, 0.7317, -10.0000],
+    fine_db: [2.6599, -2.3052, -5.0459, 0.2415, 0.8242, -7.9562],
 };
 
 const BODY_EQ_KEVIN: BodyEqSpec = BodyEqSpec {
     low_shelf_hz: 140.0,
-    low_shelf_db: -8.0000,
+    low_shelf_db: -16.0000,
     warm_hz: 165.0,
     warm_q: 0.90,
-    warm_db: -14.2476,
+    warm_db: -4.0120,
     mud_hz: 360.0,
     mud_q: 0.90,
-    mud_db: -11.5956,
+    mud_db: -9.6373,
     body_hz: 900.0,
     body_q: 0.80,
-    body_db: 21.2920,
+    body_db: 18.0000,
     pres_hz: 2500.0,
     pres_q: 0.70,
-    pres_db: 12.0550,
+    pres_db: 17.5260,
     bril_hz: 5600.0,
     bril_q: 0.70,
-    bril_db: 14.9015,
+    bril_db: 18.0000,
     air_shelf_hz: 11500.0,
-    air_shelf_db: 6.7001,
-    asp_air_gain: 0.2646,
+    air_shelf_db: 18.0000,
+    asp_air_gain: 0.1600,
     sub_hz: 52.0,
-    sub_rumble: 0.1277,
-    tilt_fa_scale: 1.1910,
+    sub_rumble: 0.0027,
+    tilt_fa_scale: 1.7500,
     wg_blend: 0.08,
-    bw_scale: 2.2000,
-    chest_breath: 0.0758,
+    bw_scale: 2.0000,
+    chest_breath: 0.0020,
+    piriform_hz: 4840.0,
+    piriform_q: 6.5,
+    piriform_db: -15.0,
+    ref_f0_hz: 196.0,
+    rd_pitch_slope: -0.25,
+    tilt_pitch_slope_db: 2.2000,
+    air_pitch_slope_db: 2.0,
+    chest_rolloff_exp: 3.4,
     fine_hz: [315.0, 630.0, 1000.0, 2000.0, 3150.0, 10000.0],
     fine_q: [3.00, 3.00, 3.00, 3.00, 3.00, 2.60],
-    fine_db: [10.0000, 6.8532, -5.0035, -2.4514, -0.0799, -2.9512],
+    fine_db: [12.0000, -3.9348, -12.0000, -6.2518, -1.2119, -10.5039],
 };
 
 const BODY_EQ_NYL_II: BodyEqSpec = BodyEqSpec {
     low_shelf_hz: 140.0,
-    low_shelf_db: -1.6165,
+    low_shelf_db: -2.5362,
     warm_hz: 165.0,
     warm_q: 0.90,
-    warm_db: -10.8806,
+    warm_db: -1.6643,
     mud_hz: 360.0,
     mud_q: 0.90,
-    mud_db: -16.2587,
+    mud_db: -0.6645,
     body_hz: 900.0,
     body_q: 0.80,
-    body_db: 14.6373,
+    body_db: 3.1551,
     pres_hz: 2500.0,
     pres_q: 0.70,
-    pres_db: -2.4632,
+    pres_db: 8.3748,
     bril_hz: 5600.0,
     bril_q: 0.70,
-    bril_db: 8.7361,
+    bril_db: 18.0000,
     air_shelf_hz: 11500.0,
-    air_shelf_db: -3.4677,
-    asp_air_gain: 0.5870,
+    air_shelf_db: 13.0401,
+    asp_air_gain: 0.2400,
     sub_hz: 52.0,
-    sub_rumble: 0.1320,
-    tilt_fa_scale: 1.3587,
+    sub_rumble: 0.0010,
+    tilt_fa_scale: 1.8500,
     wg_blend: 0.08,
-    bw_scale: 2.2000,
-    chest_breath: 0.0977,
+    bw_scale: 2.0000,
+    chest_breath: 0.0020,
+    piriform_hz: 4055.0,
+    piriform_q: 2.3,
+    piriform_db: -14.5,
+    ref_f0_hz: 196.0,
+    rd_pitch_slope: -0.30,
+    tilt_pitch_slope_db: 0.5000,
+    air_pitch_slope_db: 3.5,
+    chest_rolloff_exp: 3.6,
     fine_hz: [315.0, 1000.0, 1600.0, 2500.0, 5000.0, 10000.0],
     fine_q: [3.00, 3.00, 3.00, 3.00, 2.60, 2.60],
-    fine_db: [0.4322, -4.9765, 2.2585, 10.0000, -8.8232, -0.5896],
+    fine_db: [-3.5108, -0.1902, 3.8816, 3.3200, -3.5725, -3.9985],
 };
 
 const BODY_EQ_SOLARIA: BodyEqSpec = BodyEqSpec {
     low_shelf_hz: 140.0,
-    low_shelf_db: -8.0000,
+    low_shelf_db: -3.3087,
     warm_hz: 165.0,
     warm_q: 0.90,
-    warm_db: 4.2284,
+    warm_db: 17.7617,
     mud_hz: 360.0,
     mud_q: 0.90,
-    mud_db: -15.4168,
+    mud_db: -3.0944,
     body_hz: 900.0,
     body_q: 0.80,
-    body_db: 25.0680,
+    body_db: 18.0000,
     pres_hz: 2500.0,
     pres_q: 0.70,
-    pres_db: -0.2409,
+    pres_db: 7.3814,
     bril_hz: 5600.0,
     bril_q: 0.70,
-    bril_db: 14.8479,
+    bril_db: 18.0000,
     air_shelf_hz: 11500.0,
-    air_shelf_db: 2.5580,
-    asp_air_gain: 0.5564,
+    air_shelf_db: 15.2434,
+    asp_air_gain: 0.2400,
     sub_hz: 52.0,
-    sub_rumble: 0.4658,
-    tilt_fa_scale: 1.7806,
+    sub_rumble: 0.0284,
+    tilt_fa_scale: 2.2000,
     wg_blend: 0.08,
     bw_scale: 1.9000,
-    chest_breath: 0.5538,
+    chest_breath: 0.0050,
+    piriform_hz: 5356.0,
+    piriform_q: 5.6,
+    piriform_db: -15.0,
+    ref_f0_hz: 196.0,
+    rd_pitch_slope: -0.45,
+    tilt_pitch_slope_db: 0.0000,
+    air_pitch_slope_db: 6.5,
+    chest_rolloff_exp: 2.6,
     fine_hz: [315.0, 500.0, 2500.0, 4000.0, 6300.0, 10000.0],
     fine_q: [3.00, 3.00, 3.00, 2.60, 2.60, 2.60],
-    fine_db: [4.9482, -2.9461, 2.6387, 7.5983, -4.5254, 8.7662],
+    fine_db: [12.0000, 5.0783, 5.6035, 9.2442, 6.6315, 12.0000],
 };
 
 #[derive(Clone, Copy)]
@@ -1144,16 +1233,17 @@ impl Phoneme {
     }
 
     /// Acoustic & articulatory target normalized to 17.0 cm reference tract length,
-    /// overriding F1..F5 with measured SynthV 2 formants when calibrated for `spec`.
+    /// overriding F1..F5 and B1..B5 with measured SynthV 2 formants when calibrated for `spec`.
     fn target_for_spec(self, spec: &VoiceArchetypeSpec) -> PhonemeTarget {
         let mut t = self.target();
         if let Some(table) = spec.calibrated_vowels {
-            if let Some(f_meas) = table.formants_for(self) {
+            if let Some(v_meas) = table.vowel_for(self) {
                 // Normalize measured formants at `spec.tract_cm` back to 17.0 cm reference
                 // so `length_scale = 17.0 / tract_cm` reproduces exact measured Hz at neutral gender.
                 let inv_scale = spec.tract_cm / 17.0;
                 for i in 0..5 {
-                    t.formants[i] = f_meas[i] * inv_scale;
+                    t.formants[i] = v_meas.f[i] * inv_scale;
+                    t.bandwidths[i] = v_meas.bw[i];
                 }
             }
         }
@@ -1219,8 +1309,8 @@ impl Phoneme {
             Self::Y => PhonemeTarget::vowel([290.0, 2220.0, 2950.0, 3550.0, 4450.0], [60.0, 105.0, 165.0, 220.0, 290.0], 0.74, 0.15, 0.36),
 
             // Fricatives (turbulent constriction noise)
-            Self::S  => PhonemeTarget::fricative([350.0, 1700.0, 2650.0, 3600.0, 4600.0], 0.84, 0.08, 0.0, 0.48, 8300.0, 2.4),
-            Self::SH => PhonemeTarget::fricative([360.0, 1850.0, 2550.0, 3450.0, 4400.0], 0.74, 0.10, 0.0, 0.68, 5500.0, 2.0),
+            Self::S  => PhonemeTarget::fricative([350.0, 1700.0, 2650.0, 3600.0, 4600.0], 0.84, 0.08, 0.0, 1.05, 7800.0, 2.2),
+            Self::SH => PhonemeTarget::fricative([360.0, 1850.0, 2550.0, 3450.0, 4400.0], 0.74, 0.10, 0.0, 1.42, 4350.0, 1.9),
             Self::F  => PhonemeTarget::fricative([400.0, 1300.0, 2400.0, 3400.0, 4300.0], 0.94, 0.09, 0.0, 0.62, 4800.0, 0.9),
             Self::TH => PhonemeTarget::fricative([380.0, 1500.0, 2500.0, 3450.0, 4350.0], 0.89, 0.09, 0.0, 0.55, 5200.0, 1.0),
             Self::H  => PhonemeTarget::fricative([550.0, 1400.0, 2500.0, 3450.0, 4350.0], 0.45, 0.40, 0.08, 0.68, 2200.0, 0.8),
@@ -1228,11 +1318,19 @@ impl Phoneme {
             Self::V  => PhonemeTarget::fricative([360.0, 1280.0, 2380.0, 3380.0, 4280.0], 0.94, 0.09, 0.72, 0.48, 4200.0, 0.9),
 
             // Plosives (closure + burst release)
-            Self::P => PhonemeTarget::plosive([400.0, 1100.0, 2200.0, 3300.0, 4200.0], 0.95, 0.0, 0.88, 950.0, 1.2),
-            Self::T => PhonemeTarget::plosive([380.0, 1750.0, 2600.0, 3500.0, 4450.0], 0.83, 0.0, 1.25, 6800.0, 2.0),
+            Self::P => {
+                let mut p = PhonemeTarget::plosive([400.0, 1100.0, 2200.0, 3300.0, 4200.0], 0.95, 0.0, 8.80, 420.0, 0.75);
+                p.frication = 2.10;
+                p
+            }
+            Self::T => {
+                let mut t_p = PhonemeTarget::plosive([380.0, 1750.0, 2600.0, 3500.0, 4450.0], 0.83, 0.0, 3.35, 6500.0, 1.9);
+                t_p.frication = 0.95;
+                t_p
+            }
             Self::K => {
-                let mut k = PhonemeTarget::plosive([420.0, 1450.0, 2350.0, 3400.0, 4300.0], 0.56, 0.0, 0.42, 3200.0, 1.8);
-                k.frication = 0.14;
+                let mut k = PhonemeTarget::plosive([420.0, 1450.0, 2350.0, 3400.0, 4300.0], 0.56, 0.0, 2.10, 1850.0, 1.5);
+                k.frication = 0.65;
                 k
             }
             Self::B => PhonemeTarget::plosive([380.0, 1080.0, 2180.0, 3280.0, 4180.0], 0.95, 0.62, 0.72, 850.0, 1.1),
@@ -1767,7 +1865,9 @@ struct GlottalSource {
     pink_jit: PinkNoise,
     pink_shim: PinkNoise,
     asp_rng: Rng,
-    asp_bp: ZdfSvf,
+    // 3-band D4C-style HNR(f): <1.5 kHz harmonic, 1.8-4 kHz mid_asp, 4.5-12 kHz air_asp
+    asp_mid_bp: ZdfSvf,
+    asp_air_bp: ZdfSvf,
     asp_hp_x1: f64,
     whisper_lp: f64,
     dc: DcBlocker,
@@ -1777,8 +1877,10 @@ struct GlottalSource {
 
 impl GlottalSource {
     fn new(fs2: f64, seed: u64) -> Self {
-        let mut asp_bp = ZdfSvf::default();
-        asp_bp.set(fs2, 3400.0, 0.85);
+        let mut asp_mid_bp = ZdfSvf::default();
+        asp_mid_bp.set(fs2, 2800.0, 1.15);
+        let mut asp_air_bp = ZdfSvf::default();
+        asp_air_bp.set(fs2, 7200.0, 0.85);
         Self {
             phase: 0.0,
             cycle_parity: false,
@@ -1787,7 +1889,8 @@ impl GlottalSource {
             pink_jit: PinkNoise::new(seed ^ 0x1111_2222_3333_4444),
             pink_shim: PinkNoise::new(seed ^ 0x5555_6666_7777_8888),
             asp_rng: Rng::new(seed ^ 0x9999_AAAA_BBBB_CCCC),
-            asp_bp,
+            asp_mid_bp,
+            asp_air_bp,
             asp_hp_x1: 0.0,
             whisper_lp: 0.0,
             dc: DcBlocker::new(fs2, 24.0),
@@ -1800,7 +1903,8 @@ impl GlottalSource {
         self.cycle_parity = false;
         self.cycle_jitter = 0.0;
         self.cycle_shimmer = 1.0;
-        self.asp_bp.reset();
+        self.asp_mid_bp.reset();
+        self.asp_air_bp.reset();
         self.asp_hp_x1 = 0.0;
         self.whisper_lp = 0.0;
         self.dc.reset();
@@ -1887,33 +1991,39 @@ impl GlottalSource {
         self.tilt_lp = (1.0 - a_tilt) * lf_raw + a_tilt * self.tilt_lp;
         let voiced_sig = self.dc.process(self.tilt_lp) * self.cycle_shimmer * diplo_amp;
 
-        // Cycle-modulated glottal aspiration turbulence (peaks during open glottis)
+        // 3-Band Glottal-Cycle-Modulated Aperiodicity (D4C-style HNR(f)):
+        // - < 1.5 kHz: clean harmonic core with natural pink jitter/shimmer
+        // - 1.8–4.0 kHz (mid_asp): tightly cycle-modulated glottal breathiness
+        // - 4.5–12.0 kHz (air_asp): cycle-modulated high-band air turbulence
         let white = self.asp_rng.next_bipolar();
-        let hp = white - 0.65 * self.asp_hp_x1;
+        let hp = white - 0.72 * self.asp_hp_x1;
         self.asp_hp_x1 = white;
-        let shaped_asp = self.asp_bp.process_bp(hp) + 0.35 * hp;
+        let mid_asp = self.asp_mid_bp.process_bp(hp);
+        let hi_asp = self.asp_air_bp.process_bp(hp);
+        let mid_mod = 0.18 + 0.82 * open_env;
+        let air_mod = 0.28 + 0.72 * open_env;
 
-        // Unvoiced whisper gets steady turbulent flow; voiced breathiness pulses with open_env.
-        // Preserve bit-identical baseline for voicing >= 0.95 (base_voicing 0.95..0.97),
-        // while smoothly transitioning voiced breathiness out and scaling deep whisper (voicing < 0.95)
-        // with gentle HF rolloff so whisper RMS drops ~20 dB and whisper_to_belt rises in centroid.
-        let pulse_mod = 0.22 + 0.78 * open_env;
         let whisper_gain = (1.0 - voicing).clamp(0.0, 1.0);
         let voiced_scale = (voicing / 0.95).clamp(0.0, 1.0);
         let base_w = whisper_gain.min(0.05) * voiced_scale;
         let deep_w = (whisper_gain - 0.05).max(0.0);
-        let breath_sig = shaped_asp * (breathiness * pulse_mod * 0.32 * voiced_scale);
-        let base_w_sig = shaped_asp * (base_w * 0.085);
+
+        let breath_glot = (0.38 * mid_asp * mid_mod + 0.55 * hi_asp * air_mod + 0.14 * hp * air_mod)
+            * (breathiness * 0.24 * voiced_scale);
+        let breath_air = (0.20 * mid_asp * mid_mod + 0.85 * hi_asp * air_mod + 0.18 * hp * air_mod)
+            * (breathiness * 0.26 * voiced_scale);
+        let shaped_w = 0.48 * mid_asp + 0.72 * hi_asp + 0.22 * hp;
+        let base_w_sig = shaped_w * (base_w * 0.065);
         let deep_w_sig = if deep_w > 1e-6 {
             let a_w = (-TWO_PI * 5200.0 / fs2).exp();
-            self.whisper_lp = (1.0 - a_w) * shaped_asp + a_w * self.whisper_lp;
+            self.whisper_lp = (1.0 - a_w) * shaped_w + a_w * self.whisper_lp;
             self.whisper_lp * (deep_w * 0.015)
         } else {
             self.whisper_lp *= 0.99;
             0.0
         };
-        let glot_asp = breath_sig + base_w_sig + deep_w_sig;
-        let air_asp = breath_sig + base_w_sig + deep_w_sig * 0.85;
+        let glot_asp = breath_glot + base_w_sig + deep_w_sig;
+        let air_asp = breath_air + base_w_sig + deep_w_sig * 0.85;
 
         let out = voiced_sig * voicing + glot_asp;
         (out, air_asp)
@@ -1959,6 +2069,12 @@ struct VocalTract {
     formants: [ZdfSvf; 5],
     // Fant (1960) Higher-Pole Correction (2-stage high-shelf compensating infinite higher poles F6+)
     hpc_eq: [BiquadEq; 2],
+    // Physical piriform-fossa antiformant spectral zero (Dang & Honda 1997; 4.0-5.4 kHz)
+    piriform_notch: BiquadEq,
+    // Pitch-register chest-to-head spectral tilt shelf
+    pitch_tilt_eq: BiquadEq,
+    pitch_air_scale: f64,
+    chest_reg_scale: f64,
     singer_svf: ZdfSvf,
     singer_gain: f64,
     // Calibrated 13-Band Vocal-Tract Radiation & Fine-Coloration Filter Bank (zero-alloc)
@@ -2023,6 +2139,10 @@ impl VocalTract {
             areas_48: [2.5; NS],
             formants: [ZdfSvf::default(); 5],
             hpc_eq: [hpc0, hpc1],
+            piriform_notch: BiquadEq::default(),
+            pitch_tilt_eq: BiquadEq::default(),
+            pitch_air_scale: 1.0,
+            chest_reg_scale: 1.0,
             singer_svf: ZdfSvf::default(),
             singer_gain: 0.0,
             body_eq: [BiquadEq::default(); 13],
@@ -2082,6 +2202,10 @@ impl VocalTract {
         for eq in &mut self.hpc_eq {
             eq.reset();
         }
+        self.piriform_notch.reset();
+        self.pitch_tilt_eq.reset();
+        self.pitch_air_scale = 1.0;
+        self.chest_reg_scale = 1.0;
         self.singer_svf.reset();
         for eq in &mut self.body_eq {
             eq.reset();
@@ -2249,6 +2373,19 @@ impl VocalTract {
         self.singer_svf.set(self.fs2, sf_hz, 6.2);
         self.singer_gain = singer_formant_amt.clamp(0.0, 1.2) * 0.45;
 
+        // Physical Piriform-Fossa Antiformant Spectral Zero (4.0–5.4 kHz)
+        let pf_hz = (body_spec.piriform_hz * (0.85 + 0.15 * length_scale)).clamp(3600.0, 6200.0);
+        self.piriform_notch.set_peaking(self.fs2, pf_hz, body_spec.piriform_q, body_spec.piriform_db);
+
+        // Pitch-Dependent Vocal Register Physics (chest -> mix -> head/belt)
+        let oct = (f0_hz.max(50.0) / body_spec.ref_f0_hz.max(80.0)).log2().clamp(-1.8, 1.8);
+        let pitch_tilt_db = (body_spec.tilt_pitch_slope_db * oct).clamp(-14.0, 14.0);
+        self.pitch_tilt_eq.set_high_shelf(self.fs2, 1800.0, pitch_tilt_db);
+        self.pitch_air_scale = 10.0_f64.powf((body_spec.air_pitch_slope_db * oct).clamp(-14.0, 14.0) / 20.0);
+        self.chest_reg_scale = (body_spec.ref_f0_hz.max(80.0) / f0_hz.max(65.0))
+            .powf(body_spec.chest_rolloff_exp)
+            .clamp(0.02, 2.5);
+
         // Calibrated 13-Band Vocal-Tract Radiation & Fine-Coloration Filter Bank
         self.body_eq[0].set_low_shelf(self.fs2, body_spec.low_shelf_hz, body_spec.low_shelf_db);
         self.body_eq[1].set_peaking(self.fs2, body_spec.warm_hz, body_spec.warm_q, body_spec.warm_db);
@@ -2392,7 +2529,9 @@ impl VocalTract {
         // Apply Fant (1960) Higher-Pole Correction for F6+ infinite tract poles
         let hpc0 = self.hpc_eq[0].process(fmt_sig);
         let hpc_sig = self.hpc_eq[1].process(hpc0);
-        let mut tract_sig = hpc_sig.clamp(-16.0, 16.0) * 0.36;
+        // Physical piriform-fossa antiformant notch immediately after formant cascade
+        let pf_sig = self.piriform_notch.process(hpc_sig);
+        let mut tract_sig = pf_sig.clamp(-16.0, 16.0) * 0.36;
         if self.singer_gain > 0.001 {
             tract_sig += self.singer_svf.process_bp(glottal_in) * self.singer_gain;
         }
@@ -2400,12 +2539,14 @@ impl VocalTract {
         // Blend cascade formant precision with physical Kelly-Lochbaum waveguide + high-band aspiration
         let mut blended = (1.0 - self.wg_blend) * tract_sig
             + self.wg_blend * wg_out
-            + asp_air * self.asp_air_gain;
+            + asp_air * self.asp_air_gain * self.pitch_air_scale;
 
         // 5. Calibrated Vocal-Tract Radiation & Chest/Head Body Resonance Filter Bank
         for eq in &mut self.body_eq {
             blended = eq.process(blended);
         }
+        // Pitch-register chest-to-head spectral tilt
+        blended = self.pitch_tilt_eq.process(blended);
         // Anterior constriction frication/plosive burst radiates downstream of chest/pharynx body_eq
         // (strictly 0.0 on sustained vowels -> bit-identical!)
         if fric_in != 0.0 {
@@ -2417,25 +2558,25 @@ impl VocalTract {
             self.nasal_murmur_lp1 = (1.0 - a) * blended + a * self.nasal_murmur_lp1;
             self.nasal_murmur_lp2 = (1.0 - a) * self.nasal_murmur_lp1 + a * self.nasal_murmur_lp2;
             let m = self.nasal_murmur_amt;
-            blended = blended * (1.0 - m) + self.nasal_murmur_lp2 * m * 2.95;
+            blended = blended * (1.0 - m) + self.nasal_murmur_lp2 * m * 2.25;
         }
         // Gentle studio 15.5 kHz ultrasonic air rolloff (matches real vocal radiation & SynthV 2)
         self.air_lp_state = (1.0 - self.air_lp_a) * blended + self.air_lp_a * self.air_lp_state;
         blended = self.air_lp_state;
-        // Voiced chest/sub-glottal rumble scales with voicing (1.0 for voicing >= 0.95 -> bit-identical on sustained vowels,
-        // 0.0 during unvoiced consonants S/SH/T/K and pure whisper so 52-152 Hz chest noise never corrupts sibilants/whisper!)
+        // Voiced chest/sub-glottal rumble scales with voicing AND chest register (attenuates at high F0!)
         let voiced_scale = (voicing / 0.95).clamp(0.0, 1.0);
-        if self.sub_rumble > 1e-4 && voiced_scale > 1e-4 {
+        let chest_scale = voiced_scale * self.chest_reg_scale;
+        if self.sub_rumble > 1e-4 && chest_scale > 1e-4 {
             let mut sub_n = self.sub_svf.process_bp(self.sub_rng.next_bipolar());
             if self.sub_hz > 100.0 {
                 sub_n = self.sub_svf2.process_bp(sub_n);
             }
-            blended += sub_n * self.sub_rumble * voiced_scale;
+            blended += sub_n * self.sub_rumble * chest_scale;
         }
-        if self.chest_breath > 1e-4 && voiced_scale > 1e-4 {
+        if self.chest_breath > 1e-4 && chest_scale > 1e-4 {
             let chest_n = self.chest_svf.process_bp(self.sub_rng.next_bipolar());
             let chest_n = self.chest_svf2.process_bp(chest_n);
-            blended += chest_n * self.chest_breath * voiced_scale;
+            blended += chest_n * self.chest_breath * chest_scale;
         }
         let mut tilted = self.tilt_eq.process(blended);
         if self.tension_active {
@@ -2538,6 +2679,7 @@ struct VocalVoice {
     // Frication & plosive burst noise generator
     cons_rng: Rng,
     cons_svf: ZdfSvf,
+    speech_body: BiquadEq,
     // Core 2×-oversampled synthesis blocks
     glottis: GlottalSource,
     tract: VocalTract,
@@ -2597,6 +2739,7 @@ impl VocalVoice {
             using_phoneme_override: false,
             cons_rng: Rng::new(v_seed ^ 0xCAFE_BABE_1234_5678),
             cons_svf: ZdfSvf::default(),
+            speech_body: BiquadEq::default(),
             glottis: GlottalSource::new(fs2, v_seed),
             tract: VocalTract::new(fs2),
             decimator: Decimator2x::new(fs2),
@@ -2630,6 +2773,7 @@ impl VocalVoice {
         self.tract.reset();
         self.decimator.reset();
         self.cons_svf.reset();
+        self.speech_body.reset();
         for c in &mut self.choir {
             c.reset();
         }
@@ -2687,7 +2831,8 @@ impl VocalVoice {
         spec: &VoiceArchetypeSpec,
     ) {
         let prev_p = self.cur_phoneme;
-        let mut prev_tgt = self.cur_target;
+        let prev_tgt = self.cur_target;
+        self.last_locus_f2_onset = 0.0;
         let mut next_tgt = phoneme.target_for_spec(spec);
         let mut eff_coart = coart_dur.clamp(0.015, 0.25);
 
@@ -2704,7 +2849,6 @@ impl VocalVoice {
         if let Some(pp) = prev_p {
             // 2. Locus equations for consonant -> vowel F2 onset transition (35–55 ms)
             if let Some(f2_onset) = pp.locus_f2_onset_for_spec(phoneme, spec) {
-                prev_tgt.formants[1] = f2_onset;
                 self.last_locus_f2_onset = f2_onset;
                 eff_coart = eff_coart.clamp(0.035, 0.055);
             }
@@ -2796,6 +2940,7 @@ impl VocalVoice {
             self.glottis.reset();
             self.tract.reset();
             self.decimator.reset();
+            self.speech_body.reset();
         } else {
             // Sundberg (1987) melodic leap overshoot impulse on wide legato intervals (>= 3 semis)
             let leap = note as f64 - prev_midi;
@@ -2810,6 +2955,13 @@ impl VocalVoice {
         if let Some(p) = active_phoneme {
             let coart = 0.035 + 0.07 * (1.0 - params.v(K::PHON_TIME));
             self.set_immediate_phoneme(p, coart * self.retake_dur_scale, spec);
+            // At a fresh onset the constriction is already in place. Do not
+            // interpolate from a stale vowel into the first consonant.
+            if !legato && !p.is_vowel() {
+                self.cur_target = self.next_target;
+                self.prev_target = self.next_target;
+                self.coart_t = 1.0;
+            }
         } else {
             let tgt = PhonemeTarget::from_vowel_morph(params.v(K::VOWEL_X), params.v(K::VOWEL_Y));
             self.cur_phoneme = None;
@@ -3050,6 +3202,7 @@ pub struct VocalSynth {
     channel_pressure_v: f64,
     active_phoneme: Option<Phoneme>,
     voices: Vec<VocalVoice>,
+    speech_trim: f64,
     voice_age_counter: u64,
     fx: VocalFxStrip,
     last_tract_profile: [f32; 16],
@@ -3059,8 +3212,32 @@ impl VocalSynth {
     pub fn new(kind: VocalVoiceKind, sample_rate: f64, seed: u64) -> Self {
         let fs = sample_rate.clamp(22_050.0, 192_000.0);
         let params = VocalParams::for_kind(kind);
+        // Broad F1/F2/upper-harmonic emphasis for the more projected speech register.
+        // Coefficients stay fixed per preset. Blend continuously with rap mode.
+        let (speech_hz, speech_db, trim_db, is_shelf) = match kind {
+            VocalVoiceKind::SopranoPop => (900.0, 14.0, 6.0, true),
+            VocalVoiceKind::AnimeSoprano => (1100.0, 4.5, 2.0, false),
+            VocalVoiceKind::AltoSoul => (700.0, 13.0, 5.5, true),
+            VocalVoiceKind::BassChoir => (940.0, 16.0, 6.5, false),
+            VocalVoiceKind::BaritoneCrooner => (520.0, 5.5, 2.5, false),
+            VocalVoiceKind::TenorRock => (1450.0, 8.0, 3.5, false),
+            VocalVoiceKind::RapChant => (480.0, 5.5, 2.5, false),
+            VocalVoiceKind::OperaDiva => (1100.0, 11.0, 5.0, true),
+            _ => (1000.0, 0.0, 0.0, false),
+        };
+        let speech_trim = 10.0_f64.powf(-trim_db / 20.0);
         let voices = (0..MAX_VOICES)
-            .map(|i| VocalVoice::new(fs, i, seed))
+            .map(|i| {
+                let mut voice = VocalVoice::new(fs, i, seed);
+                if speech_db > 0.0 {
+                    if is_shelf {
+                        voice.speech_body.set_high_shelf(fs, speech_hz, speech_db);
+                    } else {
+                        voice.speech_body.set_peaking(fs, speech_hz, 1.15, speech_db);
+                    }
+                }
+                voice
+            })
             .collect();
         let mut s = Self {
             fs,
@@ -3075,6 +3252,7 @@ impl VocalSynth {
             channel_pressure_v: 0.0,
             active_phoneme: None,
             voices,
+            speech_trim,
             voice_age_counter: 0,
             fx: VocalFxStrip::new(fs),
             last_tract_profile: [0.35; 16],
@@ -3406,7 +3584,9 @@ impl PmsInstrument for VocalSynth {
         let rap_mode = self.params.v(K::RAP_MODE);
         let cons_str = (self.params.v(K::CONS_STR) * (1.0 + (mode.consonant_scale - 1.0) * w_pron) * (1.0 + 0.35 * rap_mode))
             .clamp(0.1, 1.6);
-        let phon_speed = 0.55 + 1.45 * self.params.v(K::PHON_TIME);
+        // Preserve score seconds at the midpoint and the original endpoint speeds.
+        let timing = self.params.bipolar(K::PHON_TIME);
+        let phon_speed = 1.0 + timing * if timing < 0.0 { 0.45 } else { 1.0 };
 
         // Effective vocal tract length (Gender physically scales 13.5..20.5 cm around archetype)
         let tract_cm = self.effective_tract_cm();
@@ -3447,7 +3627,26 @@ impl PmsInstrument for VocalSynth {
         // (equals 1.0 at default tension=0.0 and breath_ctrl=spec.base_breath!)
         let effort_gain = (2.0_f64.powf(0.85 * tension)) * (1.0 - 0.74 * (breath_ctrl - spec.base_breath).max(0.0));
         let base_mouth_open = if self.kind == VocalVoiceKind::OperaDiva { 0.72 } else { 0.55 };
-        let vol_gain = self.params.v(K::VOLUME) * (0.28 + 0.92 * loudness) * spec.gain_trim * effort_gain * 0.165;
+        let vol_gain = self.params.v(K::VOLUME)
+            * (0.28 + 0.92 * loudness)
+            * spec.gain_trim
+            * effort_gain
+            * (1.0 - 0.42 * rap_mode)
+            * 0.165;
+        // Anterior turbulence bypasses the voiced body EQ. These linear
+        // gains are calibrated on isolated consonants and the connected phrase.
+        let (jet_gain, jet_attack) = match self.kind {
+            VocalVoiceKind::SopranoPop => (1.35, 2.2),
+            VocalVoiceKind::TenorRock => (1.55, 2.0),
+            VocalVoiceKind::RapChant => (2.05, 3.2),
+            VocalVoiceKind::AnimeSoprano => (0.78, 1.0),
+            VocalVoiceKind::AltoSoul => (1.35, 0.8),
+            VocalVoiceKind::BaritoneCrooner => (2.40, 2.6),
+            VocalVoiceKind::BassChoir => (2.05, 1.6),
+            VocalVoiceKind::OperaDiva => (5.6, 2.4),
+            _ => (1.0, 0.0),
+        };
+        let jet = (3.0 / spec.gain_trim).sqrt().clamp(0.4, 2.0) * jet_gain;
         let morph_target = PhonemeTarget::from_vowel_morph(self.params.v(K::VOWEL_X), self.params.v(K::VOWEL_Y));
 
         let mut lead_voice_idx: Option<usize> = None;
@@ -3499,14 +3698,24 @@ impl PmsInstrument for VocalSynth {
                         if let Some(next_ev) = v.pop_phoneme() {
                             let upcoming = v.peek_phoneme().map(|e| e.phoneme);
                             let coart = (0.045 / phon_speed * v.retake_dur_scale).clamp(0.015, 0.20);
+                            // Retake variation shapes the transition, leaving the beat grid intact.
+                            let overshoot = v.phoneme_elapsed - v.phoneme_dur;
                             v.transition_to_phoneme(next_ev.phoneme, coart, upcoming, &spec);
-                            v.phoneme_dur = (next_ev.duration_s * v.retake_dur_scale).clamp(0.04, 4.0);
+                            v.phoneme_elapsed = overshoot;
+                            v.phoneme_dur = next_ev.duration_s.clamp(0.03, 4.0);
                         }
                     }
                     if v.coart_t < 1.0 {
                         v.coart_t = (v.coart_t + dt / v.coart_dur).min(1.0);
                         let s = smoothstep_c2(v.coart_t);
                         v.cur_target = PhonemeTarget::lerp(&v.prev_target, &v.next_target, s);
+                        // Approach the F2 locus over the first 8 ms. A step on a
+                        // voiced stop excites the cascade as an audible click.
+                        if v.last_locus_f2_onset > 0.0 {
+                            let onset = smoothstep_c2((v.coart_t * v.coart_dur / 0.008).min(1.0));
+                            v.cur_target.formants[1] += (1.0 - s) * onset
+                                * (v.last_locus_f2_onset - v.prev_target.formants[1]);
+                        }
                     } else {
                         v.cur_target = v.next_target;
                     }
@@ -3563,18 +3772,22 @@ impl PmsInstrument for VocalSynth {
                 let f0_hz = midi_to_hz(midi_now + micro[pc] / 100.0) * a4_ratio;
                 v.last_f0_hz = f0_hz;
 
-                // Plosive closure & burst release envelope
+                // Keep resonator state continuous through closure. A stop starts with
+                // the new articulation, even while the tract is still interpolating.
                 let mut plosive_gate = 1.0;
                 let mut plosive_burst = 0.0;
-                if v.cur_target.plosive {
-                    let t_p = v.phoneme_elapsed;
-                    if t_p < 0.032 {
-                        // Oral closure: damp oral output while pressure builds
-                        plosive_gate = 0.12 + 0.18 * v.cur_target.voicing;
-                    } else if t_p < 0.068 {
-                        // Burst transient release
-                        let bt = (t_p - 0.032) / 0.036;
-                        plosive_burst = v.cur_target.burst_strength * cons_str * (-bt * 4.5).exp();
+                let mut leak = 1.0;
+                if v.using_phoneme_override && v.next_target.plosive {
+                    let t = v.phoneme_elapsed;
+                    let close = smoothstep_c2((t / 0.010).min(1.0));
+                    let release = smoothstep_c2(((t - 0.028) / 0.010).clamp(0.0, 1.0));
+                    let sealed = close * (1.0 - release);
+                    plosive_gate = 1.0 - 0.95 * sealed;
+                    leak = 0.72 * release;
+                    if t >= 0.028 && t < 0.075 {
+                        let age = t - 0.028;
+                        let rise = smoothstep_c2((age / 0.002).min(1.0));
+                        plosive_burst = v.next_target.burst_strength * cons_str * rise * (-age / 0.012).exp();
                     }
                 }
 
@@ -3609,7 +3822,9 @@ impl PmsInstrument for VocalSynth {
                 } else {
                     (v.release_time / (rel_tau * 1.4)).clamp(0.0, 1.0)
                 };
+                let oct_rd = (f0_hz.max(50.0) / spec.body_eq.ref_f0_hz.max(80.0)).log2().clamp(-1.8, 1.8);
                 let rd_v = (rd_base
+                    + spec.body_eq.rd_pitch_slope * oct_rd
                     + v.retake_rd_offset
                     - 0.18 * (v.vel - 0.7)
                     + (spec.post_voiceless_delta_rd * 1.8 + 0.45) * v.abduction_env
@@ -3620,9 +3835,15 @@ impl PmsInstrument for VocalSynth {
                 let breath_asp_v = breath_v.min(spec.base_breath) + (breath_v - spec.base_breath).max(0.0) * 0.48;
                 let growl_v = (growl_eff + 0.18 * rel_frac).clamp(0.0, 1.0);
                 let voicing_v = (voicing_ctrl * v.cur_target.voicing).clamp(0.0, 1.0);
-                let fric_lvl = (v.cur_target.frication * cons_str + plosive_burst).clamp(0.0, 1.8);
-                let jit_amt = 0.45 + 0.65 * wear_exc + 0.35 * growl_v;
-                let shim_amt = 0.40 + 0.70 * wear_exc + 0.45 * growl_v;
+                // An initial jet is driven by oral pressure before the glottal
+                // attack reaches full strength. Connected rapid rap lenites stop bursts
+                // relative to isolated hyper-articulated CV syllables.
+                let onset_pressure = 1.0 + jet_attack * (1.0 - smoothstep_c2((v.note_time / 0.110).min(1.0)));
+                let rap_lenition = 1.0 - 0.80 * rap_mode;
+                let fric_lvl = ((v.cur_target.frication * cons_str * leak + plosive_burst)
+                    * jet * onset_pressure * rap_lenition).clamp(0.0, 9.5);
+                let jit_amt = 0.55 + 0.65 * wear_exc + 0.35 * growl_v;
+                let shim_amt = 0.45 + 0.70 * wear_exc + 0.45 * growl_v;
                 let tilt_fa_scale = spec.body_eq.tilt_fa_scale;
 
                 let (g0, a0) = v.glottis.step(fs2, f0_hz, rd_v, voicing_v, breath_asp_v, growl_v, jit_amt, shim_amt, tilt_fa_scale);
@@ -3641,7 +3862,26 @@ impl PmsInstrument for VocalSynth {
                 };
                 let s1 = v.tract.process_sample(g1 * plosive_gate, a1, f1_n, v.cur_target.constriction_pos, breath_v, voicing_v);
 
-                let primary = v.decimator.decimate(s0, s1) * v.amp_env * (0.45 + 0.55 * v.vel);
+                let dry = v.decimator.decimate(s0, s1);
+                let oral = if self.speech_trim != 1.0 {
+                    let projected = v.speech_body.process(dry) * self.speech_trim;
+                    dry + rap_mode * (projected - dry)
+                } else {
+                    dry
+                };
+                // Natural post-stop Voice Onset Time (VOT) voicing ramp in connected Rap-Chant mode:
+                // after a stop closure, glottal amplitude builds smoothly over ~26 ms instead of an instant step.
+                let rap_env = if rap_mode > 1e-4 && v.using_phoneme_override {
+                    if v.next_target.plosive {
+                        0.65 + 0.35 * (1.0 - rap_mode)
+                    } else {
+                        let vot_ramp = smoothstep_c2((v.phoneme_elapsed / 0.026).min(1.0));
+                        1.0 - rap_mode * (1.0 - vot_ramp) * 0.85
+                    }
+                } else {
+                    1.0
+                };
+                let primary = oral * v.amp_env * (0.45 + 0.55 * v.vel) * rap_env;
 
                 // 7. Optional Choir Ensemble Strands (choir_voices 2..8 with stereo seating separation)
                 if choir_extras == 0 {
@@ -4021,6 +4261,36 @@ mod tests {
         let (lw, _) = render_note(&mut s_worn, 62, 0.25);
         let wear_diff: f64 = lm1.iter().zip(lw.iter()).map(|(&a, &b)| (a as f64 - b as f64).abs()).sum();
         assert!(wear_diff > 1.0, "Wear(0.7) must produce clear audible difference, diff={wear_diff}");
+    }
+
+    #[test]
+    fn fresh_fricative_starts_at_its_constriction() {
+        let mut synth = VocalSynth::new(VocalVoiceKind::SopranoPop, 48000.0, 77);
+        synth.set_phoneme(Phoneme::S);
+        synth.note_on(60, 108);
+        assert_eq!(synth.current_fric_freq(), Phoneme::S.target().fric_freq);
+    }
+
+    #[test]
+    fn neutral_queue_preserves_score_time_across_retakes() {
+        for fs in [44100.0, 48000.0] {
+            for seed in [0.1, 0.8] {
+                let mut synth = VocalSynth::new(VocalVoiceKind::SopranoPop, fs, 77);
+                synth.set_control("seed_duration", seed);
+                synth.set_phoneme(Phoneme::P);
+                synth.note_on(55, 108);
+                synth.set_phoneme_for(Phoneme::P, 0.065);
+                for (phoneme, duration_s) in [(Phoneme::AA, 0.1225), (Phoneme::K, 0.065)] {
+                    synth.queue_phoneme(PhonemeEvent { phoneme, duration_s, strength: 0.9 });
+                }
+                let n = (fs * 0.1875).floor() as usize - 1;
+                synth.render(&mut vec![0.0; n], &mut vec![0.0; n]);
+                let current = |s: &VocalSynth| s.voices.iter().find(|v| v.active).unwrap().cur_phoneme;
+                assert_eq!(current(&synth), Some(Phoneme::AA));
+                synth.render(&mut [0.0; 3], &mut [0.0; 3]);
+                assert_eq!(current(&synth), Some(Phoneme::K));
+            }
+        }
     }
 
     #[test]

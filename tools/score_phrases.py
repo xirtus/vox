@@ -2,7 +2,7 @@
 """
 Dynamic & Temporal Parity Auditor for Moan-Vox vs. Synthesizer V Studio 2 Captures.
 
-Audits three dynamic dimensions across natalie_2, hayden_2, and ritchy_2:
+Audits three dynamic dimensions across all eight voice presets:
   1. All 6 Parameter Sweeps (tension, breathiness, voicing, gender, toneShift, mouthOpening)
      on both /a/ (ah) and /i/ (ee) from 03_all_9_parameter_sweeps.wav:
        - Centroid delta (Hz), start -> end
@@ -28,6 +28,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import struct
@@ -38,26 +39,12 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
+from score_vox import VOICE_MAP, audio_dir, score_voice
 
 VOX_ROOT = Path(__file__).resolve().parent.parent
 CAPTURES_DIR = VOX_ROOT / "ref" / "captures"
 BIN_PATH = VOX_ROOT / "target" / "release" / "moan-vox"
 DEFAULT_OUT_JSON = CAPTURES_DIR / "phrase_gap_report.json"
-
-VOICE_MAP: Dict[str, Dict[str, Any]] = {
-    "natalie_2": {
-        "vox_slug": "soprano_pop",
-        "label": "Natalie 2 -> SopranoPop",
-    },
-    "hayden_2": {
-        "vox_slug": "tenor_rock",
-        "label": "Hayden 2 -> TenorRock",
-    },
-    "ritchy_2": {
-        "vox_slug": "rap_chant",
-        "label": "Ritchy 2 -> RapChant",
-    },
-}
 
 SWEEP_PARAMS: List[str] = [
     "tension",
@@ -436,15 +423,49 @@ def pearson_corr(a: np.ndarray, b: np.ndarray) -> float:
 # Voice Auditor
 # ---------------------------------------------------------------------------
 
+# A consonant precedes the score onset. Apply the same pickup on all
+# voices, including the baseline, before measuring the fixed 2.5 s interval.
+PICKUP = 0.080
+
+
+def rap_spec(voice_key):
+    # The authored 120 BPM project uses 705600000 ticks per quarter.
+    project = CAPTURES_DIR / voice_key / "04_singing_and_rap_phrases.svp"
+    track = json.loads(project.read_text().rstrip("\0"))["tracks"][0]
+    notes = track["mainGroup"]["notes"][-12:]
+    seq = []
+    for note in notes:
+        consonant, vowel = note["phonemes"].upper().split()
+        seconds = note["duration"] / 1411200000
+        seq.append(f"{consonant}:0.065,{vowel}:{seconds - .065:.5f}")
+    lane = ",".join(str(note["pitch"]) for note in notes)
+    return (f"phrase_05_rap_plosives|{VOICE_MAP[voice_key]['vox_slug']}|55|{2.5 + PICKUP:.3f}|"
+            f"{','.join(seq)}|1|vibrato_env=0.0;choir_voices=0.0;rap_mode=1.0|{lane}")
+
+
+def envelope_metrics(ref, synth, sr):
+    """PMS call analysis cadence. No time warping or fitted delay."""
+    hop = round(sr * .004)
+    n = min(len(ref), len(synth)) // hop
+    def contour(x):
+        a = np.sqrt(np.mean(x[:n*hop].reshape(n, hop)**2, axis=1))
+        if np.std(a) < 1e-8:
+            raise ValueError("Missing envelope dynamics")
+        return a / rms_val(a)
+    a, b = contour(ref), contour(synth)
+    return {"env_r_4ms": float(np.corrcoef(a, b)[0, 1]),
+            "relative_rms_mae_4ms": float(np.mean(np.abs(a - b)))}
+
+
 def audit_voice(voice_key: str, bin_path: Path) -> Dict[str, Any]:
     vcfg = VOICE_MAP[voice_key]
     vdir = CAPTURES_DIR / voice_key
     manifest = json.loads((vdir / "capture_manifest.json").read_text())
     profile = json.loads((vdir / "voice_profile.json").read_text())
 
-    sr_sw, ref_sw_wav = read_wav_mono(vdir / "03_all_9_parameter_sweeps.wav")
-    sr_cv, ref_cv_wav = read_wav_mono(vdir / "02_cv_vcv_coarticulation_matrix.wav")
-    sr_ph, ref_ph_wav = read_wav_mono(vdir / "04_singing_and_rap_phrases.wav")
+    sr_sw, ref_sw_wav = read_wav_mono(audio_dir(voice_key) / "03_all_9_parameter_sweeps.wav")
+    sr_cv, ref_cv_wav = read_wav_mono(audio_dir(voice_key) / "02_cv_vcv_coarticulation_matrix.wav")
+    sr_ph, ref_ph_wav = read_wav_mono(audio_dir(voice_key) / "04_singing_and_rap_phrases.wav")
 
     # 1. Gather 12 target sweep events (6 params x 2 vowels: ah, ee)
     sweep_events = [
@@ -506,15 +527,7 @@ def audit_voice(voice_key: str, bin_path: Path) -> Dict[str, Any]:
             f"phrase_04_whisper_to_belt|{vcfg['vox_slug']}|67|4.000|AA|1|"
             f"vibrato_env=0.0;choir_voices=0.0;sweep:voicing:0.15:1.0;sweep:tension:0.10:0.95;sweep:breathiness:0.85:0.08;sweep:loudness:0.20:0.95"
         )
-        # Phrase 05: rhythmic rap plosives (12 syllables over 2.5s @ G3=55)
-        rap_seq = ",".join(
-            f"{p}:0.065,AA:0.143"
-            for p in ["P", "T", "K", "T", "B", "D", "G", "S", "SH", "P", "T", "K"]
-        )
-        spec_lines.append(
-            f"phrase_05_rap_plosives|{vcfg['vox_slug']}|55|2.500|{rap_seq}|1|"
-            f"vibrato_env=0.0;choir_voices=0.0;rap_mode=1.0"
-        )
+        spec_lines.append(rap_spec(voice_key))
 
         spec_file = tmp_dir / "spec.txt"
         spec_file.write_text("\n".join(spec_lines) + "\n")
@@ -659,13 +672,16 @@ def audit_voice(voice_key: str, bin_path: Path) -> Dict[str, Any]:
             ev5 = phrase_events["phrase_05_rap_plosives"]
             sr_o5, our_p5 = read_wav_mono(out_dir / "phrase_05_rap_plosives.wav")
             r5 = slice_window(ref_ph_wav, sr_ph, ev5["start_s"], ev5["end_s"])
-            o5 = slice_window(our_p5, sr_o5, 0.0, ev5["duration_s"])
+            o5 = slice_window(our_p5, sr_o5, PICKUP, PICKUP + ev5["duration_s"])
+            if sr_o5 != sr_ph or len(r5) != len(o5):
+                raise ValueError("Rap sample count or sample rate mismatch")
             # Measure crest factor (peak/RMS dB) and 4-16 kHz high-band proportion across rap plosives
             fr5, pr5 = avg_power_spectrum(r5, sr_ph)
             fo5, po5 = avg_power_spectrum(o5, sr_o5)
             r5_crest = 20.0 * math.log10(float(np.max(np.abs(r5)) + 1e-12) / rms_val(r5))
             o5_crest = 20.0 * math.log10(float(np.max(np.abs(o5)) + 1e-12) / rms_val(o5))
             phrases_summary["rap_plosives"] = {
+                **envelope_metrics(r5, o5, sr_ph),
                 "ref_crest_db": round(r5_crest, 2),
                 "our_crest_db": round(o5_crest, 2),
                 "ref_high_4_16k_db": round(compute_band_rel_db(fr5, pr5, 4000.0, 16000.0), 2),
@@ -674,8 +690,20 @@ def audit_voice(voice_key: str, bin_path: Path) -> Dict[str, Any]:
                 "our_centroid_hz": round(compute_centroid_hz(fo5, po5), 1),
             }
 
+    def grid(notes):
+        scores = score_voice(voice_key, bin_path, midis=notes)
+        return {"midi": notes, **{k: v for k, v in scores.items()
+                                 if k.endswith("mae") or k.endswith("mae_7") or k == "n_clips"}}
+
+    calibration = vcfg["eval_midis"]
+    extra = sorted({48, 55, 60, 67, 72} - set(calibration))
     return {
+        "vowel_grid": grid(calibration),
+        "additional_pitches": grid(extra),
+        "capture_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                           for p in sorted(audio_dir(voice_key).glob("0*.wav"))},
         "voice_key": voice_key,
+        "audio_dir": str(audio_dir(voice_key).relative_to(VOX_ROOT)),
         "label": vcfg["label"],
         "render_ms": round(render_ms, 1),
         "sweeps": sweep_rows,
@@ -962,10 +990,10 @@ def print_tables(
     recommendations: List[Dict[str, Any]],
 ) -> None:
     print("\n" + "=" * 116)
-    print("  MOAN-VOX DYNAMIC & TEMPORAL PARITY AUDIT (vs. Synthesizer V Studio 2: natalie_2, hayden_2, ritchy_2)")
+    print("  MOAN-VOX DYNAMIC & TEMPORAL PARITY AUDIT (vs. Synthesizer V Studio 2)")
     print("=" * 116)
 
-    print("\n[1] PARAMETER SWEEPS — 3-Voice Grand Average (start -> end delta on /a/ and /i/)")
+    print("\n[1] PARAMETER SWEEPS — Selected Voice Average (start -> end delta on /a/ and /i/)")
     print(
         f"  {'Param':13s} {'Vwl':3s} | {'Ref dCent':>9s} {'Our dCent':>9s} | "
         f"{'Ref d4-16k':>10s} {'Our d4-16k':>10s} | {'Ref dH1H2':>9s} {'Our dH1H2':>9s} | "
@@ -983,7 +1011,7 @@ def print_tables(
                 f"{rh} {oh} | {r['ref_d_rms_db']:+8.2f} {r['our_d_rms_db']:+8.2f}"
             )
 
-    print("\n[2] CV COARTICULATION TRANSITIONS — 3-Voice Grand Average (02_cv_vcv_coarticulation_matrix.wav)")
+    print("\n[2] CV COARTICULATION TRANSITIONS — Selected Voice Average (02_cv_vcv_coarticulation_matrix.wav)")
     print(
         f"  {'Syl':4s} {'Class':19s} | {'Ref Cent':>8s} {'Our Cent':>8s} | "
         f"{'Ref C/V':>7s} {'Our C/V':>7s} | {'Ref dH12':>8s} {'Our dH12':>8s} | "
@@ -1016,23 +1044,46 @@ def print_tables(
     print("=" * 116 + "\n")
 
 
+def summarize(rows):
+    rap = [row["phrases"]["rap_plosives"] for row in rows]
+    cv = [item for row in rows for item in row["cv_coarticulation"]]
+    metrics = {key + "_mae": float(np.mean([abs(r["ref_"+key] - r["our_"+key]) for r in rap]))
+               for key in ("crest_db", "high_4_16k_db", "centroid_hz")}
+    metrics.update({key: float(np.mean([r[key] for r in rap]))
+                    for key in ("env_r_4ms", "relative_rms_mae_4ms")})
+    metrics["cv_env_r"] = float(np.mean([c["env_corr"] for c in cv]))
+    metrics["cv_level_mae_db"] = float(np.mean([abs(c["gap_cons_to_vowel_db"]) for c in cv]))
+    for key in ("clip_eq_mae_7", "third_oct_mae", "harm_mae", "cent_mae"):
+        metrics[key] = float(np.mean([r["vowel_grid"][key] for r in rows]))
+    metrics["additional_pitch_eq_mae_7"] = float(np.mean(
+        [r["additional_pitches"]["clip_eq_mae_7"] for r in rows]))
+    return metrics
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Moan-Vox dynamic phrase, CV coarticulation, and sweep parity auditor")
-    ap.add_argument("--voices", default="natalie_2,hayden_2,ritchy_2", help="Comma-separated voice keys")
+    ap.add_argument("--before", type=Path, help="Baseline report on the same score and captures")
+    ap.add_argument("--binary", type=Path, default=BIN_PATH)
+    ap.add_argument("--voices", default=",".join(VOICE_MAP), help="Comma-separated voice keys")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT_JSON, help="Output JSON gap report path")
     args = ap.parse_args()
 
-    if not BIN_PATH.exists():
-        raise SystemExit(f"Release binary not found at {BIN_PATH}. Build with `cargo build --release` first.")
+    if not args.binary.exists():
+        raise SystemExit(f"Release binary not found at {args.binary}. Build with `cargo build --release` first.")
 
     voice_keys = [v.strip() for v in args.voices.split(",") if v.strip()]
-    voice_results = [audit_voice(vk, BIN_PATH) for vk in voice_keys]
+    if args.out == DEFAULT_OUT_JSON and voice_keys != list(VOICE_MAP):
+        raise SystemExit("Use --out for a partial audit to preserve the eight-voice report")
+    voice_results = [audit_voice(vk, args.binary.resolve()) for vk in voice_keys]
     sweep_summary, cv_summary, recommendations = aggregate_and_recommend(voice_results)
 
     print_tables(voice_results, sweep_summary, cv_summary, recommendations)
 
     report = {
-        "schema_version": "1.0.0",
+        "schema_version": "2.0.0",
+        "protocol": {"additional_pitches": True, "rap_pickup_s": PICKUP, "envelope_hop_ms": 4, "seed": 2026,
+                     "scope": "Calibration probes only. No blind perceptual or identity test."},
+        "binary_sha256": hashlib.sha256(args.binary.read_bytes()).hexdigest(),
         "voices_audited": voice_keys,
         "summary": {
             "sweeps_by_param_vowel": sweep_summary,
@@ -1042,8 +1093,28 @@ def main() -> None:
         "recommendations": recommendations,
         "per_voice": voice_results,
     }
+    baseline = None
+    if args.before:
+        baseline = json.loads(args.before.read_text())
+    elif args.out == DEFAULT_OUT_JSON and args.out.exists():
+        previous = json.loads(args.out.read_text())
+        if previous.get("protocol") == report["protocol"]:
+            baseline = {**previous, **previous.get("before", {})}
+    if baseline:
+        if baseline["protocol"] != report["protocol"] or baseline["voices_audited"] != voice_keys:
+            raise ValueError("Baseline protocol or voice mismatch")
+        for old, new in zip(baseline["per_voice"], voice_results, strict=True):
+            if old["voice_key"] != new["voice_key"] or old["capture_sha256"] != new["capture_sha256"]:
+                raise ValueError("Baseline reference mismatch")
+        report["before"] = {k: baseline[k] for k in ("binary_sha256", "summary", "per_voice")}
+        report["comparison"] = {name: summarize(rows) for name, rows in
+                                [("before", baseline["per_voice"]), ("after", voice_results)]}
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, indent=2) + "\n")
+    payload = json.dumps(report, indent=2, allow_nan=False) + "\n"
+    with tempfile.NamedTemporaryFile("w", dir=args.out.parent, delete=False) as tmp:
+        tmp.write(payload)
+    Path(tmp.name).chmod(0o644)
+    Path(tmp.name).replace(args.out)
     print(f"Saved structured gap report -> {args.out}")
 
 

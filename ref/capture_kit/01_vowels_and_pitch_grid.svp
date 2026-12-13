@@ -1,6 +1,6 @@
 {
   "version": 204,
-  "uuid": "2e23dc22-f354-4973-8b8a-c5dc4be3fb2a",
+  "uuid": "1ab7323a-2d64-407a-8b2a-010e03107baa",
   "time": {
     "meter": [
       {
@@ -80,7 +80,7 @@
       },
       "mainGroup": {
         "name": "main",
-        "uuid": "f8c7efcc-db95-433c-ab90-cef0cd692a44",
+        "uuid": "25b358bf-4d08-46ae-aa40-5816c99bf2d8",
         "parameters": {
           "pitchDelta": {
             "mode": "cubic",
@@ -128,1320 +128,1080 @@
         "pitchControls": [],
         "notes": [
           {
+            "uuid": "604a2ae4dd604075",
             "musicalType": "singing",
+            "lyrics": "ah",
+            "phonemes": "aa",
+            "accent": "",
             "onset": 705600000,
             "duration": 1411200000,
-            "lyrics": "ah",
-            "phonemes": "aa",
-            "accent": "",
             "pitch": 48,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "c86d9b4c2a9d4ca7",
             "musicalType": "singing",
+            "lyrics": "eh",
+            "phonemes": "eh",
+            "accent": "",
             "onset": 2822400000,
             "duration": 1411200000,
-            "lyrics": "eh",
-            "phonemes": "eh",
-            "accent": "",
             "pitch": 48,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "178a8f9e279248a0",
             "musicalType": "singing",
+            "lyrics": "ee",
+            "phonemes": "iy",
+            "accent": "",
             "onset": 4939200000,
             "duration": 1411200000,
-            "lyrics": "ee",
-            "phonemes": "iy",
-            "accent": "",
             "pitch": 48,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "7a350a4d6ef247d2",
             "musicalType": "singing",
+            "lyrics": "oh",
+            "phonemes": "ow",
+            "accent": "",
             "onset": 7056000000,
             "duration": 1411200000,
-            "lyrics": "oh",
-            "phonemes": "ow",
-            "accent": "",
             "pitch": 48,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "54cb1484f0d04c23",
             "musicalType": "singing",
+            "lyrics": "oo",
+            "phonemes": "uw",
+            "accent": "",
             "onset": 9172800000,
             "duration": 1411200000,
-            "lyrics": "oo",
-            "phonemes": "uw",
-            "accent": "",
             "pitch": 48,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "d78ddc497b124690",
             "musicalType": "singing",
+            "lyrics": "ae",
+            "phonemes": "ae",
+            "accent": "",
             "onset": 11289600000,
             "duration": 1411200000,
-            "lyrics": "ae",
-            "phonemes": "ae",
-            "accent": "",
             "pitch": 48,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "ee0832eaa7694b4f",
             "musicalType": "singing",
+            "lyrics": "er",
+            "phonemes": "er",
+            "accent": "",
             "onset": 13406400000,
             "duration": 1411200000,
-            "lyrics": "er",
-            "phonemes": "er",
-            "accent": "",
             "pitch": 48,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "3e9c99e5fd694672",
             "musicalType": "singing",
+            "lyrics": "uh",
+            "phonemes": "ah",
+            "accent": "",
             "onset": 15523200000,
             "duration": 1411200000,
-            "lyrics": "uh",
-            "phonemes": "ah",
-            "accent": "",
             "pitch": 48,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "a59916a373f14632",
             "musicalType": "singing",
+            "lyrics": "ah",
+            "phonemes": "aa",
+            "accent": "",
             "onset": 17640000000,
             "duration": 1411200000,
-            "lyrics": "ah",
-            "phonemes": "aa",
-            "accent": "",
             "pitch": 55,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "7ff8661f510d4dd7",
             "musicalType": "singing",
+            "lyrics": "eh",
+            "phonemes": "eh",
+            "accent": "",
             "onset": 19756800000,
             "duration": 1411200000,
-            "lyrics": "eh",
-            "phonemes": "eh",
-            "accent": "",
             "pitch": 55,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "1d17896c6eb14216",
             "musicalType": "singing",
+            "lyrics": "ee",
+            "phonemes": "iy",
+            "accent": "",
             "onset": 21873600000,
             "duration": 1411200000,
-            "lyrics": "ee",
-            "phonemes": "iy",
-            "accent": "",
             "pitch": 55,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "6c4e2762b9b0413a",
             "musicalType": "singing",
+            "lyrics": "oh",
+            "phonemes": "ow",
+            "accent": "",
             "onset": 23990400000,
             "duration": 1411200000,
-            "lyrics": "oh",
-            "phonemes": "ow",
-            "accent": "",
             "pitch": 55,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "c627a36c3e894fb2",
             "musicalType": "singing",
+            "lyrics": "oo",
+            "phonemes": "uw",
+            "accent": "",
             "onset": 26107200000,
             "duration": 1411200000,
-            "lyrics": "oo",
-            "phonemes": "uw",
-            "accent": "",
             "pitch": 55,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "baf8c2766d964e2a",
             "musicalType": "singing",
+            "lyrics": "ae",
+            "phonemes": "ae",
+            "accent": "",
             "onset": 28224000000,
             "duration": 1411200000,
-            "lyrics": "ae",
-            "phonemes": "ae",
-            "accent": "",
             "pitch": 55,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "ac98c52eab9f4c3e",
             "musicalType": "singing",
+            "lyrics": "er",
+            "phonemes": "er",
+            "accent": "",
             "onset": 30340800000,
             "duration": 1411200000,
-            "lyrics": "er",
-            "phonemes": "er",
-            "accent": "",
             "pitch": 55,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "88ef8a9502c645cc",
             "musicalType": "singing",
+            "lyrics": "uh",
+            "phonemes": "ah",
+            "accent": "",
             "onset": 32457600000,
             "duration": 1411200000,
-            "lyrics": "uh",
-            "phonemes": "ah",
-            "accent": "",
             "pitch": 55,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "038606442a38430a",
             "musicalType": "singing",
+            "lyrics": "ah",
+            "phonemes": "aa",
+            "accent": "",
             "onset": 34574400000,
             "duration": 1411200000,
-            "lyrics": "ah",
-            "phonemes": "aa",
-            "accent": "",
             "pitch": 60,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "2e147a119ea94ebd",
             "musicalType": "singing",
+            "lyrics": "eh",
+            "phonemes": "eh",
+            "accent": "",
             "onset": 36691200000,
             "duration": 1411200000,
-            "lyrics": "eh",
-            "phonemes": "eh",
-            "accent": "",
             "pitch": 60,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "922cd3cb3aa54807",
             "musicalType": "singing",
+            "lyrics": "ee",
+            "phonemes": "iy",
+            "accent": "",
             "onset": 38808000000,
             "duration": 1411200000,
-            "lyrics": "ee",
-            "phonemes": "iy",
-            "accent": "",
             "pitch": 60,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "df0d5ef1aabe49d5",
             "musicalType": "singing",
+            "lyrics": "oh",
+            "phonemes": "ow",
+            "accent": "",
             "onset": 40924800000,
             "duration": 1411200000,
-            "lyrics": "oh",
-            "phonemes": "ow",
-            "accent": "",
             "pitch": 60,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "1e53200da2f64dcf",
             "musicalType": "singing",
+            "lyrics": "oo",
+            "phonemes": "uw",
+            "accent": "",
             "onset": 43041600000,
             "duration": 1411200000,
-            "lyrics": "oo",
-            "phonemes": "uw",
-            "accent": "",
             "pitch": 60,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "ba592a1fd0514d2e",
             "musicalType": "singing",
+            "lyrics": "ae",
+            "phonemes": "ae",
+            "accent": "",
             "onset": 45158400000,
             "duration": 1411200000,
-            "lyrics": "ae",
-            "phonemes": "ae",
-            "accent": "",
             "pitch": 60,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "ef371dcdd7724a29",
             "musicalType": "singing",
+            "lyrics": "er",
+            "phonemes": "er",
+            "accent": "",
             "onset": 47275200000,
             "duration": 1411200000,
-            "lyrics": "er",
-            "phonemes": "er",
-            "accent": "",
             "pitch": 60,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "d8629417791042fe",
             "musicalType": "singing",
+            "lyrics": "uh",
+            "phonemes": "ah",
+            "accent": "",
             "onset": 49392000000,
             "duration": 1411200000,
-            "lyrics": "uh",
-            "phonemes": "ah",
-            "accent": "",
             "pitch": 60,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "f5f493a042434da8",
             "musicalType": "singing",
+            "lyrics": "ah",
+            "phonemes": "aa",
+            "accent": "",
             "onset": 51508800000,
             "duration": 1411200000,
-            "lyrics": "ah",
-            "phonemes": "aa",
-            "accent": "",
             "pitch": 67,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "7922bb9dc31e4d32",
             "musicalType": "singing",
+            "lyrics": "eh",
+            "phonemes": "eh",
+            "accent": "",
             "onset": 53625600000,
             "duration": 1411200000,
-            "lyrics": "eh",
-            "phonemes": "eh",
-            "accent": "",
             "pitch": 67,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "e5a0fea41a624fc4",
             "musicalType": "singing",
-            "onset": 55742400000,
-            "duration": 1411200000,
             "lyrics": "ee",
             "phonemes": "iy",
             "accent": "",
+            "onset": 55742400000,
+            "duration": 1411200000,
             "pitch": 67,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "ac5f8207793c4366",
             "musicalType": "singing",
-            "onset": 57859200000,
-            "duration": 1411200000,
             "lyrics": "oh",
             "phonemes": "ow",
             "accent": "",
+            "onset": 57859200000,
+            "duration": 1411200000,
             "pitch": 67,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "e014bb318b2e4a45",
             "musicalType": "singing",
-            "onset": 59976000000,
-            "duration": 1411200000,
             "lyrics": "oo",
             "phonemes": "uw",
             "accent": "",
+            "onset": 59976000000,
+            "duration": 1411200000,
             "pitch": 67,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "a4d165bc376f4483",
             "musicalType": "singing",
-            "onset": 62092800000,
-            "duration": 1411200000,
             "lyrics": "ae",
             "phonemes": "ae",
             "accent": "",
+            "onset": 62092800000,
+            "duration": 1411200000,
             "pitch": 67,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "aaf0bc5bc651404a",
             "musicalType": "singing",
-            "onset": 64209600000,
-            "duration": 1411200000,
             "lyrics": "er",
             "phonemes": "er",
             "accent": "",
+            "onset": 64209600000,
+            "duration": 1411200000,
             "pitch": 67,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "59e2a3db0e0a43f7",
             "musicalType": "singing",
-            "onset": 66326400000,
-            "duration": 1411200000,
             "lyrics": "uh",
             "phonemes": "ah",
             "accent": "",
+            "onset": 66326400000,
+            "duration": 1411200000,
             "pitch": 67,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "1fb2df8060024dba",
             "musicalType": "singing",
-            "onset": 68443200000,
-            "duration": 1411200000,
             "lyrics": "ah",
             "phonemes": "aa",
             "accent": "",
+            "onset": 68443200000,
+            "duration": 1411200000,
             "pitch": 72,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "180e1e209d6346c7",
             "musicalType": "singing",
-            "onset": 70560000000,
-            "duration": 1411200000,
             "lyrics": "eh",
             "phonemes": "eh",
             "accent": "",
+            "onset": 70560000000,
+            "duration": 1411200000,
             "pitch": 72,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "3127131de90f4a48",
             "musicalType": "singing",
-            "onset": 72676800000,
-            "duration": 1411200000,
             "lyrics": "ee",
             "phonemes": "iy",
             "accent": "",
+            "onset": 72676800000,
+            "duration": 1411200000,
             "pitch": 72,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "d5e1688da782444a",
             "musicalType": "singing",
-            "onset": 74793600000,
-            "duration": 1411200000,
             "lyrics": "oh",
             "phonemes": "ow",
             "accent": "",
+            "onset": 74793600000,
+            "duration": 1411200000,
             "pitch": 72,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "6501190bd05a4784",
             "musicalType": "singing",
-            "onset": 76910400000,
-            "duration": 1411200000,
             "lyrics": "oo",
             "phonemes": "uw",
             "accent": "",
+            "onset": 76910400000,
+            "duration": 1411200000,
             "pitch": 72,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "9effbdb071ba4d60",
             "musicalType": "singing",
-            "onset": 79027200000,
-            "duration": 1411200000,
             "lyrics": "ae",
             "phonemes": "ae",
             "accent": "",
+            "onset": 79027200000,
+            "duration": 1411200000,
             "pitch": 72,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "75251330418548ec",
             "musicalType": "singing",
-            "onset": 81144000000,
-            "duration": 1411200000,
             "lyrics": "er",
             "phonemes": "er",
             "accent": "",
+            "onset": 81144000000,
+            "duration": 1411200000,
             "pitch": 72,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
             }
           },
           {
+            "uuid": "56ac1e3d864f48f7",
             "musicalType": "singing",
-            "onset": 83260800000,
-            "duration": 1411200000,
             "lyrics": "uh",
             "phonemes": "ah",
             "accent": "",
+            "onset": 83260800000,
+            "duration": 1411200000,
             "pitch": 72,
             "detune": 0,
-            "instantMode": true,
-            "attributes": {},
-            "systemAttributes": {},
-            "pitchTakes": {
-              "activeTakeId": 0,
-              "takes": [
-                {
-                  "id": 0,
-                  "expr": 0.0,
-                  "liked": false
-                }
-              ]
+            "attributes": {
+              "muted": false,
+              "evenSyllableDuration": true
             },
-            "timbreTakes": {
+            "takes": {
               "activeTakeId": 0,
               "takes": [
                 {
                   "id": 0,
-                  "expr": 0.0,
+                  "seedDuration": 0,
+                  "seedPitch": 0,
+                  "seedTimbre": 0,
                   "liked": false
                 }
               ]
@@ -1454,8 +1214,8 @@
         }
       },
       "mainRef": {
-        "uuid": "274710b4-ffb5-474c-828d-311761f1d6ee",
-        "groupID": "f8c7efcc-db95-433c-ab90-cef0cd692a44",
+        "uuid": "7811c750-a74c-4477-a491-4b5058628702",
+        "groupID": "25b358bf-4d08-46ae-aa40-5816c99bf2d8",
         "blickAbsoluteBegin": 0,
         "blickAbsoluteEnd": -1,
         "blickOffset": 0,
@@ -1463,11 +1223,11 @@
         "mute": false,
         "isInstrumental": false,
         "database": {
-          "name": "",
+          "name": "Natalie 2",
           "language": "english",
           "languageOverride": "",
-          "backendType": "",
-          "version": "-2"
+          "backendType": "SVR3",
+          "version": "-1"
         },
         "dictionary": "",
         "voice": {

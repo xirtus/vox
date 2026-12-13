@@ -1,116 +1,97 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<title>Moan-Vox — Synthesizer V Studio 2 vs. Pure-Rust Physical Modeling A/B Room</title>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moan-Vox · Voice comparisons</title>
 <style>
-  :root { --bg:#090c12; --card:#111827; --border:rgba(160,185,225,0.16); --text:#e6eefb; --dim:#8a9bb8; --ref:#38bdf8; --pms:#a855f7; --phr:#10b981; }
-  * { box-sizing:border-box; }
-  body { margin:0; padding:28px 20px 64px; background:radial-gradient(ellipse 80% 50% at 50% 0%, #131c2e 0%, #090c12 65%, #05070b 100%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif; max-width:1180px; margin-inline:auto; }
-  h1 { margin:0 0 6px; font-size:24px; letter-spacing:0.02em; background:linear-gradient(90deg,#fff,#7dd3fc 55%,#c084fc); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .lead { color:var(--dim); margin:0 0 24px; font-size:14px; line-height:1.5; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(520px,1fr)); gap:14px; }
-  .card { background:linear-gradient(180deg,rgba(24,34,54,0.72),rgba(9,13,22,0.92)); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
-  .title { font-weight:700; font-size:15px; margin-bottom:2px; display:flex; justify-content:space-between; }
-  .tag { font-size:11px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; color:#7dd3fc; background:rgba(56,189,248,0.12); padding:2px 7px; border-radius:999px; }
-  .sub { font-size:12px; color:var(--dim); margin-bottom:10px; }
-  .trio { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .slot { background:#0a0f18; border:1px solid rgba(160,185,225,0.12); border-radius:8px; padding:8px 10px; }
-  .slot.full { grid-column:1 / -1; }
-  .slot.ref .lbl { color:var(--ref); }
-  .slot.pms .lbl { color:var(--pms); }
-  .slot.phr .lbl { color:var(--phr); }
-  .lbl { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px; }
-  audio { width:100%; height:32px; }
-  .nav { display:flex; gap:18px; margin-bottom:16px; font-size:13px; }
-  .nav a { color:var(--ref); text-decoration:none; font-weight:600; }
-</style>
-</head>
-<body>
-<div class="nav">
-  <a href="vocal_studio.html">✦ Open VRIL / Moan-Vox Vocal Studio</a>
-  <a href="percussion_designer.html">✦ VRIL Percussion Designer</a>
-  <a href="/">← PMS Studio (107 Instruments)</a>
-</div>
-<h1>MOAN-VOX — Synthesizer V Studio 2 vs. Pure-Rust Physical Modeling A/B Room</h1>
-<p class="lead">All <b>8 real Synthesizer V Studio 2 voices</b> captured offline via live-transport AUv2, paired side-by-side (loudness-matched to <b>-3 dBFS</b>, 48 kHz) against our zero-dependency pure-Rust <b>Moan-Vox</b> engine (<b>0.12 dB</b> grand-average 7-band Studio EQ MAE). Each pair plays sustained <code>/a/ · /i/ · /u/</code> vowels plus a coarticulated singing phrase.</p>
-<div class="grid">
-<div class="card">
-  <div class="title"><span>Natalie 2 (Pop Soprano)</span><span class="tag">soprano_pop</span></div>
-  <div class="sub">0.20 dB MAE · VTL 14.69 cm · Rd 1.69</div>
-  <div class="trio">
-    <div class="slot ref"><div class="lbl">SynthV 2 Reference (/a/ · /i/ · /u/)</div><audio controls preload="none" src="ab_clips/vox_natalie_2_ref.wav?v=1797177189"></audio></div>
-    <div class="slot pms"><div class="lbl">Moan-Vox Pure-Rust (/a/ · /i/ · /u/)</div><audio controls preload="none" src="ab_clips/vox_natalie_2_pms.wav?v=1797177189"></audio></div>
-    <div class="slot phr full"><div class="lbl">Moan-Vox Coarticulated Singing Phrase (Locus + Glottal Abduction)</div><audio controls preload="none" src="ab_clips/vox_natalie_2_phrase.wav?v=1797177189"></audio></div>
-  </div>
-</div>
-<div class="card">
-  <div class="title"><span>Hayden 2 (Pop/Rock Tenor)</span><span class="tag">tenor_rock</span></div>
-  <div class="sub">0.07 dB MAE · 1.37 dB 1/3-Oct · VTL 15.72 cm</div>
-  <div class="trio">
-    <div class="slot ref"><div class="lbl">SynthV 2 Reference (/a/ · /i/ · /u/)</div><audio controls preload="none" src="ab_clips/vox_hayden_2_ref.wav?v=1797177189"></audio></div>
-    <div class="slot pms"><div class="lbl">Moan-Vox Pure-Rust (/a/ · /i/ · /u/)</div><audio controls preload="none" src="ab_clips/vox_hayden_2_pms.wav?v=1797177189"></audio></div>
-    <div class="slot phr full"><div class="lbl">Moan-Vox Coarticulated Singing Phrase (Locus + Glottal Abduction)</div><audio controls preload="none" src="ab_clips/vox_hayden_2_phrase.wav?v=1797177189"></audio></div>
-  </div>
-</div>
-<div class="card">
-  <div class="title"><span>Ritchy 2 (Rap / Urban Male)</span><span class="tag">rap_chant</span></div>
-  <div class="sub">0.07 dB MAE · 1.49 dB 1/3-Oct · VTL 15.36 cm</div>
-  <div class="trio">
-    <div class="slot ref"><div class="lbl">SynthV 2 Reference (/a/ · /i/ · /u/)</div><audio controls preload="none" src="ab_clips/vox_ritchy_2_ref.wav?v=1797177189"></audio></div>
-    <div class="slot pms"><div class="lbl">Moan-Vox Pure-Rust (/a/ · /i/ · /u/)</div><audio controls preload="none" src="ab_clips/vox_ritchy_2_pms.wav?v=1797177189"></audio></div>
-    <div class="slot phr full"><div class="lbl">Moan-Vox Coarticulated Singing Phrase (Locus + Glottal Abduction)</div><audio controls preload="none" src="ab_clips/vox_ritchy_2_phrase.wav?v=1797177189"></audio></div>
-  </div>
-</div>
-<div class="card">
-  <div class="title"><span>Sheena 2 (J-Pop / English)</span><span class="tag">anime_soprano</span></div>
-  <div class="sub">0.10 dB MAE · VTL 14.51 cm · Rd 1.11</div>
-  <div class="trio">
-    <div class="slot ref"><div class="lbl">SynthV 2 Reference (/a/ · /i/ · /u/)</div><audio controls preload="none" src="ab_clips/vox_sheena_2_ref.wav?v=1797177189"></audio></div>
-    <div class="slot pms"><div class="lbl">Moan-Vox Pure-Rust (/a/ · /i/ · /u/)</div><audio controls preload="none" src="ab_clips/vox_sheena_2_pms.wav?v=1797177189"></audio></div>
-    <div class="slot phr full"><div class="lbl">Moan-Vox Coarticulated Singing Phrase (Locus + Glottal Abduction)</div><audio controls preload="none" src="ab_clips/vox_sheena_2_phrase.wav?v=1797177189"></audio></div>
-  </div>
-</div>
-<div class="card">
-  <div class="title"><span>Mo Xu (Alto Soul / Bilingual)</span><span class="tag">alto_soul</span></div>
-  <div class="sub">0.05 dB MAE · 23 Hz Centroid · VTL 14.46 cm</div>
-  <div class="trio">
-    <div class="slot ref"><div class="lbl">SynthV 2 Reference (/a/ · /i/ · /u/)</div><audio controls preload="none" src="ab_clips/vox_mo_xu_ref.wav?v=1797177189"></audio></div>
-    <div class="slot pms"><div class="lbl">Moan-Vox Pure-Rust (/a/ · /i/ · /u/)</div><audio controls preload="none" src="ab_clips/vox_mo_xu_pms.wav?v=1797177189"></audio></div>
-    <div class="slot phr full"><div class="lbl">Moan-Vox Coarticulated Singing Phrase (Locus + Glottal Abduction)</div><audio controls preload="none" src="ab_clips/vox_mo_xu_phrase.wav?v=1797177189"></audio></div>
-  </div>
-</div>
-<div class="card">
-  <div class="title"><span>Kevin (Baritone / Crooner)</span><span class="tag">baritone_crooner</span></div>
-  <div class="sub">0.17 dB MAE · VTL 15.11 cm · Rd 1.10</div>
-  <div class="trio">
-    <div class="slot ref"><div class="lbl">SynthV 2 Reference (/a/ · /i/ · /u/)</div><audio controls preload="none" src="ab_clips/vox_kevin_ref.wav?v=1797177189"></audio></div>
-    <div class="slot pms"><div class="lbl">Moan-Vox Pure-Rust (/a/ · /i/ · /u/)</div><audio controls preload="none" src="ab_clips/vox_kevin_pms.wav?v=1797177189"></audio></div>
-    <div class="slot phr full"><div class="lbl">Moan-Vox Coarticulated Singing Phrase (Locus + Glottal Abduction)</div><audio controls preload="none" src="ab_clips/vox_kevin_phrase.wav?v=1797177189"></audio></div>
-  </div>
-</div>
-<div class="card">
-  <div class="title"><span>NYL II (Soulful Chest Male)</span><span class="tag">bass_choir</span></div>
-  <div class="sub">0.19 dB MAE · 2.44 dB 1/3-Oct · VTL 16.68 cm</div>
-  <div class="trio">
-    <div class="slot ref"><div class="lbl">SynthV 2 Reference (/a/ · /i/ · /u/)</div><audio controls preload="none" src="ab_clips/vox_nyl_ii_ref.wav?v=1797177189"></audio></div>
-    <div class="slot pms"><div class="lbl">Moan-Vox Pure-Rust (/a/ · /i/ · /u/)</div><audio controls preload="none" src="ab_clips/vox_nyl_ii_pms.wav?v=1797177189"></audio></div>
-    <div class="slot phr full"><div class="lbl">Moan-Vox Coarticulated Singing Phrase (Locus + Glottal Abduction)</div><audio controls preload="none" src="ab_clips/vox_nyl_ii_phrase.wav?v=1797177189"></audio></div>
-  </div>
-</div>
-<div class="card">
-  <div class="title"><span>SOLARIA (Powerhouse Female)</span><span class="tag">opera_diva</span></div>
-  <div class="sub">0.13 dB MAE · VTL 14.54 cm · Rd 1.20</div>
-  <div class="trio">
-    <div class="slot ref"><div class="lbl">SynthV 2 Reference (/a/ · /i/ · /u/)</div><audio controls preload="none" src="ab_clips/vox_solaria_ref.wav?v=1797177189"></audio></div>
-    <div class="slot pms"><div class="lbl">Moan-Vox Pure-Rust (/a/ · /i/ · /u/)</div><audio controls preload="none" src="ab_clips/vox_solaria_pms.wav?v=1797177189"></audio></div>
-    <div class="slot phr full"><div class="lbl">Moan-Vox Coarticulated Singing Phrase (Locus + Glottal Abduction)</div><audio controls preload="none" src="ab_clips/vox_solaria_phrase.wav?v=1797177189"></audio></div>
-  </div>
-</div>
-</div>
+*{box-sizing:border-box}body{background:#0b101c;color:#edf3ff;font:15px/1.5 system-ui;margin:auto;max-width:1200px;padding:32px 4vw 70px}
+a,label{color:#77d4fa}nav,h2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+h1{font-size:clamp(26px,4vw,44px);margin:30px 0 0;letter-spacing:-.04em}p{color:#acbbd4;max-width:78ch}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;margin-top:26px}
+article{background:#121c2d;border:1px solid #2b374b;border-radius:14px;padding:20px;min-width:0}
+h2{font-size:21px;margin:0}small{font:13px monospace;color:#abc1de}article p{margin:3px 0 18px;font-size:13px}
+h3{font-size:14px;margin:14px 0 4px}label{font-size:13px;font-weight:600;min-width:0}label+label{color:#d1adff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}audio{display:block;width:100%;height:36px;margin:6px 0}
+summary{cursor:pointer;color:#91e7cd;font-size:14px}details{margin-top:16px;border-top:1px solid #2b374b;padding-top:12px}
+@media(max-width:560px){.pair{grid-template-columns:1fr}body{padding:20px 12px}}
+</style></head><body>
+<nav><strong>MOAN-VOX / Acoustic lab</strong><a href="index.html">Open vocal studio ↗</a></nav>
+<h1>Eight voices, side by side</h1>
+<p>Compare the SynthV 2 reference with the Rust model. Listen for the stop releases in the rap and the change of vowel color at a steady pitch. Each pair shares a score and RMS level at 48 kHz.</p>
+<details><summary>How to read the measurements</summary><p>Rap correlation compares loudness contours using 4 ms RMS windows. Higher is closer. Vowel error averages absolute differences across seven spectral bands for each grid clip. Lower is closer. These calibration measurements cannot establish perceptual identity.</p></details>
+<main><article><h2>Natalie 2 <small>soprano_pop</small></h2>
+    <p>Rap envelope r = 0.687 · Vowel grid error 3.40 dB</p><h3>Rap · 12 syllables</h3><div class="pair">
+    <label>SynthV 2<audio controls preload="none" src="ab_clips/vox_natalie_2_rap_ref.wav?v=eb0ebdccbf"></audio></label>
+    <label>Moan-Vox<audio controls preload="none" src="ab_clips/vox_natalie_2_rap_pms.wav?v=6668b9203d"></audio></label>
+    </div><h3>Vowels · /a/ /i/ /u/ · MIDI 60</h3><div class="pair">
+    <label>SynthV 2<audio controls preload="none" src="ab_clips/vox_natalie_2_ref.wav?v=8df4d7b920"></audio></label>
+    <label>Moan-Vox<audio controls preload="none" src="ab_clips/vox_natalie_2_pms.wav?v=9349710f84"></audio></label>
+    </div>
+    <details><summary>Moan-Vox singing demo</summary><audio controls preload="none" src="ab_clips/vox_natalie_2_phrase.wav?v=a3c9b87c9c"></audio></details></article>
+<article><h2>Hayden 2 <small>tenor_rock</small></h2>
+    <p>Rap envelope r = 0.452 · Vowel grid error 2.17 dB</p><h3>Rap · 12 syllables</h3><div class="pair">
+    <label>SynthV 2<audio controls preload="none" src="ab_clips/vox_hayden_2_rap_ref.wav?v=b519b9c168"></audio></label>
+    <label>Moan-Vox<audio controls preload="none" src="ab_clips/vox_hayden_2_rap_pms.wav?v=653ef94336"></audio></label>
+    </div><h3>Vowels · /a/ /i/ /u/ · MIDI 55</h3><div class="pair">
+    <label>SynthV 2<audio controls preload="none" src="ab_clips/vox_hayden_2_ref.wav?v=a57cf5a56a"></audio></label>
+    <label>Moan-Vox<audio controls preload="none" src="ab_clips/vox_hayden_2_pms.wav?v=0e06670ad9"></audio></label>
+    </div>
+    <details><summary>Moan-Vox singing demo</summary><audio controls preload="none" src="ab_clips/vox_hayden_2_phrase.wav?v=be2e06b20a"></audio></details></article>
+<article><h2>Ritchy 2 <small>rap_chant</small></h2>
+    <p>Rap envelope r = 0.447 · Vowel grid error 2.88 dB</p><h3>Rap · 12 syllables</h3><div class="pair">
+    <label>SynthV 2<audio controls preload="none" src="ab_clips/vox_ritchy_2_rap_ref.wav?v=8395da577a"></audio></label>
+    <label>Moan-Vox<audio controls preload="none" src="ab_clips/vox_ritchy_2_rap_pms.wav?v=b32bbf568d"></audio></label>
+    </div><h3>Vowels · /a/ /i/ /u/ · MIDI 55</h3><div class="pair">
+    <label>SynthV 2<audio controls preload="none" src="ab_clips/vox_ritchy_2_ref.wav?v=6a235444f7"></audio></label>
+    <label>Moan-Vox<audio controls preload="none" src="ab_clips/vox_ritchy_2_pms.wav?v=2b33f4fdcd"></audio></label>
+    </div>
+    <details><summary>Moan-Vox singing demo</summary><audio controls preload="none" src="ab_clips/vox_ritchy_2_phrase.wav?v=bbe911dd4a"></audio></details></article>
+<article><h2>Sheena 2 <small>anime_soprano</small></h2>
+    <p>Rap envelope r = 0.618 · Vowel grid error 2.50 dB</p><h3>Rap · 12 syllables</h3><div class="pair">
+    <label>SynthV 2<audio controls preload="none" src="ab_clips/vox_sheena_2_rap_ref.wav?v=4f5b34a023"></audio></label>
+    <label>Moan-Vox<audio controls preload="none" src="ab_clips/vox_sheena_2_rap_pms.wav?v=da4175ca34"></audio></label>
+    </div><h3>Vowels · /a/ /i/ /u/ · MIDI 60</h3><div class="pair">
+    <label>SynthV 2<audio controls preload="none" src="ab_clips/vox_sheena_2_ref.wav?v=90aeaa73c6"></audio></label>
+    <label>Moan-Vox<audio controls preload="none" src="ab_clips/vox_sheena_2_pms.wav?v=8936794e13"></audio></label>
+    </div>
+    <details><summary>Moan-Vox singing demo</summary><audio controls preload="none" src="ab_clips/vox_sheena_2_phrase.wav?v=2984c207db"></audio></details></article>
+<article><h2>Mo Xu <small>alto_soul</small></h2>
+    <p>Rap envelope r = 0.758 · Vowel grid error 2.83 dB</p><h3>Rap · 12 syllables</h3><div class="pair">
+    <label>SynthV 2<audio controls preload="none" src="ab_clips/vox_mo_xu_rap_ref.wav?v=c3539fd822"></audio></label>
+    <label>Moan-Vox<audio controls preload="none" src="ab_clips/vox_mo_xu_rap_pms.wav?v=463f1b8197"></audio></label>
+    </div><h3>Vowels · /a/ /i/ /u/ · MIDI 60</h3><div class="pair">
+    <label>SynthV 2<audio controls preload="none" src="ab_clips/vox_mo_xu_ref.wav?v=05f378a740"></audio></label>
+    <label>Moan-Vox<audio controls preload="none" src="ab_clips/vox_mo_xu_pms.wav?v=8d65c7659b"></audio></label>
+    </div>
+    <details><summary>Moan-Vox singing demo</summary><audio controls preload="none" src="ab_clips/vox_mo_xu_phrase.wav?v=619e66cb99"></audio></details></article>
+<article><h2>Kevin <small>baritone_crooner</small></h2>
+    <p>Rap envelope r = 0.597 · Vowel grid error 3.64 dB</p><h3>Rap · 12 syllables</h3><div class="pair">
+    <label>SynthV 2<audio controls preload="none" src="ab_clips/vox_kevin_rap_ref.wav?v=2961d2323d"></audio></label>
+    <label>Moan-Vox<audio controls preload="none" src="ab_clips/vox_kevin_rap_pms.wav?v=2a0f99061b"></audio></label>
+    </div><h3>Vowels · /a/ /i/ /u/ · MIDI 55</h3><div class="pair">
+    <label>SynthV 2<audio controls preload="none" src="ab_clips/vox_kevin_ref.wav?v=da5d17ff3d"></audio></label>
+    <label>Moan-Vox<audio controls preload="none" src="ab_clips/vox_kevin_pms.wav?v=eaa9d991d8"></audio></label>
+    </div>
+    <details><summary>Moan-Vox singing demo</summary><audio controls preload="none" src="ab_clips/vox_kevin_phrase.wav?v=f07d301c24"></audio></details></article>
+<article><h2>NYL II <small>bass_choir</small></h2>
+    <p>Rap envelope r = 0.715 · Vowel grid error 2.34 dB</p><h3>Rap · 12 syllables</h3><div class="pair">
+    <label>SynthV 2<audio controls preload="none" src="ab_clips/vox_nyl_ii_rap_ref.wav?v=f427e28c14"></audio></label>
+    <label>Moan-Vox<audio controls preload="none" src="ab_clips/vox_nyl_ii_rap_pms.wav?v=ce4587bdf5"></audio></label>
+    </div><h3>Vowels · /a/ /i/ /u/ · MIDI 55</h3><div class="pair">
+    <label>SynthV 2<audio controls preload="none" src="ab_clips/vox_nyl_ii_ref.wav?v=69a31eb0ae"></audio></label>
+    <label>Moan-Vox<audio controls preload="none" src="ab_clips/vox_nyl_ii_pms.wav?v=5315aa9c90"></audio></label>
+    </div>
+    <details><summary>Moan-Vox singing demo</summary><audio controls preload="none" src="ab_clips/vox_nyl_ii_phrase.wav?v=2101153ac0"></audio></details></article>
+<article><h2>SOLARIA <small>opera_diva</small></h2>
+    <p>Rap envelope r = 0.643 · Vowel grid error 3.19 dB</p><h3>Rap · 12 syllables</h3><div class="pair">
+    <label>SynthV 2<audio controls preload="none" src="ab_clips/vox_solaria_rap_ref.wav?v=b1e896a9ed"></audio></label>
+    <label>Moan-Vox<audio controls preload="none" src="ab_clips/vox_solaria_rap_pms.wav?v=b47626e122"></audio></label>
+    </div><h3>Vowels · /a/ /i/ /u/ · MIDI 60</h3><div class="pair">
+    <label>SynthV 2<audio controls preload="none" src="ab_clips/vox_solaria_ref.wav?v=5bec872918"></audio></label>
+    <label>Moan-Vox<audio controls preload="none" src="ab_clips/vox_solaria_pms.wav?v=a4beb108e5"></audio></label>
+    </div>
+    <details><summary>Moan-Vox singing demo</summary><audio controls preload="none" src="ab_clips/vox_solaria_phrase.wav?v=8a6f7b1c51"></audio></details></article></main>
 <script>
-document.addEventListener('play', e => {
-  document.querySelectorAll('audio').forEach(a => { if (a !== e.target) { a.pause(); a.currentTime = 0; } });
-}, true);
-</script>
-</body></html>
+document.addEventListener('play',event=>{
+  document.querySelectorAll('audio').forEach(el=>{if(el!==event.target&&!el.paused)el.pause()});
+},true);
+</script></body></html>

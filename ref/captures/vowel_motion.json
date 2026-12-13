@@ -1,0 +1,1095 @@
+{
+  "protocol": "A/B vowels 200\u2013700 ms, 60 ms Hann frames every 5 ms, 90th minus 10th percentile spans. Model vibrato_env=0.",
+  "summary": {
+    "pitch_span_cents": {
+      "pairs": 24,
+      "reference_median": 19.093480872872824,
+      "model_median": 2.607567502826841,
+      "reference_higher": 23
+    },
+    "balance_span_db": {
+      "pairs": 24,
+      "reference_median": 3.2807967931468607,
+      "model_median": 1.0349632013726229,
+      "reference_higher": 24
+    },
+    "periodicity": {
+      "pairs": 24,
+      "reference_median": 0.9595466482124128,
+      "model_median": 0.9592578827006608,
+      "reference_higher": 12
+    }
+  },
+  "observations": [
+    {
+      "voice": "natalie_2",
+      "source": "ref",
+      "vowel": "a",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 12.038982656235483,
+      "balance_span_db": 1.908022565709107,
+      "periodicity": 0.9656348947433392
+    },
+    {
+      "voice": "natalie_2",
+      "source": "ref",
+      "vowel": "i",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 19.743656684996605,
+      "balance_span_db": 7.981641530500198,
+      "periodicity": 0.9723860992727767
+    },
+    {
+      "voice": "natalie_2",
+      "source": "ref",
+      "vowel": "u",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 15.274045534609225,
+      "balance_span_db": 2.7013740576546965,
+      "periodicity": 0.9732976670154715
+    },
+    {
+      "voice": "natalie_2",
+      "source": "pms",
+      "vowel": "a",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 3.430803011237571,
+      "balance_span_db": 1.3904521462607384,
+      "periodicity": 0.9660354590432028
+    },
+    {
+      "voice": "natalie_2",
+      "source": "pms",
+      "vowel": "i",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 14.121823474032634,
+      "balance_span_db": 1.7454870987836202,
+      "periodicity": 0.9712174572958779
+    },
+    {
+      "voice": "natalie_2",
+      "source": "pms",
+      "vowel": "u",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 16.332752414398154,
+      "balance_span_db": 1.799210029388103,
+      "periodicity": 0.9714732111628676
+    },
+    {
+      "voice": "hayden_2",
+      "source": "ref",
+      "vowel": "a",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 20.31406684172157,
+      "balance_span_db": 2.7966633252877067,
+      "periodicity": 0.9465500195596623
+    },
+    {
+      "voice": "hayden_2",
+      "source": "ref",
+      "vowel": "i",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 28.692946113715013,
+      "balance_span_db": 8.199129520276811,
+      "periodicity": 0.9477754900903538
+    },
+    {
+      "voice": "hayden_2",
+      "source": "ref",
+      "vowel": "u",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 19.771934162299743,
+      "balance_span_db": 2.135571665264468,
+      "periodicity": 0.951894547742613
+    },
+    {
+      "voice": "hayden_2",
+      "source": "pms",
+      "vowel": "a",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 2.3517559804624764,
+      "balance_span_db": 0.6321534621170386,
+      "periodicity": 0.9471270454644759
+    },
+    {
+      "voice": "hayden_2",
+      "source": "pms",
+      "vowel": "i",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 2.634444091435064,
+      "balance_span_db": 0.7074512166711973,
+      "periodicity": 0.9454231088972417
+    },
+    {
+      "voice": "hayden_2",
+      "source": "pms",
+      "vowel": "u",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 3.1573631232932264,
+      "balance_span_db": 0.9889181244907626,
+      "periodicity": 0.9484762682390451
+    },
+    {
+      "voice": "ritchy_2",
+      "source": "ref",
+      "vowel": "a",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 32.28854723662364,
+      "balance_span_db": 3.7581086987876873,
+      "periodicity": 0.9140206311646624
+    },
+    {
+      "voice": "ritchy_2",
+      "source": "ref",
+      "vowel": "i",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 70.89436697042144,
+      "balance_span_db": 8.165694230084696,
+      "periodicity": 0.9479391791926793
+    },
+    {
+      "voice": "ritchy_2",
+      "source": "ref",
+      "vowel": "u",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 56.50942692140094,
+      "balance_span_db": 4.977537765575789,
+      "periodicity": 0.9526665429281053
+    },
+    {
+      "voice": "ritchy_2",
+      "source": "pms",
+      "vowel": "a",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 2.784729456439269,
+      "balance_span_db": 1.1495500371401732,
+      "periodicity": 0.9387141202731958
+    },
+    {
+      "voice": "ritchy_2",
+      "source": "pms",
+      "vowel": "i",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 4.602637805246495,
+      "balance_span_db": 1.1263871117473663,
+      "periodicity": 0.9502990976205662
+    },
+    {
+      "voice": "ritchy_2",
+      "source": "pms",
+      "vowel": "u",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 3.0136394935123505,
+      "balance_span_db": 0.9387826559166008,
+      "periodicity": 0.9527691618643829
+    },
+    {
+      "voice": "sheena_2",
+      "source": "ref",
+      "vowel": "a",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 19.65687265245099,
+      "balance_span_db": 3.626720360945402,
+      "periodicity": 0.9694481437167082
+    },
+    {
+      "voice": "sheena_2",
+      "source": "ref",
+      "vowel": "i",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 32.32849211247508,
+      "balance_span_db": 11.38046787330093,
+      "periodicity": 0.969626244225312
+    },
+    {
+      "voice": "sheena_2",
+      "source": "ref",
+      "vowel": "u",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 16.309583508783614,
+      "balance_span_db": 2.5594854766815445,
+      "periodicity": 0.9719021881027632
+    },
+    {
+      "voice": "sheena_2",
+      "source": "pms",
+      "vowel": "a",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 2.580690914218618,
+      "balance_span_db": 1.283899416558544,
+      "periodicity": 0.9666335418568168
+    },
+    {
+      "voice": "sheena_2",
+      "source": "pms",
+      "vowel": "i",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 3.437567453288281,
+      "balance_span_db": 0.7848690432791905,
+      "periodicity": 0.9657466035369386
+    },
+    {
+      "voice": "sheena_2",
+      "source": "pms",
+      "vowel": "u",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 3.2528692179798355,
+      "balance_span_db": 1.17480750160723,
+      "periodicity": 0.9694432865218588
+    },
+    {
+      "voice": "mo_xu",
+      "source": "ref",
+      "vowel": "a",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 21.79986677436868,
+      "balance_span_db": 2.491616607031439,
+      "periodicity": 0.9702201540731485
+    },
+    {
+      "voice": "mo_xu",
+      "source": "ref",
+      "vowel": "i",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 19.145575629477946,
+      "balance_span_db": 8.717977067752031,
+      "periodicity": 0.9715684520730605
+    },
+    {
+      "voice": "mo_xu",
+      "source": "ref",
+      "vowel": "u",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 16.151605022158734,
+      "balance_span_db": 2.282371918552485,
+      "periodicity": 0.9729590837105158
+    },
+    {
+      "voice": "mo_xu",
+      "source": "pms",
+      "vowel": "a",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 1.881951451244884,
+      "balance_span_db": 0.9483110243682162,
+      "periodicity": 0.9726315295561363
+    },
+    {
+      "voice": "mo_xu",
+      "source": "pms",
+      "vowel": "i",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 1.9735601777688956,
+      "balance_span_db": 1.0143324168489514,
+      "periodicity": 0.9733697489848309
+    },
+    {
+      "voice": "mo_xu",
+      "source": "pms",
+      "vowel": "u",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 1.959267127748575,
+      "balance_span_db": 0.9487105308036732,
+      "periodicity": 0.9737267427056369
+    },
+    {
+      "voice": "kevin",
+      "source": "ref",
+      "vowel": "a",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 17.821041132428032,
+      "balance_span_db": 2.6765215246777654,
+      "periodicity": 0.9511043566057458
+    },
+    {
+      "voice": "kevin",
+      "source": "ref",
+      "vowel": "i",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 11.425644616928501,
+      "balance_span_db": 4.604101896123394,
+      "periodicity": 0.9501844943114731
+    },
+    {
+      "voice": "kevin",
+      "source": "ref",
+      "vowel": "u",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 14.504810403342066,
+      "balance_span_db": 4.598587655393249,
+      "periodicity": 0.9534584016814863
+    },
+    {
+      "voice": "kevin",
+      "source": "pms",
+      "vowel": "a",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 2.2601543393977295,
+      "balance_span_db": 1.1116833499171506,
+      "periodicity": 0.9473539727088491
+    },
+    {
+      "voice": "kevin",
+      "source": "pms",
+      "vowel": "i",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 2.6445620866220345,
+      "balance_span_db": 1.480686830612326,
+      "periodicity": 0.9258816051869548
+    },
+    {
+      "voice": "kevin",
+      "source": "pms",
+      "vowel": "u",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 3.0579310334420455,
+      "balance_span_db": 1.0872511226545178,
+      "periodicity": 0.9445160830201078
+    },
+    {
+      "voice": "nyl_ii",
+      "source": "ref",
+      "vowel": "a",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 15.069693041406087,
+      "balance_span_db": 2.934873225348319,
+      "periodicity": 0.9490816227782495
+    },
+    {
+      "voice": "nyl_ii",
+      "source": "ref",
+      "vowel": "i",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 22.23212171259579,
+      "balance_span_db": 3.972690918327878,
+      "periodicity": 0.9506883535957853
+    },
+    {
+      "voice": "nyl_ii",
+      "source": "ref",
+      "vowel": "u",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 19.0413861162677,
+      "balance_span_db": 5.27350304166902,
+      "periodicity": 0.9526145884691433
+    },
+    {
+      "voice": "nyl_ii",
+      "source": "pms",
+      "vowel": "a",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 2.2023464939124553,
+      "balance_span_db": 1.0901780640075565,
+      "periodicity": 0.9510634569921727
+    },
+    {
+      "voice": "nyl_ii",
+      "source": "pms",
+      "vowel": "i",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 2.323603202197681,
+      "balance_span_db": 1.0518739425009116,
+      "periodicity": 0.9518441887938851
+    },
+    {
+      "voice": "nyl_ii",
+      "source": "pms",
+      "vowel": "u",
+      "midi": 55,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 2.349612573940327,
+      "balance_span_db": 1.0180524602443342,
+      "periodicity": 0.9523130920927343
+    },
+    {
+      "voice": "solaria",
+      "source": "ref",
+      "vowel": "a",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 12.685379174071059,
+      "balance_span_db": 1.9289831054483422,
+      "periodicity": 0.9682039448136726
+    },
+    {
+      "voice": "solaria",
+      "source": "ref",
+      "vowel": "i",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 11.218871828730869,
+      "balance_span_db": 2.717633249403235,
+      "periodicity": 0.9666257533583533
+    },
+    {
+      "voice": "solaria",
+      "source": "ref",
+      "vowel": "u",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 17.832464379655764,
+      "balance_span_db": 1.9984864566030467,
+      "periodicity": 0.9734401283734937
+    },
+    {
+      "voice": "solaria",
+      "source": "pms",
+      "vowel": "a",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 2.0614158788619115,
+      "balance_span_db": 0.5915877749617913,
+      "periodicity": 0.9717882612963087
+    },
+    {
+      "voice": "solaria",
+      "source": "pms",
+      "vowel": "i",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 2.4897383134274946,
+      "balance_span_db": 0.30865885933564563,
+      "periodicity": 0.9697876233687585
+    },
+    {
+      "voice": "solaria",
+      "source": "pms",
+      "vowel": "u",
+      "midi": 60,
+      "frames": 89,
+      "pitched": 89,
+      "pitch_span_cents": 2.4230493085146136,
+      "balance_span_db": 0.8729182888660709,
+      "periodicity": 0.9734073023310262
+    }
+  ],
+  "vibrato_controls": {
+    "0": {
+      "observations": [
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 3.430802367005774,
+          "balance_span_db": 1.390331659734926,
+          "periodicity": 0.9660352988854588
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 14.122131015137473,
+          "balance_span_db": 1.7456550778398707,
+          "periodicity": 0.9712176479214154
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 16.33203861416216,
+          "balance_span_db": 1.7991515990233964,
+          "periodicity": 0.9714731871255269
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 2.351719455454317,
+          "balance_span_db": 0.6322359862954627,
+          "periodicity": 0.9471272167683306
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 2.6342732018778108,
+          "balance_span_db": 0.7075812860593675,
+          "periodicity": 0.9454227579359472
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 3.1567549798028054,
+          "balance_span_db": 0.988645050750538,
+          "periodicity": 0.9484763684461309
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 2.7849024323282148,
+          "balance_span_db": 1.1494806451418427,
+          "periodicity": 0.93871450032607
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 4.6032481111022,
+          "balance_span_db": 1.126420363473656,
+          "periodicity": 0.9502991918433459
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 3.0138772134467864,
+          "balance_span_db": 0.9387185508635909,
+          "periodicity": 0.9527691228820401
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 2.5806964240672805,
+          "balance_span_db": 1.2838134784267012,
+          "periodicity": 0.9666338810388397
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 3.437622805280725,
+          "balance_span_db": 0.7849592188507568,
+          "periodicity": 0.9657463621897978
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 3.252807554038135,
+          "balance_span_db": 1.174810876863205,
+          "periodicity": 0.9694440410395042
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 1.881583325402449,
+          "balance_span_db": 0.9483131207970885,
+          "periodicity": 0.9726315580974791
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 1.9739854429940706,
+          "balance_span_db": 1.0143320349245535,
+          "periodicity": 0.9733697863065247
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 1.9590598810850892,
+          "balance_span_db": 0.9487852913849864,
+          "periodicity": 0.9737267912710953
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 2.2601680214165087,
+          "balance_span_db": 1.111566064385162,
+          "periodicity": 0.9473535573747683
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 2.644826190859227,
+          "balance_span_db": 1.4807022780261647,
+          "periodicity": 0.9258815054779242
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 3.058554844945178,
+          "balance_span_db": 1.0874271128247521,
+          "periodicity": 0.9445161084461073
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 2.2023208078758882,
+          "balance_span_db": 1.0899430373130237,
+          "periodicity": 0.9510634024134065
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 2.323725494319376,
+          "balance_span_db": 1.0514824284091446,
+          "periodicity": 0.9518443722364881
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 2.349772550042374,
+          "balance_span_db": 1.018480847271018,
+          "periodicity": 0.9523130271656641
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 2.0614716585781956,
+          "balance_span_db": 0.5917277273308699,
+          "periodicity": 0.9717882014341869
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 2.489901278261037,
+          "balance_span_db": 0.30862925359486226,
+          "periodicity": 0.9697874819642872
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 2.422732078810178,
+          "balance_span_db": 0.8724286417154801,
+          "periodicity": 0.9734069872027699
+        }
+      ],
+      "pitch_span_cents": {
+        "median": 2.6074848129725456,
+        "paired_mae": 18.98076631824905
+      },
+      "balance_span_db": {
+        "median": 1.0349816378400813,
+        "paired_mae": 3.2975892543791177
+      }
+    },
+    "0.2": {
+      "observations": [
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 18.65011501837624,
+          "balance_span_db": 1.5533615588631733,
+          "periodicity": 0.9660479429653707
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 20.41797738600462,
+          "balance_span_db": 1.4975958581415192,
+          "periodicity": 0.9711448065163518
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 21.679983584363246,
+          "balance_span_db": 1.8614535977405389,
+          "periodicity": 0.9712812593447253
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 17.985604444560046,
+          "balance_span_db": 0.37000188614452867,
+          "periodicity": 0.9463419399858818
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 17.85879804589057,
+          "balance_span_db": 0.5753158835708074,
+          "periodicity": 0.9452284772878911
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 17.75315878227766,
+          "balance_span_db": 1.076997125350239,
+          "periodicity": 0.9484312578708345
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 17.77400826720881,
+          "balance_span_db": 1.44402188197558,
+          "periodicity": 0.9384876091063543
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 18.9368201130198,
+          "balance_span_db": 1.1196784973844025,
+          "periodicity": 0.9503242810555402
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 17.24131682831706,
+          "balance_span_db": 0.9893181986419002,
+          "periodicity": 0.9527209532823452
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 17.3458991707445,
+          "balance_span_db": 1.047953842405228,
+          "periodicity": 0.9664769480390325
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 16.892867384881395,
+          "balance_span_db": 0.977544014413473,
+          "periodicity": 0.9656579325240614
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 17.056066272845015,
+          "balance_span_db": 1.2268183686566196,
+          "periodicity": 0.9694172189183696
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 19.68441639207107,
+          "balance_span_db": 0.7298658651953822,
+          "periodicity": 0.9724911097736081
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 19.370515298688453,
+          "balance_span_db": 0.8707546633230656,
+          "periodicity": 0.9733597614744423
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 19.377866637570403,
+          "balance_span_db": 1.0997013766430896,
+          "periodicity": 0.9737135061916463
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 18.331713970212377,
+          "balance_span_db": 0.9627946735979975,
+          "periodicity": 0.9469903397446576
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 18.3480728041608,
+          "balance_span_db": 0.9265618166407297,
+          "periodicity": 0.9255172802907051
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 17.675671415174637,
+          "balance_span_db": 1.1333404096523054,
+          "periodicity": 0.9443598282186764
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 17.030074869394067,
+          "balance_span_db": 1.103694752161779,
+          "periodicity": 0.950978422747189
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 17.27614875764741,
+          "balance_span_db": 0.9413283762745479,
+          "periodicity": 0.9517695056077394
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 17.183678842114723,
+          "balance_span_db": 0.9647313291053052,
+          "periodicity": 0.9521680802609067
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 19.36727640341637,
+          "balance_span_db": 0.6483454666423967,
+          "periodicity": 0.972090195849067
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 19.882159424462927,
+          "balance_span_db": 0.7187656967319072,
+          "periodicity": 0.9696714848354394
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 19.612067053699434,
+          "balance_span_db": 0.8705122790811473,
+          "periodicity": 0.9734464802155994
+        }
+      ],
+      "pitch_span_cents": {
+        "median": 18.15865920738621,
+        "paired_mae": 8.132313212964673
+      },
+      "balance_span_db": {
+        "median": 0.9834311065276866,
+        "paired_mae": 3.319887763252566
+      }
+    },
+    "0.35": {
+      "observations": [
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 32.06875766826458,
+          "balance_span_db": 1.7535307958544983,
+          "periodicity": 0.9659834423174611
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 32.99155367413647,
+          "balance_span_db": 1.8652527206382175,
+          "periodicity": 0.9710555991649965
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 33.622609145019396,
+          "balance_span_db": 1.9124268027167304,
+          "periodicity": 0.9711927328792325
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 32.17845797658464,
+          "balance_span_db": 0.4190242235253372,
+          "periodicity": 0.9455046974060244
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 32.28736771517926,
+          "balance_span_db": 0.504970521320784,
+          "periodicity": 0.9446723591894086
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 32.392377319599056,
+          "balance_span_db": 1.0269602021081141,
+          "periodicity": 0.9481744612218259
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 31.45645819755959,
+          "balance_span_db": 1.208626556502395,
+          "periodicity": 0.9381297280968828
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 31.89032735351581,
+          "balance_span_db": 1.2781228654769663,
+          "periodicity": 0.9502219263561208
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 30.90800252017294,
+          "balance_span_db": 1.0390254971503978,
+          "periodicity": 0.952532364997616
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 31.110419301715208,
+          "balance_span_db": 1.245190634838604,
+          "periodicity": 0.9662003374762683
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 29.42436561212687,
+          "balance_span_db": 0.9834329790973015,
+          "periodicity": 0.9653851202714727
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 30.103983801849004,
+          "balance_span_db": 1.314355149928474,
+          "periodicity": 0.9692520812860961
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 34.069521025417664,
+          "balance_span_db": 0.9035160869299439,
+          "periodicity": 0.9723581652345759
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 33.364359014314125,
+          "balance_span_db": 0.8744345463638439,
+          "periodicity": 0.9732627799430604
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 33.34226645237333,
+          "balance_span_db": 1.116535882930691,
+          "periodicity": 0.9736132591248237
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 32.430110953833776,
+          "balance_span_db": 1.1023435546667812,
+          "periodicity": 0.9465453539616764
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 31.961483863909017,
+          "balance_span_db": 1.260398992055432,
+          "periodicity": 0.9247508821972354
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 31.963914975311567,
+          "balance_span_db": 1.03627668296037,
+          "periodicity": 0.9438291930026733
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 30.488352061025065,
+          "balance_span_db": 1.0036273485108929,
+          "periodicity": 0.9506733469061895
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 30.338921071253345,
+          "balance_span_db": 1.3217279859006972,
+          "periodicity": 0.9513999329009281
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 30.261890762627868,
+          "balance_span_db": 1.0919971441121596,
+          "periodicity": 0.9518614296475546
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 32.85418372345826,
+          "balance_span_db": 0.6556823310167914,
+          "periodicity": 0.9714577388486528
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 32.92292871037658,
+          "balance_span_db": 0.3149340859146452,
+          "periodicity": 0.9694476465536876
+        },
+        {
+          "frames": 89,
+          "pitched": 89,
+          "pitch_span_cents": 33.25575107665135,
+          "balance_span_db": 0.9408374961601425,
+          "periodicity": 0.9732842279337824
+        }
+      ],
+      "pitch_span_cents": {
+        "median": 32.12360782242461,
+        "paired_mae": 15.06751424434175
+      },
+      "balance_span_db": {
+        "median": 1.0655113206312787,
+        "paired_mae": 3.25893886040496
+      }
+    }
+  }
+}

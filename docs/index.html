@@ -1644,405 +1644,181 @@ html, body {
   /* ========================================================================
      4. REAL-TIME WEBAUDIO PHYSICAL VOCAL ENGINE (ZERO DEPENDENCIES)
      ======================================================================== */
-  class ChimeraVocalEngine {
+  const PHONEME_INDEX_MAP = {
+    ah: 0, aa: 0, ae: 1, uh: 2, ah_s: 2, aw: 3, ao: 3, eh: 4, er: 5, ey: 6, ih: 7,
+    ee: 8, iy: 8, oh: 9, ow: 9, u_b: 10, oo: 11, uw: 11,
+    ma: 12, m: 12, na: 13, n: 13, ng: 14,
+    la: 15, l: 15, r: 16, w: 17, y: 18,
+    sa: 19, s: 19, sha: 20, sh: 20, fa: 21, f: 21, th: 22, ha: 23, h: 23, z: 24, v: 25,
+    p: 26, ta: 27, t: 27, ka: 28, k: 28, b: 29, d: 30, g: 31, br: 32
+  };
+  const MODE_INDEX_MAP = {
+    natural: 0, power: 1, soft: 2, bright: 3, airy: 4, dark: 5, opera: 6, growl: 7
+  };
+
+  class MoanVoxWasmEngine {
     constructor() {
       this.ctx = null;
-      this.masterIn = null;
-      this.panner = null;
-      this.eqLow = null;
-      this.eqMid = null;
-      this.eqHi = null;
-      this.comp = null;
-      this.revPre = null;
-      this.revConv = null;
-      this.revWet = null;
-      this.dryGain = null;
-      this.masterLim = null;
+      this.node = null;
+      this.wasmReady = false;
       this.analyser = null;
       this.analyserL = null;
       this.analyserR = null;
-      this.noiseBuf = null;
-      this.voices = new Map(); // id -> voice bundle
-      this.waveCache = new Map();
-      this.lastRevDec = -1;
+      this.comp = null;
+      this.voices = new Map();
+      this.lastVoiceIdx = -1;
+      this.lastModeIdx = -1;
     }
 
     init() {
       if (this.ctx) {
-        if (this.ctx.state === 'suspended') this.ctx.resume();
+        if (this.ctx.state === "suspended") this.ctx.resume();
         return;
       }
       const AC = window.AudioContext || window.webkitAudioContext;
       const ctx = new AC();
       this.ctx = ctx;
 
-      // White noise buffer (2s) for aspiration + fricatives/plosives
-      const len = ctx.sampleRate * 2;
-      this.noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
-      const data = this.noiseBuf.getChannelData(0);
-      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-
-      this.masterIn = ctx.createGain();
-      this.masterIn.gain.value = 0.88;
-
-      this.panner = ctx.createStereoPanner();
-
-      // 3-Band Post-Room EQ + Low Shelf
-      this.eqLow = ctx.createBiquadFilter();
-      this.eqLow.type = 'lowshelf';
-      this.eqLow.frequency.value = 210;
-
-      this.eqMid = ctx.createBiquadFilter();
-      this.eqMid.type = 'peaking';
-      this.eqMid.frequency.value = 1850;
-      this.eqMid.Q.value = 1.1;
-
-      this.eqHi = ctx.createBiquadFilter();
-      this.eqHi.type = 'highshelf';
-      this.eqHi.frequency.value = 8200;
-
-      // Vocal Compressor
-      this.comp = ctx.createDynamicsCompressor();
-      this.comp.attack.value = 0.008;
-      this.comp.release.value = 0.14;
-      this.comp.knee.value = 12;
-
-      // Studio Reverb (Pre-Delay + Stereo Algorithmic Convolver)
-      this.dryGain = ctx.createGain();
-      this.revPre = ctx.createDelay(0.2);
-      this.revConv = ctx.createConvolver();
-      this.revWet = ctx.createGain();
-
-      // Safety Limiter + Analysers
-      this.masterLim = ctx.createDynamicsCompressor();
-      this.masterLim.threshold.value = -1.5;
-      this.masterLim.ratio.value = 18;
-      this.masterLim.attack.value = 0.002;
-      this.masterLim.release.value = 0.08;
-
       this.analyser = ctx.createAnalyser();
       this.analyser.fftSize = 2048;
       this.analyser.smoothingTimeConstant = 0.78;
-
       const splitter = ctx.createChannelSplitter(2);
       this.analyserL = ctx.createAnalyser();
       this.analyserR = ctx.createAnalyser();
       this.analyserL.fftSize = 256;
       this.analyserR.fftSize = 256;
-
-      // Wire FX chain
-      this.masterIn.connect(this.panner);
-      this.panner.connect(this.eqLow);
-      this.eqLow.connect(this.eqMid);
-      this.eqMid.connect(this.eqHi);
-      this.eqHi.connect(this.comp);
-
-      this.comp.connect(this.dryGain);
-      this.dryGain.connect(this.masterLim);
-
-      this.comp.connect(this.revPre);
-      this.revPre.connect(this.revConv);
-      this.revConv.connect(this.revWet);
-      this.revWet.connect(this.masterLim);
-
-      this.masterLim.connect(this.analyser);
-      this.masterLim.connect(splitter);
+      this.analyser.connect(splitter);
       splitter.connect(this.analyserL, 0);
       splitter.connect(this.analyserR, 1);
       this.analyser.connect(ctx.destination);
 
-      this.updateFX();
+      (async () => {
+        try {
+          await ctx.audioWorklet.addModule("vox-worklet.js");
+          const node = new AudioWorkletNode(ctx, "vox-rt-processor", {
+            numberOfInputs: 0,
+            numberOfOutputs: 1,
+            outputChannelCount: [2]
+          });
+          node.connect(this.analyser);
+          node.port.onmessage = (ev) => {
+            if (!ev.data) return;
+            if (ev.data.type === "ready") {
+              this.wasmReady = true;
+              this.updateLiveVoices();
+              this.updateFX();
+              // Notes released during initialization have already left the map.
+              for (const [id, held] of this.voices) this.noteOn(id, held.midi, held.opts);
+            } else if (ev.data.type === "tract" && Array.isArray(ev.data.profile)) {
+              state.liveTractProfile = ev.data.profile;
+            } else if (ev.data.type === "error") {
+              console.error("moan_vox.wasm error:", ev.data.message);
+            }
+          };
+          const resp = await fetch("moan_vox.wasm");
+          const wasmBytes = await resp.arrayBuffer();
+          const vIdx = state.voiceIdx;
+          this.lastVoiceIdx = vIdx;
+          node.port.postMessage({ type: "init", wasmBytes, voiceIdx: vIdx }, [wasmBytes]);
+          this.node = node;
+        } catch (err) {
+          console.error("Failed to initialize Moan-Vox WASM worklet:", err);
+        }
+      })();
     }
 
-    buildReverbIR(decaySec) {
-      const ctx = this.ctx;
-      const sr = ctx.sampleRate;
-      const length = Math.max(sr * 0.4, Math.floor(sr * decaySec));
-      const buf = ctx.createBuffer(2, length, sr);
-      for (let ch = 0; ch < 2; ch++) {
-        const out = buf.getChannelData(ch);
-        let lp = 0;
-        for (let i = 0; i < length; i++) {
-          const t = i / length;
-          const env = Math.pow(1 - t, 2.3) * (i < sr * 0.03 ? (i / (sr * 0.03)) : 1);
-          const n = (Math.random() * 2 - 1) * env;
-          // Gentle high-frequency damping as tail decays
-          const damp = 0.35 + 0.55 * (1 - t);
-          lp = lp * (1 - damp) + n * damp;
-          out[i] = lp * 0.75;
-        }
-      }
-      this.revConv.buffer = buf;
+    sendCC(cc, norm) {
+      if (!this.node || !this.wasmReady) return;
+      const val = Math.max(0, Math.min(127, Math.round(norm * 127)));
+      this.node.port.postMessage({ type: "cc", cc, val });
     }
 
     updateFX() {
-      if (!this.ctx) return;
-      const now = this.ctx.currentTime;
-      const fx = state.fx;
-      this.panner.pan.setTargetAtTime(fx.roomX * 0.85, now, 0.03);
-      this.eqLow.gain.setTargetAtTime(fx.eqLow, now, 0.03);
-      this.eqMid.gain.setTargetAtTime(fx.eqMid, now, 0.03);
-      this.eqHi.gain.setTargetAtTime(fx.eqHi, now, 0.03);
-      this.comp.threshold.setTargetAtTime(fx.compTh, now, 0.03);
-      this.comp.ratio.setTargetAtTime(fx.compRa, now, 0.03);
-      this.revPre.delayTime.setTargetAtTime(fx.revPre / 1000, now, 0.03);
-
-      const roomWetBoost = fx.roomY * 0.25;
-      const wet = Math.min(0.92, (fx.revMix / 100) + roomWetBoost);
-      this.revWet.gain.setTargetAtTime(wet * 0.85, now, 0.04);
-      this.dryGain.gain.setTargetAtTime(1 - fx.roomY * 0.28, now, 0.04);
-
-      if (Math.abs(fx.revDec - this.lastRevDec) > 0.08) {
-        this.lastRevDec = fx.revDec;
-        this.buildReverbIR(fx.revDec);
-      }
-    }
-
-    // Generate LF-model glottal PeriodicWave based on tension & growl
-    getGlottalWave(tension, growl) {
-      const key = `${Math.round(tension * 10)}_${Math.round(growl * 10)}`;
-      if (this.waveCache.has(key)) return this.waveCache.get(key);
-      const N = 48;
-      const real = new Float32Array(N);
-      const imag = new Float32Array(N);
-      // Spectral slope: soft/airy rolls off fast (~1/n^2.1), tense/power stays rich (~1/n^1.15)
-      const slope = 1.68 - tension * 0.48 - growl * 0.16;
-      for (let n = 1; n < N; n++) {
-        let amp = 1 / Math.pow(n, slope);
-        // Subtle glottal open-quotient spectral dip & growl odd-harmonic edge
-        if (growl > 0.1 && n % 2 === 1) amp *= (1 + growl * 0.35);
-        imag[n] = -amp;
-        real[n] = amp * 0.14 * Math.sin(n * 0.6);
-      }
-      const wave = this.ctx.createPeriodicWave(real, imag, { disableNormalization: false });
-      this.waveCache.set(key, wave);
-      return wave;
-    }
-
-    triggerConsonant(phonemeKey, strength, eff) {
-      const ph = PHONEMES[phonemeKey];
-      if (!ph || !ph.cons || !this.ctx) return;
-      const now = this.ctx.currentTime;
-      const c = ph.cons;
-      const dur = state.singMode === 'rap' ? 0.065 : 0.095;
-      const pronBoost = Math.max(0.2, 1 + eff.pron * 0.6);
-      const gainAmt = c.gain * strength * pronBoost * (state.singMode === 'rap' ? 1.35 : 1.0);
-
-      const src = this.ctx.createBufferSource();
-      src.buffer = this.noiseBuf;
-      const bp = this.ctx.createBiquadFilter();
-      bp.type = c.type === 'nasal' ? 'lowpass' : 'bandpass';
-      bp.frequency.value = c.freq * Math.pow(2, -eff.gender * 0.18);
-      bp.Q.value = c.q;
-
-      const env = this.ctx.createGain();
-      env.gain.setValueAtTime(0.0001, now);
-      env.gain.linearRampToValueAtTime(gainAmt, now + 0.012);
-      env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-
-      src.connect(bp);
-      bp.connect(env);
-      env.connect(this.masterIn);
-      src.start(now, Math.random() * 1.2, dur + 0.02);
-      state.liveConsonantBurst = Math.min(1, gainAmt * 2.2);
+      if (!this.node || !this.wasmReady) return;
+      this.sendCC(90, state.fx.roomSize ?? 0.45);
+      this.sendCC(91, state.fx.revMix / 100);
+      this.sendCC(7, 0.85);
     }
 
     noteOn(id, midi, opts = {}) {
       this.init();
-      if (this.voices.has(id)) this.noteOff(id, 0.03);
+      this.updateLiveVoices(opts.beat ?? null);
+      this.voices.set(id, { midi: midi & 127, opts });
+      state.livePitchHz = midiToHz(midi);
 
-      const ctx = this.ctx;
-      const now = ctx.currentTime;
-      const beat = opts.beat ?? null;
-      const eff = getEffectiveParams(beat);
-      const phonemeKey = opts.phoneme || state.currentPhoneme || 'ah';
-      const ph = PHONEMES[phonemeKey] || PHONEMES.ah;
-      const vowel = VOWELS[ph.vowel] || VOWELS.ah;
-
-      if (opts.usePhonemeVowel) {
-        state.vowelXY.x = vowel.x;
-        state.vowelXY.y = vowel.y;
-        state.currentPhoneme = phonemeKey;
-        state.currentNasal = ph.nasal || 0;
-      }
-
-      if (ph.cons) {
-        this.triggerConsonant(phonemeKey, opts.phStr ?? 0.7, eff);
-      }
-
-      const fInfo = computeFormantsFromXY(state.vowelXY.x, state.vowelXY.y, eff);
-      const baseHz = midiToHz(midi) * Math.pow(2, eff.pitchDevCents / 1200);
-      state.livePitchHz = baseHz;
-      state.liveFormants = fInfo.f;
-      state.liveSingerBoostDb = fInfo.singersBoost;
-
-      const voiceOut = ctx.createGain();
-      const loudLin = Math.pow(10, eff.loudness / 20) * (opts.vel ?? 0.85);
-      const atk = state.singMode === 'rap' ? 0.018 : (0.045 + (1 - eff.voicing) * 0.04);
-      voiceOut.gain.setValueAtTime(0.0001, now);
-      voiceOut.gain.linearRampToValueAtTime(loudLin * 0.55, now + atk);
-      voiceOut.connect(this.masterIn);
-
-      // Vibrato LFO (natural onset ramp!)
-      const vibOsc = ctx.createOscillator();
-      vibOsc.frequency.value = eff.vibRate;
-      const vibGain = ctx.createGain();
-      const vibHzAmt = baseHz * 0.028 * eff.vibDepth;
-      vibGain.gain.setValueAtTime(0.0001, now);
-      vibGain.gain.linearRampToValueAtTime(vibHzAmt, now + (state.singMode === 'rap' ? 0.12 : 0.36));
-      vibOsc.connect(vibGain);
-      vibOsc.start(now);
-
-      // 5 Parallel Resonant Formant Filters (F1–F5)
-      const tractSum = ctx.createGain();
-      tractSum.gain.value = 1.0;
-
-      const formants = [];
-      const fWeights = [1.0, 0.72, 0.42, 0.24, 0.14];
-      const singerLin = Math.pow(10, fInfo.singersBoost / 20);
-      for (let i = 0; i < 5; i++) {
-        const bp = ctx.createBiquadFilter();
-        bp.type = 'bandpass';
-        bp.frequency.setValueAtTime(fInfo.f[i], now);
-        bp.Q.setValueAtTime(fInfo.q[i] * (i === 2 ? (1 + eff.opera * 0.4) : 1), now);
-        const fg = ctx.createGain();
-        const boost = (i === 2 || i === 3) ? singerLin * 0.55 : 1.0;
-        fg.gain.value = fWeights[i] * boost * 2.4;
-        tractSum.connect(bp);
-        bp.connect(fg);
-        fg.connect(voiceOut);
-        formants.push({ bp, fg });
-      }
-
-      // Coupled Nasal Formant branch
-      const nasalBp = ctx.createBiquadFilter();
-      nasalBp.type = 'bandpass';
-      nasalBp.frequency.value = 265;
-      nasalBp.Q.value = 5.5;
-      const nasalGain = ctx.createGain();
-      nasalGain.gain.value = (ph.nasal || state.currentNasal) * 1.4;
-      tractSum.connect(nasalBp);
-      nasalBp.connect(nasalGain);
-      nasalGain.connect(voiceOut);
-
-      // Multi-voice Choir Unison (1..8 voices)
-      const choirN = Math.max(1, Math.min(8, Math.round(eff.choir)));
-      const oscs = [];
-      const glottalWave = this.getGlottalWave(eff.tension, eff.growl);
-
-      for (let c = 0; c < choirN; c++) {
-        const osc = ctx.createOscillator();
-        osc.setPeriodicWave(glottalWave);
-        const spread = choirN === 1 ? 0 : ((c / (choirN - 1)) * 2 - 1);
-        const detuneCents = spread * (6 + eff.choirSep * 18) + (c > 0 ? (Math.random() - 0.5) * 4 : 0);
-        // Subtle pitch scoop on entry
-        const scoop = state.singMode === 'rap' ? 1.03 : 0.985;
-        osc.frequency.setValueAtTime(baseHz * scoop, now);
-        osc.frequency.exponentialRampToValueAtTime(baseHz, now + (state.singMode === 'rap' ? 0.04 : 0.075));
-        osc.detune.value = detuneCents;
-        vibGain.connect(osc.frequency);
-
-        const og = ctx.createGain();
-        og.gain.value = (eff.voicing / Math.sqrt(choirN)) * 0.95;
-
-        const pan = ctx.createStereoPanner();
-        pan.pan.value = spread * eff.choirSep * 0.78;
-
-        osc.connect(og);
-        og.connect(pan);
-        pan.connect(tractSum);
-        osc.start(now);
-        oscs.push({ osc, og, pan });
-      }
-
-      // Subtle sub-harmonic growl modulator when Growl mode is active
-      let growlOsc = null;
-      if (eff.growl > 0.15) {
-        growlOsc = ctx.createOscillator();
-        growlOsc.type = 'sawtooth';
-        growlOsc.frequency.value = baseHz * 0.5;
-        const gg = ctx.createGain();
-        gg.gain.value = eff.growl * 0.22;
-        growlOsc.connect(gg);
-        gg.connect(tractSum);
-        growlOsc.start(now);
-      }
-
-      // Cycle-modulated Aspiration Noise (Breathiness)
-      const aspSrc = ctx.createBufferSource();
-      aspSrc.buffer = this.noiseBuf;
-      aspSrc.loop = true;
-      const aspFilter = ctx.createBiquadFilter();
-      aspFilter.type = 'bandpass';
-      aspFilter.frequency.value = 2200;
-      aspFilter.Q.value = 0.75;
-      const aspGain = ctx.createGain();
-      aspGain.gain.value = (eff.breath * 0.55 + (1 - eff.voicing) * 0.42) * 0.85;
-      aspSrc.connect(aspFilter);
-      aspFilter.connect(aspGain);
-      aspGain.connect(tractSum);
-      aspSrc.start(now, Math.random());
-
-      const bundle = { id, midi, baseHz, voiceOut, vibOsc, vibGain, formants, nasalGain, oscs, growlOsc, aspSrc, aspGain };
-      this.voices.set(id, bundle);
-      return bundle;
-    }
-
-    updateLiveVoices(beat = null) {
-      if (!this.ctx || this.voices.size === 0) return;
-      const now = this.ctx.currentTime;
-      const eff = getEffectiveParams(beat);
-      const fInfo = computeFormantsFromXY(state.vowelXY.x, state.vowelXY.y, eff);
-      state.liveFormants = fInfo.f;
-      state.liveSingerBoostDb = fInfo.singersBoost;
-      const glottalWave = this.getGlottalWave(eff.tension, eff.growl);
-
-      for (const v of this.voices.values()) {
-        const hz = midiToHz(v.midi) * Math.pow(2, eff.pitchDevCents / 1200);
-        v.baseHz = hz;
-        state.livePitchHz = hz;
-        v.vibOsc.frequency.setTargetAtTime(eff.vibRate, now, 0.04);
-        v.vibGain.gain.setTargetAtTime(hz * 0.028 * eff.vibDepth, now, 0.05);
-        v.aspGain.gain.setTargetAtTime((eff.breath * 0.55 + (1 - eff.voicing) * 0.42) * 0.85, now, 0.04);
-        v.nasalGain.gain.setTargetAtTime(state.currentNasal * 1.4, now, 0.04);
-
-        for (let i = 0; i < 5; i++) {
-          v.formants[i].bp.frequency.setTargetAtTime(fInfo.f[i], now, 0.025);
-          v.formants[i].bp.Q.setTargetAtTime(fInfo.q[i], now, 0.03);
-        }
-        for (const o of v.oscs) {
-          o.osc.frequency.setTargetAtTime(hz, now, 0.025);
-          o.osc.setPeriodicWave(glottalWave);
+      if (this.node && this.wasmReady) {
+        const vel = Math.max(20, Math.min(127, Math.round((opts.vel ?? 0.85) * 127)));
+        if (!opts.lyric && !opts.phoneme) this.node.port.postMessage({ type: "clearPhonemes" });
+        this.node.port.postMessage({ type: "noteOn", note: midi & 127, vel });
+        const lyric = (opts.lyric || "").trim();
+        if (lyric.length >= 2) {
+          const durMs = Math.max(120, Math.round((opts.durSec || 0.65) * 1000));
+          this.node.port.postMessage({ type: "singWord", bytes: new TextEncoder().encode(lyric), durMs });
+        } else if (opts.phoneme && PHONEME_INDEX_MAP[opts.phoneme] !== undefined) {
+          this.node.port.postMessage({ type: "setPhoneme", idx: PHONEME_INDEX_MAP[opts.phoneme] });
         }
       }
     }
 
-    noteOff(id, release = 0.14) {
+    updateLiveVoices(beatPos = null) {
+      const eff = getEffectiveParams(beatPos);
+      state.liveFormants = computeFormantsFromXY(state.vowelXY.x, state.vowelXY.y, eff).f;
+      if (!this.node || !this.wasmReady) return;
+
+      const vIdx = state.voiceIdx;
+      if (vIdx !== this.lastVoiceIdx) {
+        this.lastVoiceIdx = vIdx;
+        this.node.port.postMessage({ type: "loadVoice", voiceIdx: vIdx });
+        this.lastModeIdx = -1;
+        this.updateFX();
+      }
+      const mIdx = MODE_INDEX_MAP[state.selectedMode.toLowerCase()] ?? 0;
+      if (mIdx !== this.lastModeIdx) {
+        this.lastModeIdx = mIdx;
+        this.node.port.postMessage({ type: "setMode", modeIdx: mIdx });
+      }
+
+      this.sendCC(1, eff.vibDepth);
+      this.sendCC(76, Math.max(0, Math.min(1, (eff.vibRate - 3.5) / 5.0)));
+      this.node.port.postMessage({ type: "pitchBend", val14:
+        Math.max(0, Math.min(16383, Math.round(8192 + eff.pitchDevCents * 8192 / 200))) });
+      this.sendCC(11, 0.7 + eff.loudness / 24);
+      this.sendCC(14, Math.max(0, Math.min(1, (eff.tension + 1) * 0.5)));
+      this.sendCC(15, eff.breath);
+      this.sendCC(16, eff.voicing);
+      this.sendCC(17, Math.max(0, Math.min(1, (eff.gender + 1) * 0.5)));
+      this.sendCC(18, Math.max(0, Math.min(1, 0.5 + eff.toneShift / 12)));
+      this.sendCC(74, eff.mouth);
+      this.sendCC(21, state.modeWeights[state.selectedMode].pitch);
+      this.sendCC(22, state.modeWeights[state.selectedMode].timbre);
+      this.sendCC(23, state.modeWeights[state.selectedMode].pron);
+      this.sendCC(24, 1 - state.vowelXY.x);
+      this.sendCC(25, state.vowelXY.y);
+      this.sendCC(29, state.singMode === "rap" ? 1.0 : 0.0);
+      this.sendCC(30, Math.max(0, Math.min(1, (eff.choir - 1) / 7)));
+      this.sendCC(31, eff.choirSep);
+    }
+
+    noteOff(id, _release = 0.14) {
       const v = this.voices.get(id);
-      if (!v || !this.ctx) return;
+      if (!v) return;
       this.voices.delete(id);
-      const now = this.ctx.currentTime;
-      v.voiceOut.gain.cancelScheduledValues(now);
-      v.voiceOut.gain.setValueAtTime(Math.max(0.0001, v.voiceOut.gain.value), now);
-      v.voiceOut.gain.exponentialRampToValueAtTime(0.0001, now + release);
-      const stopAt = now + release + 0.04;
-      try {
-        v.vibOsc.stop(stopAt);
-        v.aspSrc.stop(stopAt);
-        if (v.growlOsc) v.growlOsc.stop(stopAt);
-        for (const o of v.oscs) o.osc.stop(stopAt);
-      } catch (_) {}
-      setTimeout(() => { try { v.voiceOut.disconnect(); } catch (_) {} }, (release + 0.1) * 1000);
+      if (this.node && this.wasmReady) {
+        this.node.port.postMessage({ type: "noteOff", note: v.midi });
+      }
     }
 
     panic() {
-      for (const id of [...this.voices.keys()]) this.noteOff(id, 0.025);
+      this.voices.clear();
+      if (this.node && this.wasmReady) {
+        this.node.port.postMessage({ type: "panic" });
+      }
       state.activeMidiNotes.clear();
       updateKeyboardHighlights();
     }
   }
 
-  const engine = new ChimeraVocalEngine();
+  const engine = new MoanVoxWasmEngine();
 
   /* ========================================================================
      5. HIGH-DPI CANVAS HELPER
@@ -3337,6 +3113,8 @@ html, body {
         const timJit = (hashSeed(state.seeds.tim, i) - 0.5) * 0.16;
         engine.noteOn(vid, n.midi, {
           beat: b,
+          lyric: n.lyric,
+          durSec: Math.max(0.15, (n.dur * 60) / (state.bpm || 96)),
           phoneme: n.phoneme,
           phStr: n.phStr,
           usePhonemeVowel: true,

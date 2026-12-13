@@ -31,6 +31,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
 import numpy as np
+from recapture import audio_dir
 
 VOX_ROOT = Path(__file__).resolve().parent.parent
 CAPTURES_DIR = VOX_ROOT / "ref" / "captures"
@@ -42,57 +43,41 @@ VOICE_MAP: Dict[str, Dict[str, Any]] = {
         "vox_slug": "soprano_pop",
         "label": "Natalie 2 -> SopranoPop",
         "eval_midis": [60, 67, 72],  # C4, G4, C5
-        "time_scale": 1.0,
-        "lag_s": 0.0,
     },
     "hayden_2": {
         "vox_slug": "tenor_rock",
         "label": "Hayden 2 -> TenorRock",
         "eval_midis": [48, 55, 60],  # C3, G3, C4
-        "time_scale": 1.0,
-        "lag_s": 0.0,
     },
     "ritchy_2": {
         "vox_slug": "rap_chant",
         "label": "Ritchy 2 -> RapChant",
         "eval_midis": [48, 55, 60],  # C3, G3, C4
-        "time_scale": 1.0,
-        "lag_s": 0.0,
     },
     "sheena_2": {
         "vox_slug": "anime_soprano",
         "label": "Sheena 2 -> AnimeSoprano",
-        "eval_midis": [48, 55, 60],  # C3, G3, C4 (2x tempo capture)
-        "time_scale": 2.0,
-        "lag_s": 0.88,
+        "eval_midis": [48, 55, 60],  # C3, G3, C4
     },
     "mo_xu": {
         "vox_slug": "alto_soul",
         "label": "Mo Xu -> AltoSoul",
         "eval_midis": [48, 55, 60],
-        "time_scale": 2.0,
-        "lag_s": 0.82,
     },
     "kevin": {
         "vox_slug": "baritone_crooner",
         "label": "Kevin -> BaritoneCrooner",
         "eval_midis": [48, 55, 60],
-        "time_scale": 2.0,
-        "lag_s": 0.52,
     },
     "nyl_ii": {
         "vox_slug": "bass_choir",
         "label": "NYL II -> BassChoir",
         "eval_midis": [48, 55, 60],
-        "time_scale": 2.0,
-        "lag_s": 0.99,
     },
     "solaria": {
         "vox_slug": "opera_diva",
         "label": "Solaria -> OperaDiva",
         "eval_midis": [48, 55, 60],
-        "time_scale": 2.0,
-        "lag_s": -0.73,
     },
 }
 
@@ -354,23 +339,23 @@ def score_voice(
     bin_path: Path,
     include_sweeps: bool = False,
     verbose: bool = False,
+    midis: list[int] | None = None,
 ) -> Dict[str, Any]:
     vcfg = VOICE_MAP[voice_key]
     vdir = CAPTURES_DIR / voice_key
     manifest = json.loads((vdir / "capture_manifest.json").read_text())
     profile = json.loads((vdir / "voice_profile.json").read_text())
 
-    sr_ref, ref_vowels_wav = read_wav_mono(vdir / "01_vowels_and_pitch_grid.wav")
+    sr_ref, ref_vowels_wav = read_wav_mono(audio_dir(voice_key) / "01_vowels_and_pitch_grid.wav")
     ref_dur_s = len(ref_vowels_wav) / sr_ref
-    t_scale = float(vcfg.get("time_scale", 1.0))
-    lag_s = float(vcfg.get("lag_s", 0.0))
 
+    selected = vcfg["eval_midis"] if midis is None else midis
     vowel_events = []
     for ev in manifest["projects"]["01_vowels_and_pitch_grid"]["events"]:
-        if ev["midi"] not in vcfg["eval_midis"]:
+        if ev["midi"] not in selected:
             continue
-        s0 = ev["start_s"] * t_scale + lag_s
-        s1 = ev["end_s"] * t_scale + lag_s
+        s0 = ev["start_s"]
+        s1 = ev["end_s"]
         if s0 < 0.0 or s1 > ref_dur_s:
             continue
         seg = slice_steady(ref_vowels_wav, sr_ref, s0, s1, 0.22)
@@ -382,9 +367,11 @@ def score_voice(
         ev_copy["ref_end_s"] = s1
         vowel_events.append(ev_copy)
 
+    if not vowel_events:
+        raise ValueError(f"No usable vowels for {voice_key} at {selected}")
     sweep_events = []
     if include_sweeps:
-        sr_sw, ref_sweeps_wav = read_wav_mono(vdir / "03_all_9_parameter_sweeps.wav")
+        sr_sw, ref_sweeps_wav = read_wav_mono(audio_dir(voice_key) / "03_all_9_parameter_sweeps.wav")
         target_params = {"tension", "breathiness", "gender", "mouthOpening", "toneShift", "voicing"}
         sweep_events = [
             ev for ev in manifest["projects"]["03_all_9_parameter_sweeps"]["events"]
