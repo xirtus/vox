@@ -3,3 +3,4 @@ target/
 .DS_Store
 ref/captures/*/*.wav
 docs/ab_clips/
+__pycache__/
