@@ -9,6 +9,7 @@
 
 pub mod dsp;
 pub mod instrument;
+pub mod pronounce;
 pub mod reverb;
 pub mod vocal;
 pub mod wav;
@@ -58,6 +59,7 @@ mod wasm_abi {
     static OUT_L: WasmCell<[f32; MAX_BLOCK]> = WasmCell::new([0.0; MAX_BLOCK]);
     static OUT_R: WasmCell<[f32; MAX_BLOCK]> = WasmCell::new([0.0; MAX_BLOCK]);
     static TRACT: WasmCell<[f32; 16]> = WasmCell::new([0.35; 16]);
+    static TEXT_BUF: WasmCell<[u8; 512]> = WasmCell::new([0; 512]);
 
     #[inline]
     fn with_synth(f: impl FnOnce(&mut VocalSynth)) {
@@ -137,6 +139,50 @@ mod wasm_abi {
         }
     }
 
+    /// Enqueue a timed phoneme event (`duration_ms`, `strength` 0..1) onto active voices.
+    #[no_mangle]
+    pub extern "C" fn vox_queue_phoneme(phoneme_idx: u32, duration_ms: f32, strength: f32) {
+        if let Some(&p) = Phoneme::ALL.get(phoneme_idx as usize) {
+            let dur_s = (duration_ms as f64 / 1000.0).clamp(0.02, 8.0);
+            let str_n = (strength as f64).clamp(0.1, 1.0);
+            with_synth(|s| {
+                s.queue_phoneme(crate::vocal::PhonemeEvent {
+                    phoneme: p,
+                    duration_s: dur_s,
+                    strength: str_n,
+                });
+            });
+        }
+    }
+
+    /// Clear queued phoneme overrides and return to continuous vowel X/Y morphing.
+    #[no_mangle]
+    pub extern "C" fn vox_clear_phonemes() {
+        with_synth(|s| s.clear_phoneme_override());
+    }
+
+    /// Rig a UTF-8 English word/lyric buffer in WASM memory into timed coarticulated phonemes.
+    #[no_mangle]
+    pub extern "C" fn vox_sing_word(ptr: *const u8, len: usize, total_dur_ms: f32) {
+        if ptr.is_null() || len == 0 || len > 512 {
+            return;
+        }
+        // SAFETY: Caller passes a valid UTF-8 byte slice inside linear WASM memory.
+        let bytes = unsafe { core::slice::from_raw_parts(ptr, len) };
+        if let Ok(text) = core::str::from_utf8(bytes) {
+            let total_s = (total_dur_ms as f64 / 1000.0).clamp(0.06, 16.0);
+            let events = crate::pronounce::text_to_phoneme_events(text, total_s);
+            with_synth(|s| {
+                if let Some((first, rest)) = events.split_first() {
+                    s.set_phoneme_for(first.phoneme, first.duration_s);
+                    for ev in rest {
+                        s.queue_phoneme(*ev);
+                    }
+                }
+            });
+        }
+    }
+
     /// Select a VocalMode by index (`0..7`).
     #[no_mangle]
     pub extern "C" fn vox_set_mode(mode_idx: u32) {
@@ -187,5 +233,12 @@ mod wasm_abi {
     #[no_mangle]
     pub extern "C" fn vox_tract_profile_ptr() -> *const f32 {
         TRACT.as_ptr() as *const f32
+    }
+
+    /// Pointer to a 512-byte UTF-8 scratch buffer for `vox_sing_word`.
+    #[no_mangle]
+    pub extern "C" fn vox_text_buf_ptr() -> *mut u8 {
+        // SAFETY: Single-threaded wasm32 audio thread.
+        unsafe { TEXT_BUF.get_mut().as_mut_ptr() }
     }
 }

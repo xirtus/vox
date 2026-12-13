@@ -132,6 +132,7 @@ def make_svp_project(
     disp_color: str = "ff7db235",
     voice_name: str = DEFAULT_VOICE_NAME,
     voice_language: str = DEFAULT_VOICE_LANGUAGE,
+    language_override: str = "",
     backend_type: str = DEFAULT_BACKEND_TYPE,
     voice_version: str = DEFAULT_VOICE_VERSION,
 ) -> dict[str, Any]:
@@ -232,7 +233,7 @@ def make_svp_project(
                     "database": {
                         "name": voice_name,
                         "language": voice_language,
-                        "languageOverride": "",
+                        "languageOverride": language_override,
                         "backendType": backend_type,
                         "version": voice_version,
                     },
@@ -304,6 +305,7 @@ def add_lane_segment(
 def build_01_vowels_and_pitch_grid(
     voice_name: str = DEFAULT_VOICE_NAME,
     voice_language: str = DEFAULT_VOICE_LANGUAGE,
+    language_override: str = "",
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Project 1: 8 English vowels x 5 pitches (C3, G3, C4, G4, C5) with 0.5s gaps."""
     vowels = [
@@ -365,6 +367,7 @@ def build_01_vowels_and_pitch_grid(
         disp_color="ff4a90e2",
         voice_name=voice_name,
         voice_language=voice_language,
+        language_override=language_override,
     )
     return svp, events
 
@@ -372,6 +375,7 @@ def build_01_vowels_and_pitch_grid(
 def build_02_cv_vcv_coarticulation_matrix(
     voice_name: str = DEFAULT_VOICE_NAME,
     voice_language: str = DEFAULT_VOICE_LANGUAGE,
+    language_override: str = "",
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Project 2: 24 CV syllables + 5 VCV transitions for locus equations & breathiness."""
     # (syllable, arpabet, consonant, vowel, place, voicing_class)
@@ -481,6 +485,7 @@ def build_02_cv_vcv_coarticulation_matrix(
         disp_color="ff50c878",
         voice_name=voice_name,
         voice_language=voice_language,
+        language_override=language_override,
     )
     return svp, events
 
@@ -488,6 +493,7 @@ def build_02_cv_vcv_coarticulation_matrix(
 def build_03_all_9_parameter_sweeps(
     voice_name: str = DEFAULT_VOICE_NAME,
     voice_language: str = DEFAULT_VOICE_LANGUAGE,
+    language_override: str = "",
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Project 3: All 9 SynthV 2 automation lanes swept on /a/ and /i/."""
     # (lane, start_val, mid_val, end_val, unit)
@@ -568,6 +574,7 @@ def build_03_all_9_parameter_sweeps(
         disp_color="fff5a623",
         voice_name=voice_name,
         voice_language=voice_language,
+        language_override=language_override,
     )
     return svp, events
 
@@ -575,6 +582,7 @@ def build_03_all_9_parameter_sweeps(
 def build_04_singing_and_rap_phrases(
     voice_name: str = DEFAULT_VOICE_NAME,
     voice_language: str = DEFAULT_VOICE_LANGUAGE,
+    language_override: str = "",
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Project 4: Expressive singing leaps, melisma, breathy ending, whisper-to-belt, rap."""
     notes: list[dict[str, Any]] = []
@@ -759,6 +767,7 @@ def build_04_singing_and_rap_phrases(
         disp_color="ffe05a7a",
         voice_name=voice_name,
         voice_language=voice_language,
+        language_override=language_override,
     )
     return svp, events
 
@@ -767,6 +776,7 @@ def generate_all(
     output_dir: Path,
     voice_name: str = DEFAULT_VOICE_NAME,
     voice_language: str = DEFAULT_VOICE_LANGUAGE,
+    language_override: str = "",
 ) -> Path:
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -783,6 +793,7 @@ def generate_all(
         "voice": {
             "name": voice_name,
             "language": voice_language,
+            "languageOverride": language_override,
             "backendType": DEFAULT_BACKEND_TYPE,
             "version": DEFAULT_VOICE_VERSION,
         },
@@ -799,7 +810,11 @@ def generate_all(
     }
 
     for filename, fn in builders:
-        svp_obj, events = fn(voice_name=voice_name, voice_language=voice_language)
+        svp_obj, events = fn(
+            voice_name=voice_name,
+            voice_language=voice_language,
+            language_override=language_override,
+        )
         svp_path = output_dir / filename
         svp_path.write_text(json.dumps(svp_obj, indent=2), encoding="utf-8")
         stem = svp_path.stem
@@ -848,8 +863,19 @@ def main() -> None:
         default=DEFAULT_VOICE_LANGUAGE,
         help=f"Voice database language (default: {DEFAULT_VOICE_LANGUAGE})",
     )
+    parser.add_argument(
+        "--language-override",
+        type=str,
+        default="",
+        help="Cross-lingual synthesis language override (e.g. 'english')",
+    )
     args = parser.parse_args()
-    generate_all(args.out, voice_name=args.voice, voice_language=args.language)
+    generate_all(
+        args.out,
+        voice_name=args.voice,
+        voice_language=args.language,
+        language_override=args.language_override,
+    )
 
 
 if __name__ == "__main__":

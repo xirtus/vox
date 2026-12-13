@@ -68,6 +68,37 @@ pub fn write_wav_stereo_f32(
     w.flush().map_err(|e| e.to_string())
 }
 
+/// Write 32-bit IEEE float mono WAV (format_tag = 3) for lossless acoustic analysis.
+pub fn write_wav_mono_f32(path: &Path, sample_rate: u32, samples: &[f32]) -> Result<(), String> {
+    let data_bytes = (samples.len() * 4) as u32;
+    let riff_size = 36 + data_bytes;
+
+    let file = File::create(path).map_err(|e| format!("create {:?}: {}", path, e))?;
+    let mut w = BufWriter::new(file);
+
+    w.write_all(b"RIFF").map_err(|e| e.to_string())?;
+    w.write_all(&riff_size.to_le_bytes()).map_err(|e| e.to_string())?;
+    w.write_all(b"WAVE").map_err(|e| e.to_string())?;
+
+    // fmt chunk (IEEE float = 3, 32-bit mono)
+    w.write_all(b"fmt ").map_err(|e| e.to_string())?;
+    w.write_all(&16u32.to_le_bytes()).map_err(|e| e.to_string())?;
+    w.write_all(&3u16.to_le_bytes()).map_err(|e| e.to_string())?; // IEEE float
+    w.write_all(&1u16.to_le_bytes()).map_err(|e| e.to_string())?; // mono
+    w.write_all(&sample_rate.to_le_bytes()).map_err(|e| e.to_string())?;
+    w.write_all(&(sample_rate * 4).to_le_bytes()).map_err(|e| e.to_string())?;
+    w.write_all(&4u16.to_le_bytes()).map_err(|e| e.to_string())?;
+    w.write_all(&32u16.to_le_bytes()).map_err(|e| e.to_string())?;
+
+    // data chunk
+    w.write_all(b"data").map_err(|e| e.to_string())?;
+    w.write_all(&data_bytes.to_le_bytes()).map_err(|e| e.to_string())?;
+    for &s in samples {
+        w.write_all(&s.to_le_bytes()).map_err(|e| e.to_string())?;
+    }
+    w.flush().map_err(|e| e.to_string())
+}
+
 pub fn read_wav(path: &Path) -> Result<WavAudio, String> {
     let mut file = File::open(path).map_err(|e| format!("open {:?}: {}", path, e))?;
     let mut bytes = Vec::new();
