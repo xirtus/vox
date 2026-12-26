@@ -105,7 +105,7 @@ cargo run --release -p vox-body -- tube 1 "..." grace-tube.wav --bpm 84
 cargo run --release -p vox-body -- body tenor "..." song.wav --mouth mouth.csv
 ```
 
-Two voices so far: `alto` and `tenor`. It sings nearly twice as fast as real time on one x86 cloud core, so it is much heavier than the tube engine.
+Two voices so far: `alto` and `tenor`. A `,` after a note takes a breath, out of the end of that note. The singer first rehearses the song four times to learn how far to stretch the folds for each note, so a song takes about three times its own length on one x86 cloud core. `--rehearse 0` skips that: faster, but the pitch swings past each new note.
 
 The physics is [Glassvoice](https://github.com/nicholaslocascio/glassvoice) by Nicholas LoCascio, on top of Chimera by Jameson Hodge, with throats from the Dresden Vocal Tract Dataset (Birkholz et al. 2020). Credits, licenses and our changes: [`crates/glassvoice`](crates/glassvoice/README.md).
 

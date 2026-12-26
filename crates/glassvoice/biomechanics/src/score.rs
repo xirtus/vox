@@ -236,7 +236,22 @@ pub(crate) struct Performance {
     /// Vox: unsteadiness of a held note, as two slow random walks (natural log of pitch).
     wander: [f64; 2],
     rng: Rng,
+    /// Vox: what each control step wanted, heard and did about it.
+    pub(crate) take: Vec<Heard>,
+    /// Vox: fold stretch learned in an earlier take, one per control step.
+    pub(crate) rehearsed: Vec<f64>,
     pub(crate) guide: Guide,
+}
+
+/// Vox: one control step of a performance, for the next take to learn from.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Heard {
+    /// The pitch in the score, with drift and vibrato, Hz.
+    pub wanted: f64,
+    /// The pitch of the last cycles, Hz. 0 while there is no clear voice.
+    pub heard: f64,
+    /// Relative stretch added to the folds.
+    pub trim: f64,
 }
 impl Performance {
     pub(crate) fn new(plan: Plan, params: &Controls, seed: u32) -> Self {
@@ -346,6 +361,8 @@ impl Performance {
             trim: 0.,
             wander: [0.; 2],
             rng: Rng::new(seed ^ 0x51f1),
+            take: Vec::new(),
+            rehearsed: Vec::new(),
             guide: Guide::default(),
         }
     }
@@ -576,12 +593,12 @@ impl Performance {
         c.set(Thickness, thickness);
         // A slow, limited correction based on *measured* cycles improves
         // intonation without exciting silent or abducted folds.
-        let err = if measured > 60.
+        let voiced = measured > 60.
             && abduction < 0.07
             && shut < 0.1
             && air > 0.5
-            && pitch.weight > 0.1
-        {
+            && pitch.weight > 0.1;
+        let err = if voiced {
             (hz / measured - 1.).clamp(-0.12, 0.12)
         } else {
             0.
@@ -591,6 +608,12 @@ impl Performance {
         // slowly enough to leave the vibrato alone.
         let gain = if layered { 0.85 } else { 0.5 };
         self.trim = (self.trim + dt * gain * err / 0.25).clamp(-0.12, 0.16);
+        // Correcting by ear is late at every change of note and overshoots. A singer
+        // who has rehearsed knows the stretch beforehand.
+        if let Some(&t) = self.rehearsed.get(self.take.len()) {
+            self.trim = t;
+        }
+        self.take.push(Heard { wanted: hz, heard: if voiced { measured } else { 0. }, trim: self.trim });
         c.set(FoldLength, length * (1. + self.trim));
         let quiet = if air.abs() < 0.02 { 0.55 } else { 0. };
         // The planner's normalized abduction is not a gap in mm. A modest

@@ -13,6 +13,8 @@ Taken from Glassvoice at commit `a65257e`. The license is in [`LICENSE`](LICENSE
 Marked `Vox:` in the source.
 
 - Sung notes follow their pitch: a correction learns how far the folds are off and closes the gap, where high notes were up to 135 cents flat.
+- A take can be rehearsed: it records the pitch asked for and heard, and the next take can start from the stretch of the folds that was learned.
+- A breath between two lines draws in up to 15 cmH2O, not 6, so half a second fills the lungs with half a litre or more.
 - The pitch drifts by a few cents, as people's does, and one seed always gives the same take.
 - More of the body's settings (throat length, breath through the folds, speed of the tongue and others) reach a sung performance.
 - The woman's lips close on *m*, *b* and *p* after open vowels.

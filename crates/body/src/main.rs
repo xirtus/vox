@@ -10,7 +10,7 @@ use vox_body::{
 const USAGE: &str = "vox-sing: sing a melody with a simulated body
 
   vox-sing voices
-  vox-sing body <voice> <score.txt | \"notes\"> <out.wav> [--bpm N] [--seed N] [--set Name=value]... [--mouth out.csv]
+  vox-sing body <voice> <score.txt | \"notes\"> <out.wav> [--bpm N] [--seed N] [--set Name=value]... [--vibrato cents] [--rehearse takes] [--mouth out.csv]
   vox-sing tube <voice> <score.txt | \"notes\"> <out.wav> [--bpm N]
 
 `body` is the simulated body; `tube` is Vox's lighter engine, for comparison.
@@ -49,13 +49,16 @@ fn run(args: &[String]) -> Result<(), String> {
         notes.to_string()
     };
     let notes = score::parse(&text)?;
-    let (mut bpm, mut seed, mut set, mut mouth_file) = (90.0, 1, Vec::new(), None);
+    let (mut bpm, mut seed, mut set, mut mouth_file, mut vibrato, mut rehearsals) =
+        (90.0, 1, Vec::new(), None, None, sing::REHEARSALS);
     for pair in rest.chunks(2) {
         let [flag, value] = pair else { return Err(format!("{} needs a value", pair[0])) };
         let number = |v: &str| v.parse::<f64>().map_err(|_| format!("{flag}: {v} is not a number"));
         match *flag {
             "--bpm" => bpm = number(value)?.clamp(20., 300.),
             "--seed" => seed = number(value)? as u32,
+            "--rehearse" => rehearsals = number(value)?.clamp(0., 20.) as usize,
+            "--vibrato" => vibrato = Some(number(value)?.clamp(0., 100.)),
             "--mouth" => mouth_file = Some(*value),
             "--set" => {
                 let (name, x) = value.split_once('=').ok_or("--set needs Name=value")?;
@@ -67,12 +70,13 @@ fn run(args: &[String]) -> Result<(), String> {
     let clock = Instant::now();
     let mut audio = match *engine {
         "body" => {
-            let b = sing::body(voice).ok_or(format!("unknown voice {voice}; try `vox-sing voices`"))?;
+            let mut b = *sing::body(voice).ok_or(format!("unknown voice {voice}; try `vox-sing voices`"))?;
+            b.vibrato = vibrato.unwrap_or(b.vibrato);
             let mut c = b.controls();
             for (i, x) in set {
                 c.set_index(i, x);
             }
-            let (audio, mouths) = b.perform(&notes, bpm, c, seed, 60.);
+            let (audio, mouths) = b.perform(&notes, bpm, c, seed, 60., rehearsals);
             if let Some(file) = mouth_file {
                 let rows = std::iter::once(Mouth::COLUMNS.to_string()).chain(mouths.iter().map(Mouth::row));
                 std::fs::write(file, rows.collect::<Vec<_>>().join("\n") + "\n").map_err(|e| format!("{file}: {e}"))?;

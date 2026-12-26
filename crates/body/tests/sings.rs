@@ -29,7 +29,7 @@ fn pitch(x: &[f32], near: f64) -> f64 {
 fn sing(name: &str, base: f64) -> (Vec<f32>, Vec<Mouth>) {
     let b = sing::body(name).unwrap();
     let text = format!("M AA1 {base} 1; T UW1 {} 1; - {} 1,", base + 4., base + 7.);
-    b.perform(&score::parse(&text).unwrap(), 60., b.controls(), 1, 60.)
+    b.perform(&score::parse(&text).unwrap(), 60., b.controls(), 1, 60., sing::REHEARSALS)
 }
 
 fn check(name: &str, base: f64) {
@@ -69,8 +69,21 @@ fn the_man_sings_in_tune_and_shapes_his_mouth() {
 fn one_seed_is_one_take() {
     let b = sing::body("alto").unwrap();
     let notes = score::parse("L AH1 64 1").unwrap();
-    let take = |seed| b.perform(&notes, 120., b.controls(), seed, 60.).0;
+    let take = |seed| b.perform(&notes, 120., b.controls(), seed, 60., 1).0;
     let first = take(1);
     assert_eq!(first, take(1));
     assert_ne!(first, take(2));
+}
+
+#[test]
+fn a_breath_fills_the_lungs_between_two_lines() {
+    let b = sing::body("tenor").unwrap();
+    let left = |text: &str| {
+        let (mut voice, seconds) = b.sing(b.plan(&score::parse(text).unwrap(), 60.), b.controls(), 1);
+        voice.render(&mut vec![0f32; (seconds * RATE) as usize]);
+        voice.chest.volume()
+    };
+    let one_breath = left("L AA1 55 2; L AA1 57 3; L AA1 55 2");
+    let two_breaths = left("L AA1 55 2; L AA1 57 3,; L AA1 55 2");
+    assert!(two_breaths > one_breath + 0.4, "{one_breath:.2} l and {two_breaths:.2} l left");
 }

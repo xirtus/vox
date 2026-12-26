@@ -232,7 +232,7 @@ impl Chest {
         let rest = 10. * x;
         let drive = if inhale || self.inhaling {
             // The hold is compliant, so a long button press doesn't add gas indefinitely.
-            Drive::Support((-9.0 * (1.63 - x)).clamp(-6., 1.))
+            Drive::Support((-9.0 * (1.63 - x)).clamp(-15., 1.))
         } else {
             drive
         };

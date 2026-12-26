@@ -387,6 +387,21 @@ impl Voice {
         self.performance = Some(Box::new(p));
         true
     }
+    /// Vox: what the performance wanted and heard at each control step so far.
+    pub fn take(&self) -> &[score::Heard] {
+        self.performance.as_ref().map_or(&[], |p| &p.take)
+    }
+    /// Vox: use the fold stretch learned from an earlier take of the same plan.
+    /// Call right after [`Voice::perform`].
+    pub fn rehearse(&mut self, stretch: Vec<f64>) {
+        if let Some(p) = &mut self.performance {
+            p.rehearsed = stretch;
+        }
+    }
+    /// Seconds between control steps.
+    pub fn control_seconds(&self) -> f64 {
+        self.control_count as f64 / self.fs
+    }
     pub fn release_score(&mut self) {
         self.performance = None;
     }
