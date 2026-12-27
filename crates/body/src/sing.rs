@@ -263,15 +263,22 @@ fn interp_knots(knots: &[(f64, f64)], x: f64) -> f64 {
     knots[knots.len() - 1].1
 }
 
-/// F1-height vowel class controlling Titze source-filter pitch pulling.
-/// Supraglottal reactance flips sharply near `F1`: high vowels (`/i/`, `/u/`)
-/// pull flat by up to 220–365 cents above `F1` on the 3-cover vocal fold model.
+/// F1-height vowel class controlling Titze (2008) source-filter pitch pulling.
+/// Supraglottal reactance flips sharply near `F1` (and `F1/2` for tenor's lower
+/// octave); each class groups vowels whose measured `(ln(f0/ref), trim)` curves
+/// track together on the 3-cover vocal fold model.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum VowelClass {
-    Open,      // /a ɑ æ ɛ ʌ ɐ ə ɝ/ (high F1)
-    HighFront, // /i y j/ (low F1, front)
-    HighBack,  // /u w ɯ/ (low F1, rounded)
-    Mid,       // /e o ɔ ø œ ɒ ɪ ʊ ʏ/ (mid F1)
+    OpenBack,       // /ɑ a/ (F1 ~770–940 Hz)
+    OpenFront,      // /æ ɛ/ (F1 ~580–730 Hz, front)
+    OpenMidCentral, // /ʌ ɐ ə/ (F1 ~500–750 Hz, central)
+    OpenMidBack,    // /ɔ ɒ/ (F1 ~620–780 Hz, rounded back)
+    Rhotic,         // /ɝ ɚ/ (F1 ~475–525 Hz, low F3)
+    NearHighFront,  // /ɪ/ (F1 ~425–485 Hz, front)
+    NearHighBack,   // /ʊ/ (F1 ~470–520 Hz, rounded back)
+    CloseMid,       // /e o ø œ ɤ/ (F1 ~460–555 Hz; /eɪ oʊ/ offglides split into /i u/ in plan)
+    HighFront,      // /i y j ɨ/ (F1 ~300–437 Hz, front)
+    HighBack,       // /u w ɯ/ (F1 ~340–459 Hz, rounded back)
 }
 
 fn classify_vowel_ipa(ipa: &str) -> Option<VowelClass> {
@@ -280,12 +287,16 @@ fn classify_vowel_ipa(ipa: &str) -> Option<VowelClass> {
     }
     let ch = ipa.chars().next()?;
     match ch {
-        // Only true close vowels (/i y/ and /u ɯ/) have F1 < 350 Hz where Titze
-        // pulling reaches 220–365 cents; mid/lax vowels (/e o ɔ ɪ ʊ/) sit near 400–480 Hz.
-        'i' | 'y' | 'j' => Some(VowelClass::HighFront),
+        'i' | 'y' | 'j' | 'ɨ' => Some(VowelClass::HighFront),
         'u' | 'w' | 'ɯ' => Some(VowelClass::HighBack),
-        'e' | 'o' | 'ɔ' | 'ø' | 'œ' | 'ɒ' | 'ɪ' | 'ʊ' | 'ʏ' => Some(VowelClass::Mid),
-        'a' | 'ɑ' | 'æ' | 'ɛ' | 'ʌ' | 'ɐ' | 'ə' | 'ɝ' | 'ɤ' | 'ɨ' => Some(VowelClass::Open),
+        'ɪ' => Some(VowelClass::NearHighFront),
+        'ʊ' => Some(VowelClass::NearHighBack),
+        'ɝ' | 'ɚ' => Some(VowelClass::Rhotic),
+        'e' | 'o' | 'ø' | 'œ' | 'ɤ' => Some(VowelClass::CloseMid),
+        'ɔ' | 'ɒ' => Some(VowelClass::OpenMidBack),
+        'ʌ' | 'ɐ' | 'ə' => Some(VowelClass::OpenMidCentral),
+        'æ' | 'ɛ' => Some(VowelClass::OpenFront),
+        'a' | 'ɑ' => Some(VowelClass::OpenBack),
         _ => None,
     }
 }
@@ -308,7 +319,7 @@ fn vowel_class_at(segments: &[PlannedSegment], t: f64) -> VowelClass {
             prev = Some(vc);
         }
     }
-    prev.unwrap_or(VowelClass::Open)
+    prev.unwrap_or(VowelClass::OpenBack)
 }
 
 /// Analytic initial fold-stretch `trim` curve for every control step of `plan`,
@@ -321,7 +332,8 @@ fn vowel_class_at(segments: &[PlannedSegment], t: f64) -> VowelClass {
 pub fn analytic_stretch(plan: &Plan, controls: &Controls, woman: bool, step: f64, seconds: f64) -> Vec<f64> {
     // Alto `ref = 2350 / 11.8 * sqrt(0.768) = 174.5286 Hz`; measured at m = 62, 64, 66, 69, 71.
     // Anchored at low/high ends by the open-vowel slope for smooth clamping.
-    const ALTO_OPEN: &[(f64, f64)] = &[
+    // Mid/open classes calibrated from wander-free 150-point sweep across all 15 English vowels.
+    const ALTO_OPEN_BACK: &[(f64, f64)] = &[
         (0.00049, 0.00434),
         (0.23154, 0.00658),
         (0.52035, 0.00960),
@@ -330,6 +342,55 @@ pub fn analytic_stretch(plan: &Plan, controls: &Controls, woman: bool, step: f64
         (0.92469, 0.00790),
         (1.04021, 0.00900),
         (1.15574, 0.01396),
+    ];
+    const ALTO_OPEN_FRONT: &[(f64, f64)] = &[
+        (0.52035, 0.01201),
+        (0.63587, 0.01092),
+        (0.75140, 0.00987),
+        (0.92469, 0.01213),
+        (1.04021, 0.01508),
+    ];
+    const ALTO_OPEN_MID_CENTRAL: &[(f64, f64)] = &[
+        (0.52035, 0.00842),
+        (0.63587, 0.00477),
+        (0.75140, 0.00313),
+        (0.92469, 0.00264),
+        (1.04021, 0.00678),
+    ];
+    const ALTO_OPEN_MID_BACK: &[(f64, f64)] = &[
+        (0.52035, 0.00412),
+        (0.63587, 0.00276),
+        (0.75140, 0.00214),
+        (0.92469, 0.00341),
+        (1.04021, 0.00933),
+    ];
+    const ALTO_RHOTIC: &[(f64, f64)] = &[
+        (0.52035, 0.00499),
+        (0.63587, 0.00514),
+        (0.75140, 0.00549),
+        (0.92469, 0.00824),
+        (1.04021, 0.01918),
+    ];
+    const ALTO_NEAR_HIGH_FRONT: &[(f64, f64)] = &[
+        (0.52035, 0.00738),
+        (0.63587, 0.00724),
+        (0.75140, 0.00689),
+        (0.92469, 0.01202),
+        (1.04021, 0.03299),
+    ];
+    const ALTO_NEAR_HIGH_BACK: &[(f64, f64)] = &[
+        (0.52035, 0.00302),
+        (0.63587, 0.00266),
+        (0.75140, 0.00213),
+        (0.92469, 0.00764),
+        (1.04021, 0.03016),
+    ];
+    const ALTO_CLOSE_MID: &[(f64, f64)] = &[
+        (0.52035, 0.00377),
+        (0.63587, 0.00266),
+        (0.75140, 0.00297),
+        (0.92469, 0.00591),
+        (1.04021, 0.01626),
     ];
     const ALTO_HIGH_FRONT: &[(f64, f64)] = &[
         (0.52035, 0.00460),
@@ -345,16 +406,9 @@ pub fn analytic_stretch(plan: &Plan, controls: &Controls, woman: bool, step: f64
         (0.92469, 0.02350),
         (1.04021, 0.04080),
     ];
-    const ALTO_MID: &[(f64, f64)] = &[
-        (0.52035, 0.00310),
-        (0.63587, 0.00270),
-        (0.75140, 0.00220),
-        (0.92469, 0.00540),
-        (1.04021, 0.01560),
-    ];
 
     // Tenor `ref = 2350 / 17.2 * sqrt(0.760) = 119.1088 Hz`; measured at m = 50, 52, 54, 57, 59.
-    const TENOR_OPEN: &[(f64, f64)] = &[
+    const TENOR_OPEN_BACK: &[(f64, f64)] = &[
         (-0.07956, -0.00517),
         (0.20925, -0.00070),
         (0.32477, 0.00240),
@@ -363,6 +417,55 @@ pub fn analytic_stretch(plan: &Plan, controls: &Controls, woman: bool, step: f64
         (0.72911, 0.01770),
         (0.96016, 0.02040),
         (1.19121, 0.02013),
+    ];
+    const TENOR_OPEN_FRONT: &[(f64, f64)] = &[
+        (0.20925, 0.00094),
+        (0.32477, 0.00427),
+        (0.44029, 0.00719),
+        (0.61358, 0.01421),
+        (0.72911, 0.01941),
+    ];
+    const TENOR_OPEN_MID_CENTRAL: &[(f64, f64)] = &[
+        (0.20925, -0.00063),
+        (0.32477, 0.00256),
+        (0.44029, 0.00629),
+        (0.61358, 0.01188),
+        (0.72911, 0.02236),
+    ];
+    const TENOR_OPEN_MID_BACK: &[(f64, f64)] = &[
+        (0.20925, 0.00183),
+        (0.32477, 0.00446),
+        (0.44029, 0.01084),
+        (0.61358, 0.02018),
+        (0.72911, 0.01708),
+    ];
+    const TENOR_RHOTIC: &[(f64, f64)] = &[
+        (0.20925, 0.00191),
+        (0.32477, 0.00941),
+        (0.44029, 0.01503),
+        (0.61358, 0.01471),
+        (0.72911, 0.01120),
+    ];
+    const TENOR_NEAR_HIGH_FRONT: &[(f64, f64)] = &[
+        (0.20925, 0.00199),
+        (0.32477, 0.00896),
+        (0.44029, 0.01599),
+        (0.61358, 0.01630),
+        (0.72911, 0.01246),
+    ];
+    const TENOR_NEAR_HIGH_BACK: &[(f64, f64)] = &[
+        (0.20925, 0.00644),
+        (0.32477, 0.01377),
+        (0.44029, 0.01523),
+        (0.61358, 0.00926),
+        (0.72911, 0.01005),
+    ];
+    const TENOR_CLOSE_MID: &[(f64, f64)] = &[
+        (0.20925, 0.00461),
+        (0.32477, 0.01216),
+        (0.44029, 0.01646),
+        (0.61358, 0.01000),
+        (0.72911, 0.00963),
     ];
     const TENOR_HIGH_FRONT: &[(f64, f64)] = &[
         (0.20925, 0.00950),
@@ -377,13 +480,6 @@ pub fn analytic_stretch(plan: &Plan, controls: &Controls, woman: bool, step: f64
         (0.44029, 0.00710),
         (0.61358, 0.00660),
         (0.72911, 0.00870),
-    ];
-    const TENOR_MID: &[(f64, f64)] = &[
-        (0.20925, 0.00390),
-        (0.32477, 0.01150),
-        (0.44029, 0.01530),
-        (0.61358, 0.00990),
-        (0.72911, 0.00920),
     ];
 
     if step <= 0.0 || !step.is_finite() || seconds <= 0.0 {
@@ -423,10 +519,16 @@ pub fn analytic_stretch(plan: &Plan, controls: &Controls, woman: bool, step: f64
         let ln_r = ratio.ln();
         let vc = vowel_class_at(&plan.segments, t_look);
         let (alto_tbl, tenor_tbl) = match vc {
-            VowelClass::Open => (ALTO_OPEN, TENOR_OPEN),
+            VowelClass::OpenBack => (ALTO_OPEN_BACK, TENOR_OPEN_BACK),
+            VowelClass::OpenFront => (ALTO_OPEN_FRONT, TENOR_OPEN_FRONT),
+            VowelClass::OpenMidCentral => (ALTO_OPEN_MID_CENTRAL, TENOR_OPEN_MID_CENTRAL),
+            VowelClass::OpenMidBack => (ALTO_OPEN_MID_BACK, TENOR_OPEN_MID_BACK),
+            VowelClass::Rhotic => (ALTO_RHOTIC, TENOR_RHOTIC),
+            VowelClass::NearHighFront => (ALTO_NEAR_HIGH_FRONT, TENOR_NEAR_HIGH_FRONT),
+            VowelClass::NearHighBack => (ALTO_NEAR_HIGH_BACK, TENOR_NEAR_HIGH_BACK),
+            VowelClass::CloseMid => (ALTO_CLOSE_MID, TENOR_CLOSE_MID),
             VowelClass::HighFront => (ALTO_HIGH_FRONT, TENOR_HIGH_FRONT),
             VowelClass::HighBack => (ALTO_HIGH_BACK, TENOR_HIGH_BACK),
-            VowelClass::Mid => (ALTO_MID, TENOR_MID),
         };
         let raw = (w_alto * interp_knots(alto_tbl, ln_r) + (1.0 - w_alto) * interp_knots(tenor_tbl, ln_r))
             .clamp(-0.12, 0.16);

@@ -11,9 +11,16 @@ on:
 jobs:
   measure:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        body: [alto, tenor]
+        group: ["EH,AE,IH", "AO,UH,AH", "EY,ER,OW", "AW,AY,OY"]
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - name: Measure all 15 vowels x 5 pitches x 2 bodies
-        run: cargo run --release -p vox-body --example measure_vowels
+      - name: Measure ${{ matrix.body }} ${{ matrix.group }}
+        env:
+          MEASURE_FAST: "1"
+        run: cargo run --release -p vox-body --example measure_vowels -- ${{ matrix.body }} ${{ matrix.group }}

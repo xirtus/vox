@@ -1,4 +1,4 @@
-use std::thread;
+use std::{env, thread};
 use vox_body::{
     score,
     sing::{self, LEAD_IN, RATE},
@@ -109,26 +109,30 @@ fn measure_vowel_trim(body_name: &str, vowel: &str, midi: f64) -> (f64, f64, f64
     let notes = score::parse(&text).unwrap();
     let plan = b.plan(&notes, 60.0);
 
-    // First measure baseline r=0 and r=1 with current analytic_stretch.
-    let (a0, _, _) = b.perform_with_visemes(&notes, 60.0, controls.clone(), 1, 60.0, 0);
-    let c0 = note_cents(&a0, 0.0, midi);
-    let (a1, _, _) = b.perform_with_visemes(&notes, 60.0, controls.clone(), 1, 60.0, 1);
-    let c1 = note_cents(&a1, 0.0, midi);
-
-    // Now converge trim to < 0.8 cents starting from analytic_stretch.
     let (probe, seconds) = b.sing(plan.clone(), controls.clone(), 1);
     let step = probe.control_seconds();
     drop(probe);
+
     let mut stretch = sing::analytic_stretch(&plan, &controls, b.woman, step, seconds);
+    let mut c0 = f64::NAN;
+    let mut c1 = f64::NAN;
     let mut converged_trim = f64::NAN;
     let mut converged_cents = f64::NAN;
-    for iter in 0..8 {
+
+    let fast = env::var("MEASURE_FAST").is_ok();
+    let max_iter = if fast { 2 } else { 6 };
+    for iter in 0..max_iter {
         let (mut voice, seconds) = b.sing(plan.clone(), controls.clone(), 1);
         voice.rehearse(stretch.clone());
         let mut audio = vec![0f32; (seconds * RATE) as usize];
         voice.render(&mut audio);
         let c = note_cents(&audio, 0.0, midi);
-        if iter == 7 || c.abs() < 0.8 {
+        if iter == 0 {
+            c0 = c;
+        } else if iter == 1 {
+            c1 = c;
+        }
+        if iter == max_iter - 1 || (!fast && iter >= 1 && c.abs() < 0.8) {
             let take = voice.take();
             let i0 = ((LEAD_IN + 0.45) / step) as usize;
             let i1 = ((LEAD_IN + 0.70) / step).min(take.len() as f64) as usize;
@@ -140,22 +144,33 @@ fn measure_vowel_trim(body_name: &str, vowel: &str, midi: f64) -> (f64, f64, f64
         }
         stretch = learn_local(voice.take(), step, 0.22, |h| h.heard, |h| h.wanted, |h| h.trim);
     }
+    if c1.is_nan() {
+        c1 = c0;
+    }
     (ln_r, c0, c1, converged_trim, converged_cents)
 }
 
 fn main() {
-    let vowels = [
-        "AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER", "EY", "IH", "IY", "OW", "OY", "UH", "UW",
-    ];
-    let jobs: Vec<(&str, &str, f64)> = [
-        ("alto", &[62.0, 64.0, 66.0, 69.0, 71.0][..]),
-        ("tenor", &[50.0, 52.0, 54.0, 57.0, 59.0][..]),
-    ]
-    .into_iter()
-    .flat_map(|(body, midis)| {
-        vowels.into_iter().flat_map(move |v| midis.iter().map(move |&m| (body, v, m)))
-    })
-    .collect();
+    let args: Vec<String> = env::args().collect();
+    let body_filter = args.get(1).map(|s| s.as_str()).unwrap_or("alto");
+    let vowels: Vec<&str> = args
+        .get(2)
+        .map(|s| s.split(',').collect())
+        .unwrap_or_else(|| {
+            vec![
+                "EH", "AE", "IH", "AO", "UH", "AH", "EY", "ER", "AA", "IY", "UW", "OW", "AW", "AY", "OY",
+            ]
+        });
+    let midis: &[f64] = if body_filter == "alto" {
+        &[62.0, 64.0, 66.0, 69.0, 71.0]
+    } else {
+        &[50.0, 52.0, 54.0, 57.0, 59.0]
+    };
+
+    let jobs: Vec<(&str, &str, f64)> = vowels
+        .iter()
+        .flat_map(|&v| midis.iter().map(move |&m| (body_filter, v, m)))
+        .collect();
 
     let nthreads = thread::available_parallelism().map_or(2, |n| n.get()).min(4);
     let chunk = (jobs.len() + nthreads - 1) / nthreads;
