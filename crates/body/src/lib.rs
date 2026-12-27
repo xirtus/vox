@@ -5,6 +5,8 @@
 //! measured from MRI scans. The physics is Glassvoice (Nicholas LoCascio), which builds
 //! on Chimera (Jameson Hodge); both are in `crates/glassvoice` under the MIT license.
 
+pub mod health;
 pub mod mouth;
 pub mod score;
 pub mod sing;
+pub mod stream;

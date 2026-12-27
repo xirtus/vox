@@ -42,6 +42,37 @@ pub struct Body {
 /// sung line, but only as far as words on other songs stay clear.
 pub const BODIES: &[Body] = &[
     Body {
+        name: "soprano",
+        about: "Woman, high voice",
+        woman: true,
+        settings: &[
+            (FoldSize, 9.8),
+            (ReturnPhase, 54.0),
+            (GlottalChink, 9.5),
+            (TractScale, 84.0),
+            (JetMouth, 180.0),
+            (JetGlottis, 98.0),
+            (TractDamping, 8.5),
+            (JetClarity, 175.0),
+            (ArticSpeed, 168.0),
+            (PharynxWidth, 86.0),
+            (OralWidth, 107.0),
+            (Epilarynx, 40.0),
+            (Support, 11.2),
+            (FoldDamping, 5.2),
+            (ContactDamping, 34.0),
+            (ConstrictionLoss, 60.5),
+            (WallSound, 26.0),
+            (FoldTaper, 1.5),
+            (FoldStiffness, 82.0),
+            (Larynx, 2.5),
+            (IncisorJet, 0.0),
+            (FoldBulk, 96.0),
+            (JetLoad, 15.0),
+        ],
+        vibrato: 14.,
+    },
+    Body {
         name: "alto",
         about: "Woman, middle voice",
         woman: true,
@@ -102,6 +133,68 @@ pub const BODIES: &[Body] = &[
             (JetLoad, 15.0),
         ],
         vibrato: 12.,
+    },
+    Body {
+        name: "baritone",
+        about: "Man, middle voice",
+        woman: false,
+        settings: &[
+            (FoldSize, 19.8),
+            (ReturnPhase, 16.0),
+            (GlottalChink, 13.0),
+            (TractScale, 102.0),
+            (JetMouth, 62.0),
+            (JetGlottis, 104.0),
+            (TractDamping, 19.5),
+            (JetClarity, 65.0),
+            (ArticSpeed, 210.0),
+            (PharynxWidth, 104.0),
+            (OralWidth, 114.0),
+            (Epilarynx, 34.0),
+            (Support, 11.6),
+            (FoldDamping, 1.5),
+            (ContactDamping, 56.0),
+            (ConstrictionLoss, 100.0),
+            (WallSound, 4.0),
+            (FoldTaper, -0.3),
+            (FoldStiffness, 74.0),
+            (Larynx, -2.0),
+            (IncisorJet, 24.0),
+            (FoldBulk, 128.0),
+            (JetLoad, 15.0),
+        ],
+        vibrato: 11.,
+    },
+    Body {
+        name: "bass",
+        about: "Man, low voice",
+        woman: false,
+        settings: &[
+            (FoldSize, 22.4),
+            (ReturnPhase, 20.0),
+            (GlottalChink, 14.0),
+            (TractScale, 112.0),
+            (JetMouth, 66.0),
+            (JetGlottis, 102.0),
+            (TractDamping, 21.0),
+            (JetClarity, 60.0),
+            (ArticSpeed, 196.0),
+            (PharynxWidth, 109.0),
+            (OralWidth, 116.0),
+            (Epilarynx, 28.0),
+            (Support, 12.2),
+            (FoldDamping, 2.5),
+            (ContactDamping, 58.0),
+            (ConstrictionLoss, 100.0),
+            (WallSound, 8.0),
+            (FoldTaper, -0.6),
+            (FoldStiffness, 68.0),
+            (Larynx, -5.5),
+            (IncisorJet, 18.0),
+            (FoldBulk, 138.0),
+            (JetLoad, 15.0),
+        ],
+        vibrato: 10.,
     },
 ];
 
@@ -231,7 +324,7 @@ impl Body {
             }
             voice.rehearse(stretch);
             voice.render(&mut vec![0f32; (seconds * RATE) as usize]);
-            stretch = learn(voice.take(), voice.control_seconds());
+            stretch = learn_stretch(voice.take(), voice.control_seconds());
         }
         if rehearsals > 0 {
             (voice, _) = self.sing(plan, controls, seed);
@@ -513,8 +606,56 @@ pub fn analytic_stretch(plan: &Plan, controls: &Controls, woman: bool, step: f64
     stretch
 }
 
+/// Renders multiple independent vocal parts in parallel using `std::thread::scope`
+/// and mixes them with equal-power stereo panning (`pan` in `[-1.0, 1.0]`).
+/// Each part gets a distinct deterministic seed (`seed + part_idx`) for natural ensemble shimmer.
+pub fn sing_choir(parts: &[(&Body, Vec<Note>, f32)], bpm: f64, seed: u32, rehearsals: usize) -> Vec<[f32; 2]> {
+    if parts.is_empty() {
+        return Vec::new();
+    }
+    let rendered: Vec<(Vec<f32>, f32)> = std::thread::scope(|s| {
+        let handles: Vec<_> = parts
+            .iter()
+            .enumerate()
+            .map(|(i, &(b, ref notes, pan))| {
+                let seed_i = seed.wrapping_add(i as u32 * 7919);
+                s.spawn(move || {
+                    let (audio, _, _, _) = b.perform_all(notes, bpm, b.controls(), seed_i, 60., rehearsals);
+                    (audio, pan.clamp(-1.0, 1.0))
+                })
+            })
+            .collect();
+        handles.into_iter().filter_map(|h| h.join().ok()).collect()
+    });
+    let max_len = rendered.iter().map(|(a, _)| a.len()).max().unwrap_or(0);
+    let scale = 1.0 / (rendered.len() as f32).sqrt().max(1.0);
+    let mut stereo = vec![[0.0_f32; 2]; max_len];
+    for (mono, pan) in rendered {
+        let peak = mono.iter().fold(0.0_f32, |m, x| if x.is_finite() { m.max(x.abs()) } else { m });
+        let norm = if peak > 1e-6 { 0.85 * scale / peak } else { 0.0 };
+        let theta = (pan + 1.0) * std::f32::consts::FRAC_PI_4;
+        let gl = theta.cos() * norm;
+        let gr = theta.sin() * norm;
+        for (dst, &src) in stereo.iter_mut().zip(&mono) {
+            if src.is_finite() {
+                dst[0] += src * gl;
+                dst[1] += src * gr;
+            }
+        }
+    }
+    let out_peak = stereo.iter().fold(0.0_f32, |m, s| m.max(s[0].abs()).max(s[1].abs()));
+    if out_peak > 0.95 {
+        let k = 0.95 / out_peak;
+        for s in &mut stereo {
+            s[0] *= k;
+            s[1] *= k;
+        }
+    }
+    stereo
+}
+
 /// The stretch for the next take: that of the last one, corrected where it was off.
-fn learn(take: &[Heard], step: f64) -> Vec<f64> {
+pub fn learn_stretch(take: &[Heard], step: f64) -> Vec<f64> {
     /// A change of stretch is heard this much later, s.
     const LATE: f64 = 0.05;
     /// Damped `d(trim) / d(ln f0)` step gain (`0.22` overshot alto by ~27% on settled
