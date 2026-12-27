@@ -18,13 +18,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+      - name: Runner CPU info
+        run: lscpu | grep -E "Model name|CPU\(s\):" || true
       - name: Test moan-vox
         run: cargo test --release -p moan-vox
       - name: Test chimera-biomechanics physics invariants
         run: cargo test --release -p chimera-biomechanics --lib
       - name: Test vox-body
         run: cargo test --release -p vox-body -- --nocapture
-      - name: Profile 4.0s synthesis (single-threaded)
+      - name: Benchmark 4.0s synthesis (single-threaded)
         run: cargo test --release -p vox-body --test sings synth_4s_realtime_factor -- --exact --nocapture
-      - name: Benchmark vox-sing CLI (4.0s audio)
-        run: cargo run --release -p vox-body -- body alto "M AA1 62 1; T UW1 66 1; - 69 1," /tmp/m7_bench.wav --bpm 60 --sounds /tmp/m7_bench.csv && head -n 10 /tmp/m7_bench.csv
+      - name: Benchmark vox-sing CLI (4.0s audio, r=0 default vs r=1)
+        run: |
+          cargo run --release -p vox-body -- body alto "M AA1 62 1; T UW1 66 1; - 69 1," /tmp/m7_r0.wav --bpm 60 --sounds /tmp/m7_r0.csv
+          cargo run --release -p vox-body -- body alto "M AA1 62 1; T UW1 66 1; - 69 1," /tmp/m7_r1.wav --bpm 60 --rehearse 1
+          head -n 10 /tmp/m7_r0.csv

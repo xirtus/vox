@@ -254,17 +254,7 @@ fn mid_and_open_vowels_hit_under_8_cents_at_r1() {
 
 #[test]
 fn synth_4s_realtime_factor() {
-    use chimera_biomechanics as bm;
-    use std::sync::atomic::Ordering::Relaxed;
     use std::time::Instant;
-    bm::PROF_CTRL_NS.store(0, Relaxed);
-    bm::PROF_FOLDS_NS.store(0, Relaxed);
-    bm::PROF_AIRWAY_NS.store(0, Relaxed);
-    bm::PROF_SPATIAL_NS.store(0, Relaxed);
-    bm::PROF_WAKE_NS.store(0, Relaxed);
-    bm::PROF_TONGUE_NS.store(0, Relaxed);
-    bm::PROF_DEFORM_NS.store(0, Relaxed);
-    bm::PROF_APPROACH_NS.store(0, Relaxed);
     let b = sing::body("alto").unwrap();
     let notes = score::parse("M AA1 62 1; T UW1 66 1; - 69 1,").unwrap();
     let t0 = Instant::now();
@@ -272,19 +262,7 @@ fn synth_4s_realtime_factor() {
     let elapsed = t0.elapsed().as_secs_f64();
     let audio_s = audio.len() as f64 / RATE;
     let rt = audio_s / elapsed.max(1e-9);
-    let ms = |a: &std::sync::atomic::AtomicU64| a.load(Relaxed) as f64 / 1e6;
     eprintln!("[RT] {audio_s:.2}s audio synthesized in {elapsed:.3}s ({rt:.2}x RT) csv_lines={}", csv.lines().count());
-    eprintln!(
-        "[PROF] ctrl={:.1}ms (approach={:.1}ms tongue={:.1}ms deform={:.1}ms) folds={:.1}ms airway={:.1}ms wake={:.1}ms spatial={:.1}ms",
-        ms(&bm::PROF_CTRL_NS),
-        ms(&bm::PROF_APPROACH_NS),
-        ms(&bm::PROF_TONGUE_NS),
-        ms(&bm::PROF_DEFORM_NS),
-        ms(&bm::PROF_FOLDS_NS),
-        ms(&bm::PROF_AIRWAY_NS),
-        ms(&bm::PROF_WAKE_NS),
-        ms(&bm::PROF_SPATIAL_NS),
-    );
     assert!(audio.iter().all(|x| x.is_finite()));
     assert!(audio_s >= 3.9);
 }
