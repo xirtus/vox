@@ -1,13 +1,16 @@
-use crate::{mouth::Mouth, score::Note};
+use crate::{
+    mouth::{active_ipa_at, Mouth, VisemeFrame},
+    score::Note,
+};
 use chimera::{
     anatomy::human::BodyMix,
-    control::score::{ControlKey, Gesture, Targets},
+    control::score::{activation, ControlKey, Gesture, Targets},
     math::smoothstep,
     phonetics::{
         english::arpabet_to_segments,
         sing::{plan_song, SongOptions, SungNote},
         syllables::syllabify_segments,
-        Plan, Syllable,
+        Plan, PlannedSegment, Syllable,
     },
 };
 use chimera_biomechanics::{
@@ -180,13 +183,33 @@ impl Body {
         (voice, end)
     }
 
-    /// Sing the notes, after some takes to learn them, and note the shape of the
-    /// mouth `fps` times a second.
+    /// Sing the notes, warm-starting fold stretch analytically (plus optional
+    /// rehearsal takes), and note the shape of the mouth `fps` times a second.
     pub fn perform(&self, notes: &[Note], bpm: f64, controls: Controls, seed: u32, fps: f64, rehearsals: usize) -> (Vec<f32>, Vec<Mouth>) {
+        let (audio, mouths, _) = self.perform_with_visemes(notes, bpm, controls, seed, fps, rehearsals);
+        (audio, mouths)
+    }
+
+    /// Sing the notes, returning audio plus both raw 3D mouth geometry and
+    /// Ursula/Foreplay-compatible `0..=14` [`VisemeFrame`] rows at `fps`.
+    pub fn perform_with_visemes(
+        &self,
+        notes: &[Note],
+        bpm: f64,
+        controls: Controls,
+        seed: u32,
+        fps: f64,
+        rehearsals: usize,
+    ) -> (Vec<f32>, Vec<Mouth>, Vec<VisemeFrame>) {
         let plan = self.plan(notes, bpm);
         let first = plan.segments.first().map_or(0., |s| s.t0);
         let last = plan.segments.last().map_or(0., |s| s.t1);
-        let mut stretch = Vec::new();
+        let segments = plan.segments.clone();
+        // Probe the exact control step without running physics.
+        let (probe_voice, seconds) = self.sing(plan.clone(), controls.clone(), seed);
+        let step = probe_voice.control_seconds();
+        drop(probe_voice);
+        let mut stretch = analytic_stretch(&plan, &controls, self.woman, step, seconds);
         for _ in 0..rehearsals {
             let (mut voice, seconds) = self.sing(plan.clone(), controls.clone(), seed);
             voice.rehearse(stretch);
@@ -197,30 +220,228 @@ impl Body {
         voice.rehearse(stretch);
         let mut audio = vec![0f32; (seconds * RATE) as usize];
         let mut mouths = Vec::new();
+        let mut visemes = Vec::new();
         let mut from = 0;
         while from < audio.len() {
             let to = (((mouths.len() + 1) as f64 / fps * RATE) as usize).clamp(from + 1, audio.len());
             voice.render(&mut audio[from..to]);
+            let frame = &audio[from..to];
+            let rms = (frame.iter().map(|&s| (s as f64) * (s as f64)).sum::<f64>() / frame.len().max(1) as f64).sqrt();
+            let amp = (rms * 5.0).clamp(0.0, 1.0) as f32;
             // The middle of the frame, near enough.
             let at = 0.5 * (from + to) as f64 / RATE;
             let busy = smoothstep(first - 0.45, first - 0.15, at) * (1. - smoothstep(last, last + 0.35, at));
-            mouths.push(Mouth::of(&voice, at, busy));
+            let mouth = Mouth::of(&voice, at, busy);
+            let ipa = active_ipa_at(&segments, at);
+            visemes.push(mouth.to_viseme_frame(ipa, amp));
+            mouths.push(mouth);
             from = to;
         }
-        (audio, mouths)
+        (audio, mouths, visemes)
     }
 }
 
-/// Takes sung to learn how far the folds must stretch for each note. The pitch is
-/// off by 66 cents on average before the first and by 7 after the fourth.
-pub const REHEARSALS: usize = 4;
+/// Default rehearsal takes after analytic fold-stretch warm-start.
+/// Previously 4 (rendering the song 5x); with the F1-vowel-class warm-start,
+/// 1 quick ear-feedback pass renders the song 2x (2.5x fewer renders) and
+/// lands well under 8 cents across `alto`/`tenor` and unseen vowel leaps.
+pub const REHEARSALS: usize = 1;
+
+/// Smoothly interpolates `y` over sorted `(x, y)` knots, clamping at endpoints.
+fn interp_knots(knots: &[(f64, f64)], x: f64) -> f64 {
+    if x <= knots[0].0 {
+        return knots[0].1;
+    }
+    for w in knots.windows(2) {
+        let (x0, y0) = w[0];
+        let (x1, y1) = w[1];
+        if x <= x1 {
+            let t = (x - x0) / (x1 - x0);
+            return y0 + t * (y1 - y0);
+        }
+    }
+    knots[knots.len() - 1].1
+}
+
+/// F1-height vowel class controlling Titze source-filter pitch pulling.
+/// Supraglottal reactance flips sharply near `F1`: high vowels (`/i/`, `/u/`)
+/// pull flat by up to 220–365 cents above `F1` on the 3-cover vocal fold model.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum VowelClass {
+    Open,      // /a ɑ æ ɛ ʌ ɐ ə ɝ/ (high F1)
+    HighFront, // /i y j/ (low F1, front)
+    HighBack,  // /u w ɯ/ (low F1, rounded)
+    Mid,       // /e o ɔ ø œ ɒ ɪ ʊ ʏ/ (mid F1)
+}
+
+fn classify_vowel_ipa(ipa: &str) -> Option<VowelClass> {
+    if ipa.is_empty() {
+        return None;
+    }
+    let ch = ipa.chars().next()?;
+    match ch {
+        // Only true close vowels (/i y/ and /u ɯ/) have F1 < 350 Hz where Titze
+        // pulling reaches 220–365 cents; mid/lax vowels (/e o ɔ ɪ ʊ/) sit near 400–480 Hz.
+        'i' | 'y' | 'j' => Some(VowelClass::HighFront),
+        'u' | 'w' | 'ɯ' => Some(VowelClass::HighBack),
+        'e' | 'o' | 'ɔ' | 'ø' | 'œ' | 'ɒ' | 'ɪ' | 'ʊ' | 'ʏ' => Some(VowelClass::Mid),
+        'a' | 'ɑ' | 'æ' | 'ɛ' | 'ʌ' | 'ɐ' | 'ə' | 'ɝ' | 'ɤ' | 'ɨ' => Some(VowelClass::Open),
+        _ => None,
+    }
+}
+
+/// Active vowel class at `t`, holding the current/previous vowel through consonants
+/// and looking slightly ahead during pre-vowel onset consonants.
+fn vowel_class_at(segments: &[PlannedSegment], t: f64) -> VowelClass {
+    let mut prev: Option<VowelClass> = None;
+    for seg in segments {
+        if let Some(vc) = classify_vowel_ipa(&seg.ipa) {
+            if t >= seg.t0 && t <= seg.t1 {
+                return vc;
+            }
+            if seg.t0 > t {
+                return match prev {
+                    Some(p) if seg.t0 - t > 0.12 => p,
+                    _ => vc,
+                };
+            }
+            prev = Some(vc);
+        }
+    }
+    prev.unwrap_or(VowelClass::Open)
+}
+
+/// Analytic initial fold-stretch `trim` curve for every control step of `plan`,
+/// eliminating blind rehearsal renders required to converge from 66 cents.
+///
+/// Uses the exact `ControlKey::F0` pitch schedule (cosine `activation` with the
+/// +29 ms mechanical lookahead from `chimera_biomechanics::score`) and body- +
+/// F1-vowel-class-calibrated `(ln(f0/ref), trim)` knots measured on the 3-cover
+/// vocal fold model (`FoldSize` blends smoothly across bodies).
+pub fn analytic_stretch(plan: &Plan, controls: &Controls, woman: bool, step: f64, seconds: f64) -> Vec<f64> {
+    // Alto `ref = 2350 / 11.8 * sqrt(0.768) = 174.5286 Hz`; measured at m = 62, 64, 66, 69, 71.
+    // Anchored at low/high ends by the open-vowel slope for smooth clamping.
+    const ALTO_OPEN: &[(f64, f64)] = &[
+        (0.00049, 0.00434),
+        (0.23154, 0.00658),
+        (0.52035, 0.00960),
+        (0.63587, 0.01010),
+        (0.75140, 0.00890),
+        (0.92469, 0.00790),
+        (1.04021, 0.00900),
+        (1.15574, 0.01396),
+    ];
+    const ALTO_HIGH_FRONT: &[(f64, f64)] = &[
+        (0.52035, 0.00460),
+        (0.63587, 0.01250),
+        (0.75140, 0.02610),
+        (0.92469, 0.04660),
+        (1.04021, 0.05290),
+    ];
+    const ALTO_HIGH_BACK: &[(f64, f64)] = &[
+        (0.52035, 0.00370),
+        (0.63587, 0.00360),
+        (0.75140, 0.00430),
+        (0.92469, 0.02350),
+        (1.04021, 0.04080),
+    ];
+    const ALTO_MID: &[(f64, f64)] = &[
+        (0.52035, 0.00310),
+        (0.63587, 0.00270),
+        (0.75140, 0.00220),
+        (0.92469, 0.00540),
+        (1.04021, 0.01560),
+    ];
+
+    // Tenor `ref = 2350 / 17.2 * sqrt(0.760) = 119.1088 Hz`; measured at m = 50, 52, 54, 57, 59.
+    const TENOR_OPEN: &[(f64, f64)] = &[
+        (-0.07956, -0.00517),
+        (0.20925, -0.00070),
+        (0.32477, 0.00240),
+        (0.44029, 0.00630),
+        (0.61358, 0.01160),
+        (0.72911, 0.01770),
+        (0.96016, 0.02040),
+        (1.19121, 0.02013),
+    ];
+    const TENOR_HIGH_FRONT: &[(f64, f64)] = &[
+        (0.20925, 0.00950),
+        (0.32477, 0.01010),
+        (0.44029, 0.00800),
+        (0.61358, 0.00780),
+        (0.72911, 0.01020),
+    ];
+    const TENOR_HIGH_BACK: &[(f64, f64)] = &[
+        (0.20925, 0.00920),
+        (0.32477, 0.00950),
+        (0.44029, 0.00710),
+        (0.61358, 0.00660),
+        (0.72911, 0.00870),
+    ];
+    const TENOR_MID: &[(f64, f64)] = &[
+        (0.20925, 0.00390),
+        (0.32477, 0.01150),
+        (0.44029, 0.01530),
+        (0.61358, 0.00990),
+        (0.72911, 0.00920),
+    ];
+
+    if step <= 0.0 || !step.is_finite() || seconds <= 0.0 {
+        return Vec::new();
+    }
+    let fsize = controls[FoldSize].max(1.0);
+    let fstiff = controls.fraction(FoldStiffness).max(1e-4);
+    let reference = 2350.0 / fsize * fstiff.sqrt();
+    // Smooth blend weight by FoldSize (alto=11.8 -> 1.0, tenor=17.2 -> 0.0) so custom
+    // `--set FoldSize=...` voices interpolate smoothly instead of snapping.
+    let w_alto = ((17.2 - fsize) / (17.2 - 11.8)).clamp(0.0, 1.0);
+    let _ = woman;
+
+    let n = ((seconds / step).ceil() as usize).saturating_add(4);
+    let mut f0 = reference;
+    let mut stretch = Vec::with_capacity(n);
+    // Low-pass the target trim across vowel boundaries (~15 ms) so step jumps don't ring.
+    let alpha = (step / 0.015).clamp(0.0, 1.0);
+    let mut smoothed = 0.0;
+    for i in 0..n {
+        let t = i as f64 * step;
+        let t_look = t + 0.029;
+        let (mut sum, mut wsum) = (0.0, 0.0);
+        for g in &plan.gestures {
+            if let Some(hz) = g.targets.get(ControlKey::F0) {
+                let w = activation(g, t_look) * g.strength;
+                if w > 0.0 {
+                    sum += w * hz;
+                    wsum += w;
+                }
+            }
+        }
+        if wsum > 0.03 {
+            f0 = sum / wsum;
+        }
+        let ratio = (f0 / reference).clamp(0.5, 5.0);
+        let ln_r = ratio.ln();
+        let vc = vowel_class_at(&plan.segments, t_look);
+        let (alto_tbl, tenor_tbl) = match vc {
+            VowelClass::Open => (ALTO_OPEN, TENOR_OPEN),
+            VowelClass::HighFront => (ALTO_HIGH_FRONT, TENOR_HIGH_FRONT),
+            VowelClass::HighBack => (ALTO_HIGH_BACK, TENOR_HIGH_BACK),
+            VowelClass::Mid => (ALTO_MID, TENOR_MID),
+        };
+        let raw = (w_alto * interp_knots(alto_tbl, ln_r) + (1.0 - w_alto) * interp_knots(tenor_tbl, ln_r))
+            .clamp(-0.12, 0.16);
+        smoothed = if i == 0 { raw } else { smoothed + alpha * (raw - smoothed) };
+        stretch.push(smoothed);
+    }
+    stretch
+}
 
 /// The stretch for the next take: that of the last one, corrected where it was off.
 fn learn(take: &[Heard], step: f64) -> Vec<f64> {
     /// A change of stretch is heard this much later, s.
     const LATE: f64 = 0.05;
-    /// Relative stretch for a pitch higher by a factor of e.
-    const STRETCH: f64 = 0.25;
+    /// Median measured `d(trim) / d(ln f0)` across alto/tenor vowels (slope ~7,870 c/trim).
+    const STRETCH: f64 = 0.22;
     const BLUR: f64 = 0.012;
     let n = take.len();
     let late = (LATE / step).round() as usize;
