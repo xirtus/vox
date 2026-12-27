@@ -89,6 +89,28 @@ cp target/wasm32-unknown-unknown/release/moan_vox.wasm docs/moan_vox.wasm
 
 ---
 
+## A voice with a body (`vox-sing`)
+
+Beside the light tube engine, Vox can sing with a simulated body: lungs push air through vibrating vocal folds into a 3D throat, tongue, jaw and lips measured from MRI scans. It lives in its own crate, `crates/body`, so the light engine keeps its empty dependency list and small WebAssembly file.
+
+```bash
+# "Amazing grace", as a woman. A note is: sounds, MIDI pitch, beats. "-" holds the vowel.
+cargo run --release -p vox-body -- body alto \
+  "AH0 62 1; M EY1 67 2; Z IH0 NG 71 .5; - 67 .5; - 71 2; G R EY1 S 69 1," grace.wav --bpm 84
+
+# The same notes from the tube engine, to compare
+cargo run --release -p vox-body -- tube 1 "..." grace-tube.wav --bpm 84
+
+# Also write how the lips and tongue moved, 60 times a second, for a face to follow
+cargo run --release -p vox-body -- body tenor "..." song.wav --mouth mouth.csv
+```
+
+Two voices so far: `alto` and `tenor`. A `,` after a note takes a breath, out of the end of that note. The singer first rehearses the song four times to learn how far to stretch the folds for each note, so a song takes about three times its own length on one x86 cloud core. `--rehearse 0` skips that: faster, but the pitch swings past each new note.
+
+The physics is [Glassvoice](https://github.com/nicholaslocascio/glassvoice) by Nicholas LoCascio, on top of Chimera by Jameson Hodge, with throats from the Dresden Vocal Tract Dataset (Birkholz et al. 2020). Credits, licenses and our changes: [`crates/glassvoice`](crates/glassvoice/README.md).
+
+---
+
 ## VRIL Vocal Studio UI (`docs/index.html`)
 
 Open `docs/index.html` in any modern browser (zero build step, zero external assets) for the **MOAN-VOX // PHYSICAL VOCAL SYNTHESIS** workstation:
@@ -111,4 +133,4 @@ Moan-Vox is designed for objective acoustic benchmarking against **Synthesizer V
 
 ## License
 
-Dual-licensed under `MIT OR Apache-2.0`.
+Dual-licensed under `MIT OR Apache-2.0`. The code in `crates/glassvoice` is MIT, by its own authors.

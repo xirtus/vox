@@ -1,0 +1,15 @@
+[package]
+name = "vox-body"
+version = "0.1.0"
+edition = "2021"
+description = "Vox singing with a simulated body: lungs, vocal folds, and a 3D throat, tongue, jaw and lips"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "vox-sing"
+path = "src/main.rs"
+
+[dependencies]
+moan-vox = { path = "../.." }
+chimera = { path = "../glassvoice/chimera" }
+chimera-biomechanics = { path = "../glassvoice/biomechanics" }

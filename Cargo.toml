@@ -1,3 +1,8 @@
+[workspace]
+members = [".", "crates/body", "crates/glassvoice/chimera", "crates/glassvoice/biomechanics"]
+default-members = ["."]
+resolver = "2"
+
 [package]
 name = "moan-vox"
 version = "0.1.0"
