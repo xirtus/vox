@@ -76,41 +76,43 @@ fn plate(a: f64, b: f64, throat: f64) -> (f64, f64) {
     if throat == 0. {
         return (0.5, 0.5);
     }
-    // 4-lane Gauss-Legendre quadrature lets LLVM emit packed vector div/fma without unsafe.
-    const X: [f64; 4] = [
+    // 4-lane Gauss-Legendre quadrature in f32 executes all 4 divisions in one SSE2 divps.
+    const X: [f32; 4] = [
         0.06943184420297371,
         0.33000947820757187,
         0.6699905217924281,
         0.9305681557970262,
     ];
-    const W: [f64; 4] = [
+    const W: [f32; 4] = [
         0.1739274225687269,
         0.3260725774312731,
         0.3260725774312731,
         0.1739274225687269,
     ];
-    let diff = b - a;
+    let af = a as f32;
+    let tf = throat as f32;
+    let diff = (b - a) as f32;
     let p = [
         {
-            let r = throat / (a + X[0] * diff);
+            let r = tf / (af + X[0] * diff);
             W[0] * (1. - r * r)
         },
         {
-            let r = throat / (a + X[1] * diff);
+            let r = tf / (af + X[1] * diff);
             W[1] * (1. - r * r)
         },
         {
-            let r = throat / (a + X[2] * diff);
+            let r = tf / (af + X[2] * diff);
             W[2] * (1. - r * r)
         },
         {
-            let r = throat / (a + X[3] * diff);
+            let r = tf / (af + X[3] * diff);
             W[3] * (1. - r * r)
         },
     ];
     let total = (p[0] + p[1]) + (p[2] + p[3]);
     let end = (X[0] * p[0] + X[1] * p[1]) + (X[2] * p[2] + X[3] * p[3]);
-    (total - end, end)
+    ((total - end) as f64, end as f64)
 }
 #[inline]
 fn aerodynamic(
@@ -414,7 +416,9 @@ impl Folds {
                     }
                     self.strips[i][side].v[id] += dt * force[k] * factor * inv_mass[k];
                 }
-                previous_v[side] = edge.v;
+                if loss > 0. {
+                    previous_v[side] = edge.v;
+                }
             }
             if let Some(w) = weights {
                 // Staggered velocity used in the coming displacement step.

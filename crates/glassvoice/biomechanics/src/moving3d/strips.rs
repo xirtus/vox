@@ -220,16 +220,11 @@ impl Strips {
         let w0 = sqrt(r);
         let w = w0 + a * (shape.span[j].clamp(0.45, 1.8) - w0);
         let w2 = w * w;
+        let mut mass_acc = [0f32; PACKED];
+        let mut flux_acc = [0f32; PACKED];
+        let mut any = false;
         for (p, local) in patches.iter_mut().zip(ratio) {
-            // F diagonal in the local tangent frame, entries l, d, w.
-            // J=l*d*w=l*local. Kinetic metric is F^t F / J.
-            // Only add the difference from the existing uniform metric.
             let dm = l * (local - r);
-            // Parallel strips in a short section see the same axial
-            // pressure drop. Their mobilities add before inversion.
-            // The resulting inertia l/r is already in the section term.
-            // Using l/local here forces finite flux through a closing
-            // side and gives the whole section excessive inertia.
             let dd = (local / w2 - 1.) / l;
             let dw = (w2 / local - 1.) / l;
             let change = -BULK * (dm - p.difference) / count as f64;
@@ -237,17 +232,27 @@ impl Strips {
             if dm == 0. && dd == 0. && dw == 0. && change == 0. {
                 continue;
             }
+            any = true;
+            let dm_f = dm as f32;
+            let dd_f = dd as f32;
+            let dw_f = dw as f32;
+            for i in 0..N {
+                sweep[i] += p.mass[i * (i + 1) / 2] as f64 * change;
+            }
+            // Accumulate all 130 patches in contiguous f32 arrays for clean SSE2 auto-vec.
+            for h in 0..PACKED {
+                mass_acc[h] += p.mass[h] * dm_f;
+                flux_acc[h] += p.depth[h] * dd_f + p.side[h] * dw_f;
+            }
+        }
+        if any {
             for i in 0..N {
                 let at = i * (i + 1) / 2;
-                sweep[i] += p.mass[at] as f64 * change;
-                let mrow = &p.mass[at..=at + i];
-                let drow = &p.depth[at..=at + i];
-                let srow = &p.side[at..=at + i];
                 let mass_row = &mut mass[i][..=i];
                 let flux_row = &mut flux[i][..=i];
                 for k in 0..=i {
-                    mass_row[k] += mrow[k] as f64 * dm;
-                    flux_row[k] += drow[k] as f64 * dd + srow[k] as f64 * dw;
+                    mass_row[k] += mass_acc[at + k] as f64;
+                    flux_row[k] += flux_acc[at + k] as f64;
                 }
             }
         }

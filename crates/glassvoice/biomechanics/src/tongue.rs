@@ -113,41 +113,15 @@ impl Anatomy {
     }
 }
 
-#[derive(Clone)]
-struct Tet {
-    n: [usize; 4],
-    g: [V; 3], // shape gradients at n1..3. g0 is minus their sum.
+/// Compact 48-byte `f32` tetrahedron view (384 * 48 B = 18.4 KiB, fits in L1 cache).
+#[derive(Clone, Copy)]
+struct TetF32 {
+    n: [u16; 4],
     gf: [[f32; 3]; 3],
-    volume: f64,
-    vol_f: f32,
-    layer: usize,
-    axis: V,
+    vol: f32,
 }
-impl Tet {
-    fn new(n: [usize; 4], r: &[V], layer: usize) -> Self {
-        let [a, b, c, d] = n.map(|i| r[i]);
-        let (x, y, z) = (b - a, c - a, d - a);
-        let det = x.dot(y.cross(z));
-        assert!(det > 1.0e-11);
-        let g = [y.cross(z), z.cross(x), x.cross(y)].map(|v| v * (1. / det));
-        let gf = g.map(|v| [v.0 as f32, v.1 as f32, v.2 as f32]);
-        let volume = det.abs() / 6.;
-        // Follow the curved superior and inferior muscle paths.
-        let i = n[0] / (NY * NZ);
-        let j = layer * (NY - 1);
-        let axis = (r[id(i + 1, j, 2)] - r[id(i, j, 2)]).unit();
-        Self {
-            n,
-            g,
-            gf,
-            volume,
-            vol_f: volume as f32,
-            layer,
-            axis,
-        }
-    }
-    /// Branch-free passive neo-Hookean + viscous tetrahedron step in `f32` (well-scaled
-    /// around O(1) deformation gradients and ~1e-3 N forces; ~0.0001 mm resolution).
+
+impl TetF32 {
     #[inline(always)]
     fn accumulate_passive(
         &self,
@@ -155,7 +129,7 @@ impl Tet {
         v: &[[f32; 3]; COUNT],
         f: &mut [[f32; 3]; COUNT],
     ) -> f32 {
-        let [a, b, c, d] = self.n;
+        let [a, b, c, d] = [self.n[0] as usize, self.n[1] as usize, self.n[2] as usize, self.n[3] as usize];
         let [gb, gc, gd] = self.gf;
         let xa = x[a];
         let u = [x[b][0] - xa[0], x[b][1] - xa[1], x[b][2] - xa[2]];
@@ -198,7 +172,7 @@ impl Tet {
         let p = [e[0] * MU + cof[0] * s + ve[0] * VISC, e[1] * MU + cof[1] * s + ve[1] * VISC, e[2] * MU + cof[2] * s + ve[2] * VISC];
         let q = [h[0] * MU + te[0] * s + vh[0] * VISC, h[1] * MU + te[1] * s + vh[1] * VISC, h[2] * MU + te[2] * s + vh[2] * VISC];
         let r = [t[0] * MU + eh[0] * s + vt[0] * VISC, t[1] * MU + eh[1] * s + vt[1] * VISC, t[2] * MU + eh[2] * s + vt[2] * VISC];
-        let vol = self.vol_f;
+        let vol = self.vol;
         let force3 = |g: [f32; 3]| {
             [
                 (p[0] * g[0] + q[0] * g[1] + r[0] * g[2]) * vol,
@@ -222,6 +196,43 @@ impl Tet {
         f[d][1] -= fd[1];
         f[d][2] -= fd[2];
         j
+    }
+}
+
+#[derive(Clone)]
+struct Tet {
+    n: [usize; 4],
+    g: [V; 3], // shape gradients at n1..3. g0 is minus their sum.
+    volume: f64,
+    layer: usize,
+    axis: V,
+}
+impl Tet {
+    fn new(n: [usize; 4], r: &[V], layer: usize) -> Self {
+        let [a, b, c, d] = n.map(|i| r[i]);
+        let (x, y, z) = (b - a, c - a, d - a);
+        let det = x.dot(y.cross(z));
+        assert!(det > 1.0e-11);
+        let g = [y.cross(z), z.cross(x), x.cross(y)].map(|v| v * (1. / det));
+        let volume = det.abs() / 6.;
+        // Follow the curved superior and inferior muscle paths.
+        let i = n[0] / (NY * NZ);
+        let j = layer * (NY - 1);
+        let axis = (r[id(i + 1, j, 2)] - r[id(i, j, 2)]).unit();
+        Self {
+            n,
+            g,
+            volume,
+            layer,
+            axis,
+        }
+    }
+    fn compact(&self) -> TetF32 {
+        TetF32 {
+            n: self.n.map(|i| i as u16),
+            gf: self.g.map(|v| [v.0 as f32, v.1 as f32, v.2 as f32]),
+            vol: self.volume as f32,
+        }
     }
     /// P = μ(F − cof F) + κ (J − 1) cof F + active stress.
     /// The cofactor form remains finite at compression. Damping uses the rate
@@ -288,6 +299,9 @@ pub struct Tongue {
     v: [V; COUNT],
     mass: [f64; COUNT],
     tets: Vec<Tet>,
+    tets_f32: Vec<TetF32>,
+    drag_dt_cache: f64,
+    drag_cache: f64,
     pub volume_ratio: f64,
     pub min_j: f64,
     pub contact_mm: f64,
@@ -368,6 +382,7 @@ impl Tongue {
                 }
             }
         }
+        let tets_f32: Vec<TetF32> = tets.iter().map(Tet::compact).collect();
         let rest_ml = tets.iter().map(|t| t.volume).sum::<f64>() * 1e6;
         Self {
             stop: base::Stop::default(),
@@ -377,6 +392,9 @@ impl Tongue {
             v: [ZERO; COUNT],
             mass,
             tets,
+            tets_f32,
+            drag_dt_cache: -1.,
+            drag_cache: 1.,
             volume_ratio: 1.,
             min_j: 1.,
             rest_ml,
@@ -412,8 +430,9 @@ impl Tongue {
     fn rebuild(&mut self) {
         self.mass.fill(0.);
         self.rest_ml = 0.;
-        for t in &mut self.tets {
+        for (t, tf) in self.tets.iter_mut().zip(&mut self.tets_f32) {
             *t = Tet::new(t.n, &self.rest, t.layer);
+            *tf = t.compact();
             self.rest_ml += t.volume * 1e6;
             for n in t.n {
                 self.mass[n] += t.volume * 260.;
@@ -451,9 +470,9 @@ impl Tongue {
             }
             let mut min_jf = 1.0f32;
             let mut vol_f = 0.0f32;
-            for tet in &self.tets {
+            for tet in &self.tets_f32 {
                 let j = tet.accumulate_passive(&xf, &vf, &mut ff);
-                vol_f += j * tet.vol_f;
+                vol_f += j * tet.vol;
                 if j < min_jf {
                     min_jf = j;
                 }
@@ -576,7 +595,11 @@ impl Tongue {
                 self.reaction[1] -= floor_support * root;
             }
         }
-        let drag = exp(-dt * 69.);
+        if dt != self.drag_dt_cache {
+            self.drag_dt_cache = dt;
+            self.drag_cache = exp(-dt * 69.);
+        }
+        let drag = self.drag_cache;
         for (n, &force) in f.iter().enumerate() {
             self.v[n] = ((self.v[n] + force * (dt / self.mass[n])) * drag).limited(1.15);
             self.x[n] += self.v[n] * dt;
