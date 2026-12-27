@@ -87,3 +87,83 @@ fn a_breath_fills_the_lungs_between_two_lines() {
     let two_breaths = left("L AA1 55 2; L AA1 57 3,; L AA1 55 2");
     assert!(two_breaths > one_breath + 0.4, "{one_breath:.2} l and {two_breaths:.2} l left");
 }
+
+#[test]
+fn analytic_warmstart_hits_8_cents_and_emits_visemes() {
+    use std::time::Instant;
+    assert!(sing::REHEARSALS <= 1, "expected REHEARSALS <= 1, got {}", sing::REHEARSALS);
+    for (name, base) in [("alto", 62.), ("tenor", 50.)] {
+        let b = sing::body(name).unwrap();
+        // Zero-rehearsal check on the standard triad phrase.
+        let triad = format!("M AA1 {base} 1; T UW1 {} 1; - {} 1,", base + 4., base + 7.);
+        let triad_notes = score::parse(&triad).unwrap();
+        let t0 = Instant::now();
+        let (audio0, _, _) = b.perform_with_visemes(&triad_notes, 60., b.controls(), 1, 60., 0);
+        let r0_s = t0.elapsed().as_secs_f64();
+        let triad_errs: Vec<f64> = [(0., base), (1., base + 4.), (2., base + 7.)]
+            .into_iter()
+            .map(|(beat, midi)| {
+                let want = 440. * f64::powf(2., (midi - 69.) / 12.);
+                let at = |s: f64| ((LEAD_IN + beat + s) * RATE) as usize;
+                let cents: Vec<f64> = (0..9)
+                    .map(|i| 0.45 + 0.02 * f64::from(i))
+                    .map(|s| 1200. * (pitch(&audio0[at(s)..at(s + 0.05)], want) / want).log2())
+                    .collect();
+                (cents.iter().sum::<f64>() / cents.len() as f64).abs()
+            })
+            .collect();
+        let r0_mean = triad_errs.iter().sum::<f64>() / triad_errs.len() as f64;
+        eprintln!("[V2] {name} triad REHEARSALS=0 elapsed={r0_s:.2}s mean|cents|={r0_mean:.2} per_note={triad_errs:?}");
+        assert!(r0_mean <= 8.0, "{name} triad (r=0): mean |cents| = {r0_mean:.2} > 8.0 ({triad_errs:?})");
+
+        // Mixed-vowel wide-leap phrase with breath between lines at default sing::REHEARSALS.
+        let melody = format!(
+            "M AA1 {base} 1; T UW1 {} 1; - {} 2,; L IY1 {} 1; S OW1 {} 1",
+            base + 4.,
+            base + 7.,
+            base + 2.,
+            base + 9.
+        );
+        let expected = [(0., base), (1., base + 4.), (2., base + 7.), (4., base + 2.), (5., base + 9.)];
+        let notes = score::parse(&melody).unwrap();
+        let t1 = Instant::now();
+        let (audio, _mouths, visemes) = b.perform_with_visemes(&notes, 60., b.controls(), 1, 60., sing::REHEARSALS);
+        let elapsed_s = t1.elapsed().as_secs_f64();
+        let mut errs = Vec::new();
+        for (beat, midi) in expected {
+            let want = 440. * f64::powf(2., (midi - 69.) / 12.);
+            let at = |s: f64| ((LEAD_IN + beat + s) * RATE) as usize;
+            let cents: Vec<f64> = (0..9)
+                .map(|i| 0.45 + 0.02 * f64::from(i))
+                .map(|s| 1200. * (pitch(&audio[at(s)..at(s + 0.05)], want) / want).log2())
+                .collect();
+            errs.push((cents.iter().sum::<f64>() / cents.len() as f64).abs());
+        }
+        let mean_abs = errs.iter().sum::<f64>() / errs.len() as f64;
+        eprintln!("[V2] {name} mixed REHEARSALS={} elapsed={elapsed_s:.2}s mean|cents|={mean_abs:.2} per_note={errs:?}", sing::REHEARSALS);
+        assert!(mean_abs <= 8.0, "{name} mixed: mean |cents| = {mean_abs:.2} > 8.0 ({errs:?})");
+
+        // Verify 0..=14 viseme timeline spans rest -> PP (m) -> AA -> DD (t) -> OU (u) -> EE -> SS -> OH -> rest.
+        assert!(!visemes.is_empty());
+        assert!(visemes.iter().all(|v| v.phoneme_id <= 14));
+        assert!(visemes.iter().any(|v| v.phoneme_id == 1));  // PP (m)
+        assert!(visemes.iter().any(|v| v.phoneme_id == 10)); // AA
+        assert!(visemes.iter().any(|v| v.phoneme_id == 14)); // OU (u)
+        assert!(visemes.iter().any(|v| v.phoneme_id == 11)); // EE (iy)
+        assert!(visemes.iter().any(|v| v.phoneme_id == 7));  // SS (s)
+        assert_eq!(visemes.last().unwrap().phoneme_id, 0);   // Sil at end
+    }
+}
+
+#[test]
+fn analytic_stretch_handles_degenerate_and_custom_fold_size() {
+    let b = sing::body("alto").unwrap();
+    let notes = score::parse("M AA1 64 1").unwrap();
+    let plan = b.plan(&notes, 90.);
+    assert!(sing::analytic_stretch(&plan, &b.controls(), true, 0.0, 2.0).is_empty());
+    assert!(sing::analytic_stretch(&plan, &b.controls(), true, 0.002, 0.0).is_empty());
+    let mut mid = b.controls();
+    mid.set_index(sing::setting("FoldSize").unwrap(), 14.5);
+    let s = sing::analytic_stretch(&plan, &mid, true, 0.002, 2.0);
+    assert!(!s.is_empty() && s.iter().all(|v| v.is_finite() && *v >= -0.12 && *v <= 0.16));
+}

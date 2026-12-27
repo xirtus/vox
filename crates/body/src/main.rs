@@ -2,7 +2,7 @@
 use moan_vox::{pronounce::arpabet_token_to_phonemes, PhonemeEvent, PmsInstrument, VocalSynth, VocalVoiceKind};
 use std::{path::Path, process::ExitCode, time::Instant};
 use vox_body::{
-    mouth::Mouth,
+    mouth::{Mouth, VisemeFrame},
     score::{self, is_vowel, Note},
     sing::{self, LEAD_IN, RATE},
 };
@@ -10,11 +10,12 @@ use vox_body::{
 const USAGE: &str = "vox-sing: sing a melody with a simulated body
 
   vox-sing voices
-  vox-sing body <voice> <score.txt | \"notes\"> <out.wav> [--bpm N] [--seed N] [--set Name=value]... [--vibrato cents] [--rehearse takes] [--mouth out.csv]
+  vox-sing body <voice> <score.txt | \"notes\"> <out.wav> [--bpm N] [--seed N] [--set Name=value]... [--vibrato cents] [--rehearse takes] [--mouth out.csv] [--visemes out.csv]
   vox-sing tube <voice> <score.txt | \"notes\"> <out.wav> [--bpm N]
 
 `body` is the simulated body; `tube` is Vox's lighter engine, for comparison.
-`--mouth` also writes how the lips and tongue moved, 60 times a second, for a face to follow.
+`--mouth` writes how the lips and tongue moved, 60 times a second, for a face to follow.
+`--visemes` writes Ursula/Foreplay-compatible 0..=14 viseme rows, 60 times a second.
 A note is `PHONES midi beats`, and notes are separated by `;`:
   \"AH0 62 1; M EY1 67 2; Z IH0 71 .5; - 67 .5\"";
 
@@ -49,8 +50,8 @@ fn run(args: &[String]) -> Result<(), String> {
         notes.to_string()
     };
     let notes = score::parse(&text)?;
-    let (mut bpm, mut seed, mut set, mut mouth_file, mut vibrato, mut rehearsals) =
-        (90.0, 1, Vec::new(), None, None, sing::REHEARSALS);
+    let (mut bpm, mut seed, mut set, mut mouth_file, mut visemes_file, mut vibrato, mut rehearsals) =
+        (90.0, 1, Vec::new(), None, None, None, sing::REHEARSALS);
     for pair in rest.chunks(2) {
         let [flag, value] = pair else { return Err(format!("{} needs a value", pair[0])) };
         let number = |v: &str| v.parse::<f64>().map_err(|_| format!("{flag}: {v} is not a number"));
@@ -60,6 +61,7 @@ fn run(args: &[String]) -> Result<(), String> {
             "--rehearse" => rehearsals = number(value)?.clamp(0., 20.) as usize,
             "--vibrato" => vibrato = Some(number(value)?.clamp(0., 100.)),
             "--mouth" => mouth_file = Some(*value),
+            "--visemes" => visemes_file = Some(*value),
             "--set" => {
                 let (name, x) = value.split_once('=').ok_or("--set needs Name=value")?;
                 set.push((sing::setting(name).ok_or(format!("unknown setting {name}"))?, number(x)?));
@@ -76,9 +78,13 @@ fn run(args: &[String]) -> Result<(), String> {
             for (i, x) in set {
                 c.set_index(i, x);
             }
-            let (audio, mouths) = b.perform(&notes, bpm, c, seed, 60., rehearsals);
+            let (audio, mouths, visemes) = b.perform_with_visemes(&notes, bpm, c, seed, 60., rehearsals);
             if let Some(file) = mouth_file {
                 let rows = std::iter::once(Mouth::COLUMNS.to_string()).chain(mouths.iter().map(Mouth::row));
+                std::fs::write(file, rows.collect::<Vec<_>>().join("\n") + "\n").map_err(|e| format!("{file}: {e}"))?;
+            }
+            if let Some(file) = visemes_file {
+                let rows = std::iter::once(VisemeFrame::COLUMNS.to_string()).chain(visemes.iter().map(VisemeFrame::row));
                 std::fs::write(file, rows.collect::<Vec<_>>().join("\n") + "\n").map_err(|e| format!("{file}: {e}"))?;
             }
             audio
