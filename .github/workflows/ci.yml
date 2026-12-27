@@ -20,6 +20,8 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Test moan-vox
         run: cargo test --release -p moan-vox
+      - name: Test chimera-biomechanics physics invariants
+        run: cargo test --release -p chimera-biomechanics --lib
       - name: Test vox-body
         run: cargo test --release -p vox-body -- --nocapture
       - name: Profile 4.0s synthesis (single-threaded)

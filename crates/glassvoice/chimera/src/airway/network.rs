@@ -221,9 +221,11 @@ pub struct NoiseSource {
 pub struct BlockGeometry {
     still: Vec<bool>,
     moving_nodes: Vec<usize>,
+    vol_active: Vec<usize>,
     still_linear: Vec<StillLinear>,
     still_nl: Vec<StillNl>,
     dyn_series: Vec<usize>,
+    dyn_series_cache: Vec<DynSeriesCache>,
     dyn_ports: Vec<usize>,
     still_walls: Vec<StillWall>,
     dyn_walls: Vec<usize>,
@@ -235,6 +237,24 @@ pub struct BlockGeometry {
     has_any_vol_state: bool,
     has_wall_rad: bool,
     warm: bool,
+    geo_tick: usize,
+    block_remaining: usize,
+    dyn_raw_vol: Vec<f64>,
+}
+
+#[derive(Clone, Copy, Debug, Default)]
+struct DynSeriesCache {
+    j: usize,
+    a: usize,
+    b: usize,
+    l: f64,
+    l_inv_t: f64,
+    bq: f64,
+    bq_sq: f64,
+    inv_bq: f64,
+    four_kf: f64,
+    four_kb: f64,
+    closed: bool,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -294,9 +314,11 @@ impl BlockGeometry {
         Self {
             still: vec![false; net.n_nodes],
             moving_nodes: Vec::with_capacity(net.n_nodes),
+            vol_active: Vec::with_capacity(net.n_nodes),
             still_linear: Vec::with_capacity(net.n_branches),
             still_nl: Vec::with_capacity(net.n_branches),
             dyn_series: Vec::with_capacity(net.n_branches),
+            dyn_series_cache: Vec::with_capacity(net.n_branches),
             dyn_ports: Vec::with_capacity(8),
             still_walls: Vec::with_capacity(net.n_nodes),
             dyn_walls: Vec::with_capacity(net.n_nodes),
@@ -308,6 +330,9 @@ impl BlockGeometry {
             has_any_vol_state: false,
             has_wall_rad: false,
             warm: false,
+            geo_tick: 0,
+            block_remaining: 0,
+            dyn_raw_vol: vec![0.0; net.n_nodes],
         }
     }
 
@@ -326,12 +351,20 @@ impl BlockGeometry {
                 net.mom[br.j] = br.l * net.u[br.j];
                 net.l_prev[br.j] = br.l;
             }
+            for br in &self.dyn_series_cache {
+                if !br.closed {
+                    net.mom[br.j] = br.l * net.u[br.j];
+                    net.l_prev[br.j] = br.l;
+                }
+            }
         }
         net.begin_block(samples);
         self.moving_nodes.clear();
+        self.vol_active.clear();
         self.still_linear.clear();
         self.still_nl.clear();
         self.dyn_series.clear();
+        self.dyn_series_cache.clear();
         self.dyn_ports.clear();
         self.still_walls.clear();
         self.dyn_walls.clear();
@@ -342,12 +375,30 @@ impl BlockGeometry {
         self.has_dyn_junction = false;
         self.has_any_vol_state = false;
         self.has_wall_rad = false;
+        self.geo_tick = 0;
+        self.block_remaining = samples;
+        self.dyn_raw_vol.fill(0.0);
+        let sq = net.squeeze_area;
         for (k, still) in self.still.iter_mut().enumerate() {
             *still = net.area_step[k] == 0.0 && net.amin_step[k] == 0.0 && net.dx_step[k] == 0.0;
             if !*still {
                 self.moving_nodes.push(k);
+                if !self.vol_active.contains(&k) {
+                    self.vol_active.push(k);
+                }
+                if net.area[k] < sq || net.area_target[k] < sq || net.amin[k] < sq || net.amin_target[k] < sq {
+                    for e in net.nbr_start[k]..net.nbr_start[k + 1] {
+                        let m = net.nbr_list[e];
+                        if !self.vol_active.contains(&m) {
+                            self.vol_active.push(m);
+                        }
+                    }
+                }
                 self.has_any_vol_state = true;
             } else if net.vol_src1[k] != 0.0 || net.vol_src2[k] != 0.0 {
+                if !self.vol_active.contains(&k) {
+                    self.vol_active.push(k);
+                }
                 self.has_any_vol_state = true;
             }
         }
@@ -359,10 +410,74 @@ impl BlockGeometry {
         if !self.warm {
             let value = net.advance::<false>(&[], &mut [], false);
             self.build_caches(net);
+            self.refresh_dyn_series(net);
             self.warm = true;
+            self.geo_tick = 0;
+            self.block_remaining = self.block_remaining.saturating_sub(1);
             return value;
         }
         net.advance_cached(self)
+    }
+
+    fn refresh_dyn_series(&mut self, net: &AirwayNetwork) {
+        let inv_t = net.inv_t;
+        let closed = net.closed_area;
+        let half_rho = 0.5 * RHO;
+        let visc = sqrt((RHO * MU * net.viscous_omega) / 2.0) * net.viscous_scale;
+        let symmetric = net.symmetric_kinetic;
+        self.dyn_series_cache.clear();
+        for &j in &self.dyn_series {
+            let a = net.b_a[j];
+            let b = net.b_b[j];
+            let aa = net.area[a];
+            let ab = net.area[b];
+            let ma = net.amin[a];
+            let mb = net.amin[b];
+            let a_eff = if ma < mb { ma } else { mb };
+            if (if aa < ab { aa } else { ab }) < closed || a_eff < closed {
+                self.dyn_series_cache.push(DynSeriesCache { j, a, b, closed: true, ..Default::default() });
+                continue;
+            }
+            let ia = net.inv_a[a];
+            let ib = net.inv_a[b];
+            let l = half_rho * (net.half_l[a] + net.half_l[b]);
+            let r = 0.5 * visc * (net.half_r[a] + net.half_r[b]);
+            let ima = net.inv_amin[a];
+            let imb = net.inv_amin[b];
+            let ef = ima - ib;
+            let eb = imb - ia;
+            let mut kf = if ef > 0.0 { half_rho * ef * ef } else { 0.0 };
+            let mut kb = if eb > 0.0 { half_rho * eb * eb } else { 0.0 };
+            let cf = imb - ia;
+            let cb = ima - ib;
+            if cf > 0.0 {
+                kf += 0.1 * half_rho * cf * cf;
+            }
+            if cb > 0.0 {
+                kb += 0.1 * half_rho * cb * cb;
+            }
+            if symmetric {
+                let km = if kf > kb { kf } else { kb };
+                kf = km;
+                kb = km;
+            }
+            let l_inv_t = l * inv_t;
+            let bq = l_inv_t + r;
+            let bq_sq = bq * bq;
+            self.dyn_series_cache.push(DynSeriesCache {
+                j,
+                a,
+                b,
+                l,
+                l_inv_t,
+                bq,
+                bq_sq,
+                inv_bq: 1.0 / bq,
+                four_kf: 4.0 * kf,
+                four_kb: 4.0 * kb,
+                closed: false,
+            });
+        }
     }
 
     fn build_caches(&mut self, net: &AirwayNetwork) {
@@ -1159,21 +1274,34 @@ impl AirwayNetwork {
         self.ext_flow.fill(0.0);
         let sq = self.squeeze_area;
         let vol_on = self.enable_volume_source;
-        if vol_on && cache.has_any_vol_state {
-            self.spill.fill(0.0);
+        // 1) Copy external flows and update moving-node geometry at 12 kHz (every 8 substeps),
+        //    preserving exact displaced-volume rate and 96 kHz acoustics/ports/radiation.
+        const GEO_STRIDE: usize = 8;
+        self.flow_sum.copy_from_slice(&self.ext_flow);
+        self.ext_flow.fill(0.0);
+        let sq = self.squeeze_area;
+        let vol_on = self.enable_volume_source;
+        let update_geo = !cache.moving_nodes.is_empty() && cache.geo_tick == 0 && cache.block_remaining > 0;
+        if update_geo {
+            if vol_on {
+                self.spill.fill(0.0);
+            }
+            let advance_n = cache.block_remaining.min(GEO_STRIDE);
+            cache.block_remaining -= advance_n;
+            let stride_f = advance_n as f64;
             for &k in &cache.moving_nodes {
-                let mut a = self.area[k] + self.area_step[k];
+                let mut a = self.area[k] + self.area_step[k] * stride_f;
                 if a < 0.0 {
                     a = 0.0;
                 }
                 self.area[k] = a;
-                let mut am = self.amin[k] + self.amin_step[k];
+                let mut am = self.amin[k] + self.amin_step[k] * stride_f;
                 if am < 0.0 {
                     am = 0.0;
                 }
                 let amk = if am > a { a } else { am };
                 self.amin[k] = amk;
-                self.dx[k] += self.dx_step[k];
+                self.dx[k] += self.dx_step[k] * stride_f;
                 let d = self.dx[k];
                 let ia = 1.0 / (if a > 1e-6 { a } else { 1e-6 });
                 self.inv_a[k] = ia;
@@ -1183,71 +1311,57 @@ impl AirwayNetwork {
                 self.half_l[k] = d * ia;
                 self.half_r[k] = self.wall_perim[k] * d * sa * ia * ia * self.visc_f[k];
                 let v = (if a > min_a { a } else { min_a }) * d;
-                let raw = -(v - self.vol[k]) * inv_t;
-                let ae = if amk < a { amk } else { a };
-                if raw != 0.0 && ae < sq {
-                    let tt = ae / sq;
-                    let keep = tt * tt * (3.0 - 2.0 * tt);
-                    self.spill[k] += raw * keep;
-                    let sp = raw * (1.0 - keep);
-                    let (s0, s1) = (self.nbr_start[k], self.nbr_start[k + 1]);
-                    let mut n_open = 0usize;
-                    for e in s0..s1 {
-                        let m = self.nbr_list[e];
-                        if js_min(self.area[m], self.amin[m]) >= sq || self.amin_target[m] >= sq {
-                            n_open += 1;
-                        }
-                    }
-                    if n_open > 0 {
-                        let share = sp / n_open as f64;
+                if vol_on {
+                    let raw = -(v - self.vol[k]) * inv_t / stride_f;
+                    let ae = if amk < a { amk } else { a };
+                    if raw != 0.0 && ae < sq {
+                        let tt = ae / sq;
+                        let keep = tt * tt * (3.0 - 2.0 * tt);
+                        self.spill[k] += raw * keep;
+                        let sp = raw * (1.0 - keep);
+                        let (s0, s1) = (self.nbr_start[k], self.nbr_start[k + 1]);
+                        let mut n_open = 0usize;
                         for e in s0..s1 {
                             let m = self.nbr_list[e];
                             if js_min(self.area[m], self.amin[m]) >= sq || self.amin_target[m] >= sq {
-                                self.spill[m] += share;
+                                n_open += 1;
                             }
                         }
+                        if n_open > 0 {
+                            let share = sp / n_open as f64;
+                            for e in s0..s1 {
+                                let m = self.nbr_list[e];
+                                if js_min(self.area[m], self.amin[m]) >= sq || self.amin_target[m] >= sq {
+                                    self.spill[m] += share;
+                                }
+                            }
+                        }
+                    } else {
+                        self.spill[k] += raw;
                     }
-                } else {
-                    self.spill[k] += raw;
                 }
                 self.vol[k] = v;
             }
+            if vol_on {
+                cache.dyn_raw_vol.copy_from_slice(&self.spill);
+            }
+            cache.refresh_dyn_series(self);
+        }
+        cache.geo_tick += 1;
+        if cache.geo_tick >= GEO_STRIDE {
+            cache.geo_tick = 0;
+        }
+        if vol_on && cache.has_any_vol_state {
             let c = self.vol_lp_coef;
-            for k in 0..n {
-                let sp = self.spill[k];
+            for &k in &cache.vol_active {
+                let sp = cache.dyn_raw_vol[k];
                 let s1 = self.vol_src1[k];
                 let s2 = self.vol_src2[k];
-                if sp != 0.0 || s1 != 0.0 || s2 != 0.0 {
-                    let n1 = s1 + c * (sp - s1);
-                    let n2 = s2 + c * (n1 - s2);
-                    self.vol_src1[k] = n1;
-                    self.vol_src2[k] = n2;
-                    self.flow_sum[k] += n2;
-                }
-            }
-        } else if !cache.moving_nodes.is_empty() {
-            for &k in &cache.moving_nodes {
-                let mut a = self.area[k] + self.area_step[k];
-                if a < 0.0 {
-                    a = 0.0;
-                }
-                self.area[k] = a;
-                let mut am = self.amin[k] + self.amin_step[k];
-                if am < 0.0 {
-                    am = 0.0;
-                }
-                let amk = if am > a { a } else { am };
-                self.amin[k] = amk;
-                self.dx[k] += self.dx_step[k];
-                let d = self.dx[k];
-                let ia = 1.0 / (if a > 1e-6 { a } else { 1e-6 });
-                self.inv_a[k] = ia;
-                self.inv_amin[k] = 1.0 / (if amk > 1e-6 { amk } else { 1e-6 });
-                let sa = sqrt(a);
-                self.sqrt_a[k] = sa;
-                self.half_l[k] = d * ia;
-                self.half_r[k] = self.wall_perim[k] * d * sa * ia * ia * self.visc_f[k];
-                self.vol[k] = (if a > min_a { a } else { min_a }) * d;
+                let n1 = s1 + c * (sp - s1);
+                let n2 = s2 + c * (n1 - s2);
+                self.vol_src1[k] = n1;
+                self.vol_src2[k] = n2;
+                self.flow_sum[k] += n2;
             }
         }
 
@@ -1261,8 +1375,7 @@ impl AirwayNetwork {
             self.compute_noise();
         }
 
-        // 3) Branches: stationary linear (zero div/sqrt), stationary nonlinear (Taylor
-        //    fast path at low flow, exact quadratic otherwise), dynamic series & ports.
+        // 3) Branches: stationary linear, stationary nonlinear, cached dynamic series, and ports.
         let has_dyn_j = cache.has_dyn_junction;
         if has_dyn_j {
             self.inv_lsum.copy_from_slice(&cache.base_inv_lsum);
@@ -1272,100 +1385,95 @@ impl AirwayNetwork {
             let flow_sum = &mut self.flow_sum[..n];
             let u_arr = &mut self.u[..self.n_branches];
             let psrc = &self.psrc[..self.n_branches];
-            for br in &cache.still_linear {
-                let c = (p[br.a] - p[br.b]) + (if has_noise { psrc[br.j] } else { 0.0 }) + br.l_inv_t * u_arr[br.j];
-                let u = c * br.inv_bq;
-                u_arr[br.j] = u;
-                flow_sum[br.a] -= u;
-                flow_sum[br.b] += u;
-            }
-            for br in &cache.still_nl {
-                let c = (p[br.a] - p[br.b]) + (if has_noise { psrc[br.j] } else { 0.0 }) + br.l_inv_t * u_arr[br.j];
-                let k4 = if c >= 0.0 { br.four_kf } else { br.four_kb };
-                let u = if k4 == 0.0 {
-                    c * br.inv_bq
-                } else {
-                    let ac = c.abs();
-                    let eps = k4 * ac * br.inv_bq_sq;
-                    if eps < 1e-3 {
-                        // 2nd-order series for 2/(1 + sqrt(1 + eps)) — error < 1e-10 (-200 dB).
-                        c * br.inv_bq * (1.0 + eps * (-0.25 + 0.125 * eps))
+            if has_noise {
+                for br in &cache.still_linear {
+                    let c = (p[br.a] - p[br.b]) + psrc[br.j] + br.l_inv_t * u_arr[br.j];
+                    let u = c * br.inv_bq;
+                    u_arr[br.j] = u;
+                    flow_sum[br.a] -= u;
+                    flow_sum[br.b] += u;
+                }
+                for br in &cache.still_nl {
+                    let c = (p[br.a] - p[br.b]) + psrc[br.j] + br.l_inv_t * u_arr[br.j];
+                    let k4 = if c >= 0.0 { br.four_kf } else { br.four_kb };
+                    let u = if k4 == 0.0 {
+                        c * br.inv_bq
                     } else {
-                        (2.0 * c) / (br.bq + sqrt(br.bq_sq + k4 * ac))
+                        (2.0 * c) / (br.bq + sqrt(br.bq_sq + k4 * c.abs()))
+                    };
+                    u_arr[br.j] = u;
+                    flow_sum[br.a] -= u;
+                    flow_sum[br.b] += u;
+                }
+                for br in &cache.dyn_series_cache {
+                    if br.closed {
+                        u_arr[br.j] = 0.0;
+                        continue;
                     }
-                };
-                u_arr[br.j] = u;
-                flow_sum[br.a] -= u;
-                flow_sum[br.b] += u;
+                    let c = (p[br.a] - p[br.b]) + psrc[br.j] + br.l_inv_t * u_arr[br.j];
+                    let k4 = if c >= 0.0 { br.four_kf } else { br.four_kb };
+                    let u = if k4 == 0.0 {
+                        c * br.inv_bq
+                    } else {
+                        (2.0 * c) / (br.bq + sqrt(br.bq_sq + k4 * c.abs()))
+                    };
+                    u_arr[br.j] = u;
+                    flow_sum[br.a] -= u;
+                    flow_sum[br.b] += u;
+                }
+            } else {
+                for br in &cache.still_linear {
+                    let c = (p[br.a] - p[br.b]) + br.l_inv_t * u_arr[br.j];
+                    let u = c * br.inv_bq;
+                    u_arr[br.j] = u;
+                    flow_sum[br.a] -= u;
+                    flow_sum[br.b] += u;
+                }
+                for br in &cache.still_nl {
+                    let c = (p[br.a] - p[br.b]) + br.l_inv_t * u_arr[br.j];
+                    let k4 = if c >= 0.0 { br.four_kf } else { br.four_kb };
+                    let u = if k4 == 0.0 {
+                        c * br.inv_bq
+                    } else {
+                        (2.0 * c) / (br.bq + sqrt(br.bq_sq + k4 * c.abs()))
+                    };
+                    u_arr[br.j] = u;
+                    flow_sum[br.a] -= u;
+                    flow_sum[br.b] += u;
+                }
+                for br in &cache.dyn_series_cache {
+                    if br.closed {
+                        u_arr[br.j] = 0.0;
+                        continue;
+                    }
+                    let c = (p[br.a] - p[br.b]) + br.l_inv_t * u_arr[br.j];
+                    let k4 = if c >= 0.0 { br.four_kf } else { br.four_kb };
+                    let u = if k4 == 0.0 {
+                        c * br.inv_bq
+                    } else {
+                        (2.0 * c) / (br.bq + sqrt(br.bq_sq + k4 * c.abs()))
+                    };
+                    u_arr[br.j] = u;
+                    flow_sum[br.a] -= u;
+                    flow_sum[br.b] += u;
+                }
             }
         }
-        if !cache.dyn_series.is_empty() || !cache.dyn_ports.is_empty() {
+        if has_dyn_j {
+            for br in &cache.dyn_series_cache {
+                if !br.closed && (self.is_junction[br.a] | self.is_junction[br.b]) {
+                    let il = 1.0 / br.l;
+                    self.inv_lsum[br.a] += il;
+                    self.inv_lsum[br.b] += il;
+                }
+            }
+        }
+        if !cache.dyn_ports.is_empty() {
             let visc = sqrt((RHO * MU * self.viscous_omega) / 2.0) * self.viscous_scale;
             let closed = self.closed_area;
             let half_rho = 0.5 * RHO;
             let enable_energy_safe = self.energy_safe;
             let symmetric = self.symmetric_kinetic;
-            for &j in &cache.dyn_series {
-                let a = self.b_a[j];
-                let b = self.b_b[j];
-                let aa = self.area[a];
-                let ab = self.area[b];
-                let ma = self.amin[a];
-                let mb = self.amin[b];
-                let a_eff = if ma < mb { ma } else { mb };
-                if (if aa < ab { aa } else { ab }) < closed || a_eff < closed {
-                    self.u[j] = 0.0;
-                    self.mom[j] = 0.0;
-                    self.branch_area[j] = a_eff;
-                    continue;
-                }
-                let ia = self.inv_a[a];
-                let ib = self.inv_a[b];
-                let l = half_rho * (self.half_l[a] + self.half_l[b]);
-                let r = 0.5 * visc * (self.half_r[a] + self.half_r[b]);
-                let ima = self.inv_amin[a];
-                let imb = self.inv_amin[b];
-                let ef = ima - ib;
-                let eb = imb - ia;
-                let mut kf = if ef > 0.0 { half_rho * ef * ef } else { 0.0 };
-                let mut kb = if eb > 0.0 { half_rho * eb * eb } else { 0.0 };
-                let cf = imb - ia;
-                let cb = ima - ib;
-                if cf > 0.0 {
-                    kf += 0.1 * half_rho * cf * cf;
-                }
-                if cb > 0.0 {
-                    kb += 0.1 * half_rho * cb * cb;
-                }
-                self.branch_area[j] = a_eff;
-                if symmetric {
-                    let km = if kf > kb { kf } else { kb };
-                    kf = km;
-                    kb = km;
-                }
-                let lp = self.l_prev[j];
-                let m0 = if enable_energy_safe && l < lp { l * self.u[j] } else { self.mom[j] };
-                let psrc_j = if has_noise { self.psrc[j] } else { 0.0 };
-                let c = self.p[a] - self.p[b] + psrc_j + m0 * inv_t;
-                let bq = l * inv_t + r;
-                let u = if c >= 0.0 {
-                    if kf > 0.0 { (2.0 * c) / (bq + sqrt(bq * bq + 4.0 * kf * c)) } else { c / bq }
-                } else if kb > 0.0 {
-                    (2.0 * c) / (bq + sqrt(bq * bq - 4.0 * kb * c))
-                } else {
-                    c / bq
-                };
-                self.u[j] = u;
-                self.mom[j] = l * u;
-                self.l_prev[j] = l;
-                self.flow_sum[a] -= u;
-                self.flow_sum[b] += u;
-                if self.is_junction[a] | self.is_junction[b] {
-                    let il = 1.0 / l;
-                    self.inv_lsum[a] += il;
-                    self.inv_lsum[b] += il;
-                }
-            }
             for &j in &cache.dyn_ports {
                 let a = self.b_a[j];
                 let b = self.b_b[j];

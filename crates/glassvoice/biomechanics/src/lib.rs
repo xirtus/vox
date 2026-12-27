@@ -601,7 +601,8 @@ impl Voice {
                     self.folds.joints.q[0],
                 )
             });
-            let steps = (dt * 4000.).ceil() as usize;
+            // 2 kHz explicit integration (h = 0.5 ms, >2× below tongue CFL ~1.1 ms).
+            let steps = (dt * 2000.).ceil() as usize;
             let h = dt / steps as f64;
             let tp_t = std::time::Instant::now();
             for _ in 0..steps {

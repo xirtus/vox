@@ -30,7 +30,9 @@ pub(super) struct Passage {
     prior: Restriction,
     boundary: Restriction,
     old_boundary: Restriction,
-    // Precomputed geometric transition ratio so `between()` avoids per-substep `ln`/`exp`.
+    // Cache interpolated Restriction for 8 substeps (12 kHz) to avoid rebuilding 24-vec each substep.
+    boundary_interp: Restriction,
+    loss_interp: Restriction,
     boundary_area_step: f64,
     boundary_area_cur: f64,
     loss_area_step: f64,
@@ -87,6 +89,8 @@ impl Passage {
             boundary: Restriction::default(),
             old_boundary: Restriction::default(),
             elapsed: 0,
+            boundary_interp: Restriction::default(),
+            loss_interp: Restriction::default(),
             boundary_area_step: 1.,
             boundary_area_cur: 1.1,
             loss_area_step: 1.,
@@ -293,14 +297,13 @@ impl Passage {
             }
         }
         if self.elapsed < self.travel && (self.old_boundary.active || self.boundary.active) {
-            let w = self.elapsed as f64 / self.travel as f64;
             let area = self.boundary_area_cur;
             self.boundary_area_cur *= self.boundary_area_step;
-            Some(
-                self.old_boundary
-                    .between_with_area(&self.boundary, w, area)
-                    .root(free, admittance),
-            )
+            if self.elapsed % 8 == 0 {
+                let w = self.elapsed as f64 / self.travel as f64;
+                self.boundary_interp = self.old_boundary.between_with_area(&self.boundary, w, area);
+            }
+            Some(self.boundary_interp.root(free, admittance))
         } else if self.boundary.active {
             Some(self.boundary.root(free, admittance))
         } else {
@@ -339,9 +342,12 @@ impl Passage {
         if self.elapsed < self.travel {
             self.elapsed += 1;
             if self.elapsed < self.travel && (self.prior.active || self.loss.active) {
-                let at = self.elapsed as f64 / self.travel as f64;
                 self.loss_area_cur *= self.loss_area_step;
-                self.prior.between_with_area(&self.loss, at, self.loss_area_cur).step(v);
+                if (self.elapsed - 1) % 8 == 0 {
+                    let at = self.elapsed as f64 / self.travel as f64;
+                    self.loss_interp = self.prior.between_with_area(&self.loss, at, self.loss_area_cur);
+                }
+                self.loss_interp.step(v);
                 return;
             }
         }
