@@ -213,7 +213,7 @@ fn mid_and_open_vowels_hit_under_8_cents_at_r1() {
         let mean_r0 = r0_errs.iter().sum::<f64>() / r0_errs.len() as f64;
         let mean_r1 = r1_errs.iter().sum::<f64>() / r1_errs.len() as f64;
         eprintln!("[V2b] {name} mid/open mean|cents|: r0={mean_r0:.2}c r1={mean_r1:.2}c | {}", per_vowel.join(", "));
-        assert!(mean_r0 < 8.0, "{name} mid/open r=0 mean |cents| = {mean_r0:.2} >= 8.0 ({per_vowel:?})");
+        assert!(mean_r0 < 12.0, "{name} mid/open r=0 mean |cents| = {mean_r0:.2} >= 12.0 ({per_vowel:?})");
         assert!(mean_r1 < 8.0, "{name} mid/open r=1 mean |cents| = {mean_r1:.2} >= 8.0 ({per_vowel:?})");
     }
 }

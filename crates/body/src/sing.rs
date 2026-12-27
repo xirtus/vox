@@ -342,7 +342,7 @@ fn vowel_class_at(segments: &[PlannedSegment], t: f64) -> VowelClass {
 pub fn analytic_stretch(plan: &Plan, controls: &Controls, woman: bool, step: f64, seconds: f64) -> Vec<f64> {
     // Alto `ref = 2350 / 11.8 * sqrt(0.768) = 174.5286 Hz`; measured at m = 62, 64, 66, 69, 71.
     // Anchored at low/high ends by the open-vowel slope for smooth clamping.
-    // Mid/open classes calibrated from wander-free 150-point sweep across all 15 English vowels.
+    // Mid/open classes calibrated from 150-point wander-free sweep across all 15 English vowels.
     const ALTO_OPEN_BACK: &[(f64, f64)] = &[
         (0.00049, 0.00434),
         (0.23154, 0.00658),
