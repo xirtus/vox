@@ -1,0 +1,19 @@
+name: Measure Vowels
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - gemini/vox-v2b-vowels
+    paths:
+      - crates/body/examples/measure_vowels.rs
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Measure all 15 vowels x 5 pitches x 2 bodies
+        run: cargo run --release -p vox-body --example measure_vowels
