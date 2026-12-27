@@ -299,7 +299,7 @@ impl Passage {
         if self.elapsed < self.travel && (self.old_boundary.active || self.boundary.active) {
             let area = self.boundary_area_cur;
             self.boundary_area_cur *= self.boundary_area_step;
-            if self.elapsed % 8 == 0 {
+            if self.elapsed <= 1 || (self.elapsed - 1) % 8 == 0 {
                 let w = self.elapsed as f64 / self.travel as f64;
                 self.boundary_interp = self.old_boundary.between_with_area(&self.boundary, w, area);
             }
