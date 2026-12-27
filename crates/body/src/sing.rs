@@ -302,12 +302,22 @@ fn classify_vowel_ipa(ipa: &str) -> Option<VowelClass> {
 }
 
 /// Active vowel class at `t`, holding the current/previous vowel through consonants
-/// and looking slightly ahead during pre-vowel onset consonants.
+/// and looking slightly ahead during pre-vowel onset consonants and vowel-to-vowel
+/// glides (so diphthong offglides like `/eɪ/` -> `/i/` pre-stretch before the tongue rises).
 fn vowel_class_at(segments: &[PlannedSegment], t: f64) -> VowelClass {
     let mut prev: Option<VowelClass> = None;
-    for seg in segments {
+    for (idx, seg) in segments.iter().enumerate() {
         if let Some(vc) = classify_vowel_ipa(&seg.ipa) {
             if t >= seg.t0 && t <= seg.t1 {
+                // Look ahead slightly into an immediately following closer vowel offglide
+                // (e.g. /eɪ/ -> /i/) so the 15 ms smoother meets the Titze F1 jump on time.
+                if seg.t1 - t < 0.08 {
+                    if let Some(next_vc) = segments.get(idx + 1).and_then(|n| classify_vowel_ipa(&n.ipa)) {
+                        if matches!(next_vc, VowelClass::HighFront | VowelClass::HighBack) && next_vc != vc {
+                            return next_vc;
+                        }
+                    }
+                }
                 return vc;
             }
             if seg.t0 > t {
@@ -437,7 +447,7 @@ pub fn analytic_stretch(plan: &Plan, controls: &Controls, woman: bool, step: f64
         (0.32477, 0.00446),
         (0.44029, 0.01084),
         (0.61358, 0.02018),
-        (0.72911, 0.01708),
+        (0.72911, 0.01837),
     ];
     const TENOR_RHOTIC: &[(f64, f64)] = &[
         (0.20925, 0.00191),
@@ -542,8 +552,9 @@ pub fn analytic_stretch(plan: &Plan, controls: &Controls, woman: bool, step: f64
 fn learn(take: &[Heard], step: f64) -> Vec<f64> {
     /// A change of stretch is heard this much later, s.
     const LATE: f64 = 0.05;
-    /// Median measured `d(trim) / d(ln f0)` across alto/tenor vowels (slope ~7,870 c/trim).
-    const STRETCH: f64 = 0.22;
+    /// Damped `d(trim) / d(ln f0)` step gain (`0.22` overshot alto by ~27% on settled
+    /// notes when `r0` started within 2 c of target; `0.17` converges monotonically).
+    const STRETCH: f64 = 0.17;
     const BLUR: f64 = 0.012;
     let n = take.len();
     let late = (LATE / step).round() as usize;
