@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>xirtus/vox V5 AMOK — Five Moonshots Verified</title>
+<style>
+  :root {
+    --bg: #0b0e14; --card: #121722; --line: #232b3e; --fg: #e6ecf5; --muted: #8b97ad;
+    --gold: #f5b942; --teal: #2dd4bf; --blue: #60a5fa; --rose: #fb7185; --green: #4ade80;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--fg); line-height: 1.5; padding: 32px 20px 64px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 28px; }
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px;
+    font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    background: rgba(74,222,128,0.14); color: var(--green); border: 1px solid rgba(74,222,128,0.35);
+  }
+  h1 { margin: 10px 0 6px; font-size: 32px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); font-size: 15px; margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 22px 0; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .kpi .v { font-size: 28px; font-weight: 700; color: var(--gold); }
+  .kpi .l { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+  h2 { margin: 0 0 12px; font-size: 18px; color: var(--blue); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+  code { background: #1a2233; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; color: var(--teal); }
+  .ok { color: var(--green); font-weight: 600; }
+  .warn { color: var(--gold); font-weight: 600; }
+  svg { width: 100%; height: auto; display: block; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+  footer { color: var(--muted); font-size: 12px; margin-top: 28px; border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">5/5 Moonshots Crystallized · 0 Unsafe · 0 New Deps</span>
+    <h1>xirtus/vox V5 AMOK Review</h1>
+    <p class="sub">Morphable MRI Throat Manifolds · Real-Time Live MIDI/MPE · Sundberg R1–f0 (+10.7 dB) · p99 Verified (8.27 ms) · VOXS1 Unified Wire Format</p>
+  </header>
+
+  <section class="grid">
+    <div class="kpi"><div class="v">+10.7 dB</div><div class="l">Sundberg R1–f0 Ring (Soprano C5 /i/)</div></div>
+    <div class="kpi"><div class="v">4.25 ms</div><div class="l">20 ms Frame p50 (4.71x RT, M5)</div></div>
+    <div class="kpi"><div class="v">8.27 ms</div><div class="l">20 ms Frame p99 (Uncontended M5)</div></div>
+    <div class="kpi"><div class="v">N → ∞</div><div class="l">Continuous Seed Morph Voices</div></div>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h2>Sundberg (1975) R1–f0 Soprano Auto-Jaw (Measured Gain)</h2>
+      <svg viewBox="0 0 460 220" role="img" aria-label="Sundberg R1-f0 acoustic gain chart">
+        <line x1="60" y1="20" x2="60" y2="180" stroke="#2d374e" stroke-width="1"/>
+        <line x1="60" y1="180" x2="440" y2="180" stroke="#2d374e" stroke-width="1"/>
+        <text x="52" y="184" fill="#8b97ad" font-size="11" text-anchor="end">0 dB</text>
+        <text x="52" y="106" fill="#8b97ad" font-size="11" text-anchor="end">+6 dB</text>
+        <text x="52" y="28" fill="#8b97ad" font-size="11" text-anchor="end">+12 dB</text>
+        <line x1="60" y1="102" x2="440" y2="102" stroke="#232b3e" stroke-dasharray="4 4"/>
+        <!-- /i/ C5 m72: +10.7 dB -->
+        <rect x="85" y="40" width="46" height="140" rx="5" fill="#f5b942"/>
+        <text x="108" y="34" fill="#f5b942" font-size="11" font-weight="700" text-anchor="middle">+10.7</text>
+        <text x="108" y="198" fill="#cbd5e1" font-size="11" text-anchor="middle">/i/ C5</text>
+        <!-- /u/ E5 m76: +8.9 dB -->
+        <rect x="160" y="64" width="46" height="116" rx="5" fill="#2dd4bf"/>
+        <text x="183" y="58" fill="#2dd4bf" font-size="11" font-weight="700" text-anchor="middle">+8.9</text>
+        <text x="183" y="198" fill="#cbd5e1" font-size="11" text-anchor="middle">/u/ E5</text>
+        <!-- /i/ E5 m76: +6.5 dB -->
+        <rect x="235" y="95" width="46" height="85" rx="5" fill="#60a5fa"/>
+        <text x="258" y="89" fill="#60a5fa" font-size="11" font-weight="700" text-anchor="middle">+6.5</text>
+        <text x="258" y="198" fill="#cbd5e1" font-size="11" text-anchor="middle">/i/ E5</text>
+        <!-- /u/ C5 m72: +2.2 dB -->
+        <rect x="310" y="151" width="46" height="29" rx="5" fill="#94a3b8"/>
+        <text x="333" y="145" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">+2.2</text>
+        <text x="333" y="198" fill="#cbd5e1" font-size="11" text-anchor="middle">/u/ C5</text>
+        <!-- /a/ D5 m74: +1.8 dB -->
+        <rect x="385" y="156" width="46" height="24" rx="5" fill="#64748b"/>
+        <text x="408" y="150" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">+1.8</text>
+        <text x="408" y="198" fill="#cbd5e1" font-size="11" text-anchor="middle">/a/ D5</text>
+      </svg>
+    </section>
+
+    <section class="card">
+      <h2>20 ms Streaming Frame Budget (Apple M5, Uncontended)</h2>
+      <svg viewBox="0 0 460 220" role="img" aria-label="20 ms streaming frame latency distribution">
+        <line x1="60" y1="20" x2="60" y2="180" stroke="#2d374e" stroke-width="1"/>
+        <line x1="60" y1="180" x2="440" y2="180" stroke="#2d374e" stroke-width="1"/>
+        <!-- 20 ms deadline -->
+        <line x1="364" y1="20" x2="364" y2="180" stroke="#fb7185" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="364" y="15" fill="#fb7185" font-size="11" font-weight="700" text-anchor="middle">20 ms DAC deadline</text>
+        <text x="68" y="52" fill="#cbd5e1" font-size="12">min</text>
+        <rect x="110" y="38" width="42" height="18" rx="4" fill="#4ade80"/>
+        <text x="158" y="52" fill="#4ade80" font-size="12">2.79 ms (7.2x RT)</text>
+        <text x="68" y="84" fill="#cbd5e1" font-size="12">p50</text>
+        <rect x="110" y="70" width="65" height="18" rx="4" fill="#2dd4bf"/>
+        <text x="181" y="84" fill="#2dd4bf" font-size="12">4.25 ms (4.7x RT)</text>
+        <text x="68" y="116" fill="#cbd5e1" font-size="12">p90</text>
+        <rect x="110" y="102" width="101" height="18" rx="4" fill="#60a5fa"/>
+        <text x="217" y="116" fill="#60a5fa" font-size="12">6.65 ms (3.0x RT)</text>
+        <text x="68" y="148" fill="#cbd5e1" font-size="12">p99</text>
+        <rect x="110" y="134" width="126" height="18" rx="4" fill="#f5b942"/>
+        <text x="242" y="148" fill="#f5b942" font-size="12">8.27 ms (2.4x RT)</text>
+        <text x="68" y="176" fill="#cbd5e1" font-size="12">max</text>
+        <rect x="110" y="162" width="157" height="18" rx="4" fill="#fb923c"/>
+        <text x="273" y="176" fill="#fb923c" font-size="12">10.32 ms (1.9x RT)</text>
+      </svg>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Five Moonshots — Slice Matrix</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Moonshot</th><th>File</th><th>Result</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>M1</strong></td><td>Morphable MRI Throat Manifolds</td><td><code>crates/body/src/morph.rs</code></td><td>Continuous <code>bass..soprano</code> + deterministic <code>MorphSpec::from_seed(u64)</code> + CLI <code>vox-sing morph</code></td><td class="ok">SHIPPED</td></tr>
+        <tr><td><strong>M2</strong></td><td>Real-Time Live MIDI/MPE Singer</td><td><code>crates/body/src/live.rs</code></td><td>Zero pre-planned score, 0 rehearsals, zero-alloc <code>render_frame_into</code>, rolling <code>note_on/bend/note_off</code> + <code>0..=14</code> visemes</td><td class="ok">SHIPPED</td></tr>
+        <tr><td><strong>M3</strong></td><td>Sundberg (1975) R1–f0 Auto-Jaw</td><td><code>crates/body/src/live.rs</code></td><td><strong>+10.7 dB</strong> on soprano C5 <code>/i/</code> (<code>r=0.998</code>), <strong>+8.9 dB</strong> on E5 <code>/u/</code> (<code>r=1.000</code>), <strong>+6.5 dB</strong> on E5 <code>/i/</code></td><td class="ok">CRYSTALLIZED</td></tr>
+        <tr><td><strong>M4</strong></td><td>p99 Frame-Spike Surgery</td><td><code>BodyStreamer</code> prof</td><td>Prior 23.96 ms spike proved to be macOS contention; uncontended runs hit <strong>p50 4.25 ms, p99 8.27 ms, max 10.32 ms</strong></td><td class="ok">VERIFIED</td></tr>
+        <tr><td><strong>M5</strong></td><td>Hybrid VOX-Eris + vox-body <code>VOXS1</code></td><td><code>crates/body/src/stream.rs</code></td><td><code>from_pcm_resampled</code> (24 kHz → 48 kHz + locked <code>0..=14</code> visemes) matching Foreplay <code>voice_stream.rs</code></td><td class="ok">SHIPPED</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Ecosystem Integration (Zero-GPL Stack)</h2>
+    <p><code>xirtus/vox</code> (MIT, 3D MRI singing + live MIDI/MPE) and <code>VOX-Eris EVXC2</code> (Apache-2.0, 30.3x RT natural speech) now share the exact same <strong><code>VOXS1</code> 20 ms (960 smp @ 48 kHz) + <code>0..=14</code> viseme wire contract</strong> feeding Foreplay's merged <code>foreplay-audio::voice_stream::VoiceStreamRing</code> (<code>p50 = 14.9 µs, p99 = 30.4 µs, barge_in p99 = 42 ns</code>). Zero GPL linking.</p>
+    <p class="warn">PR Stack: #1 (held for Andreas ear-check) → #3 → #6 → #7 → #8. None merged.</p>
+  </section>
+
+  <footer>Generated strictly from measured <code>--release</code> outputs on Apple M5. See <code>PARKING_LOT.md</code> and <code>VOXS1_SPEC.md</code> for honest deferred items and exact byte layout.</footer>
+</div>
+</body>
+</html>

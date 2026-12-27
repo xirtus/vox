@@ -66,6 +66,60 @@ pub struct StreamFrame {
 }
 
 impl StreamFrame {
+    /// Packs any external mono PCM stream (e.g. `Apache-2.0` `VOX-Eris EVXC2` at `24 kHz`)
+    /// into `48 kHz` `VOXS1` `20 ms` frames via linear interpolation, keeping `0..=14` visemes
+    /// sample-locked across the sample-rate conversion.
+    #[must_use]
+    pub fn from_pcm_resampled(
+        epoch: u64,
+        src_rate_hz: f64,
+        src_pcm: &[f32],
+        src_visemes: &[StreamViseme],
+    ) -> Vec<Self> {
+        if src_pcm.is_empty() || !src_rate_hz.is_finite() || src_rate_hz <= 0.0 {
+            return Vec::new();
+        }
+        let ratio = RATE / src_rate_hz;
+        let out_len = ((src_pcm.len() as f64 * ratio).ceil() as usize).max(1);
+        let mut up = Vec::with_capacity(out_len);
+        for i in 0..out_len {
+            let x = i as f64 / ratio;
+            let j = (x.floor() as usize).min(src_pcm.len() - 1);
+            let k = (j + 1).min(src_pcm.len() - 1);
+            let frac = (x - j as f64) as f32;
+            let a = if src_pcm[j].is_finite() { src_pcm[j] } else { 0.0 };
+            let b = if src_pcm[k].is_finite() { src_pcm[k] } else { 0.0 };
+            up.push((a + (b - a) * frac).clamp(-1.0, 1.0));
+        }
+        let mut frames = Vec::with_capacity(out_len.div_ceil(FRAME_SAMPLES));
+        let mut start = 0usize;
+        while start < out_len {
+            let end = (start + FRAME_SAMPLES).min(out_len);
+            let n = end - start;
+            let mut visemes = Vec::new();
+            for v in src_visemes {
+                let mapped = (f64::from(v.offset_samples) * ratio).round() as usize;
+                if mapped >= start && mapped < end && visemes.len() < MAX_FRAME_VISEMES {
+                    visemes.push(StreamViseme {
+                        offset_samples: (mapped - start) as u16,
+                        phoneme_id: v.phoneme_id.min(14),
+                        amp: if v.amp.is_finite() { v.amp.clamp(0.0, 1.0) } else { 0.0 },
+                    });
+                }
+            }
+            let _ = n;
+            frames.push(Self {
+                epoch,
+                samples: up[start..end].to_vec(),
+                visemes,
+                mouth: Mouth::default(),
+                full_viseme: VisemeFrame::default(),
+            });
+            start = end;
+        }
+        frames
+    }
+
     /// Encodes this frame as a self-delimiting `VOXS1` binary packet.
     ///
     /// Layout (little-endian):
