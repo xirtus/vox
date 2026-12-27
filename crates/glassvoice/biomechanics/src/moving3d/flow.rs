@@ -30,6 +30,11 @@ pub(super) struct Passage {
     prior: Restriction,
     boundary: Restriction,
     old_boundary: Restriction,
+    // Precomputed geometric transition ratio so `between()` avoids per-substep `ln`/`exp`.
+    boundary_area_step: f64,
+    boundary_area_cur: f64,
+    loss_area_step: f64,
+    loss_area_cur: f64,
     elapsed: usize,
     travel: usize,
     release: [Jet; 2],
@@ -82,6 +87,10 @@ impl Passage {
             boundary: Restriction::default(),
             old_boundary: Restriction::default(),
             elapsed: 0,
+            boundary_area_step: 1.,
+            boundary_area_cur: 1.1,
+            loss_area_step: 1.,
+            loss_area_cur: 1.1,
             travel: 0,
             release: Default::default(),
             terminal: false,
@@ -243,6 +252,16 @@ impl Passage {
                 self.prior = self.loss.scaled(self.old_boundary.area);
             }
         }
+        if self.travel > 0 {
+            let a0 = if self.old_boundary.active { self.old_boundary.area } else { 1.1 }.max(MIN_AREA_CM2);
+            let a1 = if self.boundary.active { self.boundary.area } else { 1.1 }.max(MIN_AREA_CM2);
+            self.boundary_area_cur = a0;
+            self.boundary_area_step = exp((ln(a1) - ln(a0)) / self.travel as f64);
+            let la0 = if self.prior.active { self.prior.area } else { 1.1 }.max(MIN_AREA_CM2);
+            let la1 = if self.loss.active { self.loss.area } else { 1.1 }.max(MIN_AREA_CM2);
+            self.loss_area_cur = la0;
+            self.loss_area_step = exp((ln(la1) - ln(la0)) / self.travel as f64);
+        }
         self.terminal = n >= 2 && src[1].src == FACES - 1;
         for (k, jet) in self.release.iter_mut().enumerate() {
             if k + 1 >= n || self.jets < 1e-7 {
@@ -275,9 +294,11 @@ impl Passage {
         }
         if self.elapsed < self.travel && (self.old_boundary.active || self.boundary.active) {
             let w = self.elapsed as f64 / self.travel as f64;
+            let area = self.boundary_area_cur;
+            self.boundary_area_cur *= self.boundary_area_step;
             Some(
                 self.old_boundary
-                    .between(&self.boundary, w)
+                    .between_with_area(&self.boundary, w, area)
                     .root(free, admittance),
             )
         } else if self.boundary.active {
@@ -319,7 +340,8 @@ impl Passage {
             self.elapsed += 1;
             if self.elapsed < self.travel && (self.prior.active || self.loss.active) {
                 let at = self.elapsed as f64 / self.travel as f64;
-                self.prior.between(&self.loss, at).step(v);
+                self.loss_area_cur *= self.loss_area_step;
+                self.prior.between_with_area(&self.loss, at, self.loss_area_cur).step(v);
                 return;
             }
         }
@@ -384,24 +406,23 @@ impl Restriction {
         let k = self.quad[usize::from(raw < 0.)];
         2. * raw / (b + sqrt(b * b + 4. * admittance * k * raw.abs()))
     }
-    // Both viscous and separation losses diverge as 1/A². Advance the
-    // aperture geometrically (log-area) so resistance changes smoothly by a
-    // constant factor per substep instead of jumping 3000x on the first or
-    // last acoustic sample next to a seal.
-    fn between(&self, b: &Self, k: f64) -> Self {
+    // Both viscous and separation losses diverge as 1/A². Caller supplies the
+    // geometrically interpolated aperture so per-substep transitions avoid ln/exp.
+    #[inline]
+    fn between_with_area(&self, b: &Self, k: f64, area: f64) -> Self {
         let from = if self.active { self } else { b };
         let to = if b.active { b } else { self };
         let blend = |x: f64, y: f64| x + k * (y - x);
-        let a0 = if self.active { self.area } else { 1.1 }.max(MIN_AREA_CM2);
-        let a1 = if b.active { b.area } else { 1.1 }.max(MIN_AREA_CM2);
-        let area = exp(ln(a0) + k * (ln(a1) - ln(a0)));
+        let area = area.max(MIN_AREA_CM2);
         let left = if self.active {
-            (1. - k) * (self.area / area).powi(2)
+            let r = self.area / area;
+            (1. - k) * r * r
         } else {
             0.
         };
         let right = if b.active {
-            k * (b.area / area).powi(2)
+            let r = b.area / area;
+            k * r * r
         } else {
             0.
         };
@@ -444,6 +465,8 @@ struct Jet {
     re_factor: f64,
     hi: f64,
     lo: f64,
+    lo_corner_cache: f64,
+    lo_dt_cache: f64,
     smooth: f64,
     smooth2: f64,
     lp: f64,
@@ -487,7 +510,11 @@ impl Jet {
         } else {
             850.
         };
-        self.lo = 1. - exp(-2. * PI * corner * dt);
+        if (corner - self.lo_corner_cache).abs() > 1.0 || dt != self.lo_dt_cache {
+            self.lo_corner_cache = corner;
+            self.lo_dt_cache = dt;
+            self.lo = 1. - exp(-2. * PI * corner * dt);
+        }
         self.amplitude =
             0.1 * jets * 7.0e-6 * (1. - smoothstep(0.48, 1.1, area)) * sqrt(96000. * dt);
     }

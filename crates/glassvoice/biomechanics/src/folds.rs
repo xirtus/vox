@@ -64,6 +64,10 @@ pub struct Folds {
     support_speed: [f64; 4],
     ramp: Option<(usize, Posture, f64, f64, f64)>,
     // Tangent of half the included angle between the resting medial faces.
+    // Cached exp(0.325 * (length_mm - 15)) ramped multiplicatively so step_layers avoids libm::exp per substep.
+    tension_cache: f64,
+    tension_len_cache: f64,
+    tension_mul: f64,
     slope: f64,
     target_slope: f64,
     /// Fraction of the active TA tension borne by the vibrating body.
@@ -107,6 +111,9 @@ impl Default for Folds {
             surface_sum: 0.,
             support_speed: [0.; 4],
             ramp: None,
+            tension_cache: 1.35,
+            tension_len_cache: 15.,
+            tension_mul: 1.,
             slope: 0.,
             target_slope: 0.,
             body_load: 0.,
@@ -205,6 +212,15 @@ impl Folds {
         // has no inferred activation. Ramp the load at acoustic rate too.
         let active = self.body_load * self.joints.tension[1];
         let slope = self.slope + (self.target_slope - self.slope) * dt / (0.009 + dt);
+        let q0 = self.tension_factor();
+        let dl = p.length_mm - old.length_mm;
+        self.tension_cache = q0;
+        self.tension_len_cache = old.length_mm;
+        self.tension_mul = if count > 0 && dl != 0. {
+            chimera::math::exp(0.325 * dl / count as f64)
+        } else {
+            1.
+        };
         self.ramp = Some((count, *p, scale, active, slope));
         self.posture = old;
     }
@@ -215,6 +231,8 @@ impl Folds {
             self.scale = size;
             self.active_tension = active;
             self.slope = slope;
+            self.tension_len_cache = -1.;
+            self.tension_mul = 1.;
         }
     }
 
@@ -234,9 +252,14 @@ impl Folds {
             self.scale += (*size - self.scale) * q;
             self.active_tension += (*active - self.active_tension) * q;
             self.slope += (*slope - self.slope) * q;
+            if self.tension_len_cache >= 0. {
+                self.tension_cache *= self.tension_mul;
+                self.tension_len_cache = live.length_mm;
+            }
             *left -= 1;
             if *left == 0 {
                 self.ramp = None;
+                self.tension_mul = 1.;
             }
         }
     }
@@ -261,8 +284,8 @@ impl Folds {
         if self.slope == 0. || !self.layered {
             return [rest; 4];
         }
-        let s = (i as f64 + 0.5) / STRIPS as f64;
-        let half_change = 4. * s * (1. - s) * self.slope * self.posture.thickness_mm * 0.001;
+        const BOW: [f64; STRIPS] = [0.36, 0.84, 1.0, 0.84, 0.36];
+        let half_change = BOW[i] * self.slope * self.posture.thickness_mm * 0.001;
         // Lower, upper, body and intermediate, in the displacement layout.
         [
             rest + half_change,

@@ -30,11 +30,15 @@ const DATA: &[u8; BYTES * N_SCAN] = include_bytes!("../data/project.bin");
 
 #[inline]
 fn dot(v: &Vector, w: &Vector) -> f64 {
-    let mut sum = 0.;
-    for j in 0..N {
-        sum += v[j] * w[j];
+    // 4-lane tree reduction allows SIMD auto-vectorization without unsafe.
+    let mut s = [0.0f64; 4];
+    for j in (0..N).step_by(4) {
+        s[0] += v[j] * w[j];
+        s[1] += v[j + 1] * w[j + 1];
+        s[2] += v[j + 2] * w[j + 2];
+        s[3] += v[j + 3] * w[j + 3];
     }
-    sum
+    (s[0] + s[1]) + (s[2] + s[3])
 }
 fn mul(a: &Matrix, b: &Vector) -> Vector {
     std::array::from_fn(|i| dot(&a[i], b))
@@ -157,6 +161,7 @@ pub struct MovingField {
     ramp: Option<Box<coupling::Ramp>>,
     pub(crate) continuous: bool,
     tract_damping: f64,
+    rad_alpha: f64,
     rad_state: f64,
     decay: Vector,
     wall: Vector,
@@ -215,6 +220,12 @@ impl MovingField {
         let d = damping.clamp(0., 2.);
         if (d - self.tract_damping).abs() > 1e-9 {
             self.tract_damping = d;
+            let fc = 8200. / (1. + 0.22 * d);
+            self.rad_alpha = if d > 0. {
+                1. - chimera::math::exp(-2. * PI * fc * self.step)
+            } else {
+                0.
+            };
             self.decay = Self::parameters_damped(self.index, self.step, d).1;
             if let Some(g) = self.glide.as_mut().filter(|g| !g.moving) {
                 for i in 0..N {
@@ -243,6 +254,7 @@ impl MovingField {
             ramp: None,
             continuous: false,
             tract_damping: 0.,
+            rad_alpha: 0.,
             rad_state: 0.,
             passage: flow::Passage::new(
                 step,
@@ -657,9 +669,7 @@ impl MovingField {
     #[inline]
     pub(crate) fn diffract_outlet(&mut self, pressure: f64) -> f64 {
         if self.tract_damping > 0. {
-            let fc = 8200. / (1. + 0.22 * self.tract_damping);
-            let alpha = 1. - chimera::math::exp(-2. * PI * fc * self.step);
-            self.rad_state += alpha * (pressure - self.rad_state);
+            self.rad_state += self.rad_alpha * (pressure - self.rad_state);
             // Baffled-piston radiation levels off above ka ~ 1 rather than brickwalling
             // 8-16 kHz consonants/air on native 48 kHz recordings.
             0.65 * self.rad_state + 0.35 * pressure

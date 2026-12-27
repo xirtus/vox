@@ -67,9 +67,20 @@ fn analyze(ring: &[f64; N], first: usize) -> f64 {
         if lag < FIRST - 1 {
             continue;
         }
-        let mut dot = 0.;
-        for j in lag..N {
-            dot += x[j] * x[j - lag];
+        let a_slice = &x[lag..N];
+        let b_slice = &x[..N - lag];
+        let mut s = [0.0f64; 4];
+        let (ac, ar) = a_slice.as_chunks::<4>();
+        let (bc, br) = b_slice.as_chunks::<4>();
+        for (av, bv) in ac.iter().zip(bc) {
+            s[0] += av[0] * bv[0];
+            s[1] += av[1] * bv[1];
+            s[2] += av[2] * bv[2];
+            s[3] += av[3] * bv[3];
+        }
+        let mut dot = (s[0] + s[1]) + (s[2] + s[3]);
+        for (&av, &bv) in ar.iter().zip(br) {
+            dot += av * bv;
         }
         scores[lag] = 2. * dot / both.max(1e-12);
     }

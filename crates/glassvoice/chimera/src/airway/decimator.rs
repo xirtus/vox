@@ -54,7 +54,8 @@ impl Decimator {
 
     pub fn with_taps(factor: usize, taps_per_phase: usize) -> Self {
         let taps = if factor == 1 { 1 } else { factor * taps_per_phase + 1 };
-        let h = if factor == 1 { vec![1.0] } else { design_lowpass(taps, 0.46 / factor as f64, 8.5) };
+        let mut h = if factor == 1 { vec![1.0] } else { design_lowpass(taps, 0.46 / factor as f64, 8.5) };
+        h.reverse();
         Decimator { factor, h, buf: vec![0.0; taps * 2], pos: 0, count: 0, value: 0.0 }
     }
 
@@ -72,9 +73,18 @@ impl Decimator {
         self.count = 0;
         let start = self.pos; // oldest sample
         let b = &self.buf[start..start + n];
-        let mut acc = 0.0;
-        for i in 0..n {
-            acc += self.h[n - 1 - i] * b[i];
+        let mut s = [0.0f64; 4];
+        let (hc, hr) = self.h.as_chunks::<4>();
+        let (bc, br) = b.as_chunks::<4>();
+        for (hv, bv) in hc.iter().zip(bc) {
+            s[0] += hv[0] * bv[0];
+            s[1] += hv[1] * bv[1];
+            s[2] += hv[2] * bv[2];
+            s[3] += hv[3] * bv[3];
+        }
+        let mut acc = (s[0] + s[1]) + (s[2] + s[3]);
+        for (&hv, &bv) in hr.iter().zip(br) {
+            acc += hv * bv;
         }
         self.value = acc;
         true
