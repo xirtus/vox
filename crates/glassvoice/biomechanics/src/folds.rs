@@ -212,8 +212,9 @@ impl Folds {
         // has no inferred activation. Ramp the load at acoustic rate too.
         let active = self.body_load * self.joints.tension[1];
         let slope = self.slope + (self.target_slope - self.slope) * dt / (0.009 + dt);
+        let target_posture = *p;
         let q0 = self.tension_factor();
-        let dl = p.length_mm - old.length_mm;
+        let dl = target_posture.length_mm - old.length_mm;
         self.tension_cache = q0;
         self.tension_len_cache = old.length_mm;
         self.tension_mul = if count > 0 && dl != 0. {
@@ -221,7 +222,7 @@ impl Folds {
         } else {
             1.
         };
-        self.ramp = Some((count, *p, scale, active, slope));
+        self.ramp = Some((count, target_posture, scale, active, slope));
         self.posture = old;
     }
 
