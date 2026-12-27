@@ -317,7 +317,7 @@ mod tests {
             let strips = Strips::new(i);
             let shape = Shape::new(i);
             for (j, patches) in strips.patches.chunks(NZ).enumerate() {
-                let weights = std::array::from_fn(|k| patches[k].mass[0]);
+                let weights: [f64; NZ] = std::array::from_fn(|k| patches[k].mass[0] as f64);
                 let base = shape.lateral[j + LO];
                 for r in [MIN_RATIO, 0.12, 0.18, 0.5, 1., 1.7, 4.8, MAX_RATIO] {
                     for gaps in [

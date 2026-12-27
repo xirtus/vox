@@ -276,7 +276,6 @@ struct StillNl {
     l_inv_t: f64,
     bq: f64,
     bq_sq: f64,
-    inv_bq_sq: f64,
     inv_bq: f64,
     four_kf: f64,
     four_kb: f64,
@@ -553,7 +552,6 @@ impl BlockGeometry {
                         l_inv_t,
                         bq,
                         bq_sq,
-                        inv_bq_sq: 1.0 / bq_sq,
                         inv_bq,
                         four_kf: 4.0 * kf,
                         four_kb: 4.0 * kb,
@@ -1269,11 +1267,6 @@ impl AirwayNetwork {
         let inv_t = self.inv_t;
         let min_a = self.min_node_area;
 
-        // 1) Copy external flows and update only moving nodes / active volume sources.
-        self.flow_sum.copy_from_slice(&self.ext_flow);
-        self.ext_flow.fill(0.0);
-        let sq = self.squeeze_area;
-        let vol_on = self.enable_volume_source;
         // 1) Copy external flows and update moving-node geometry at 12 kHz (every 8 substeps),
         //    preserving exact displaced-volume rate and 96 kHz acoustics/ports/radiation.
         const GEO_STRIDE: usize = 8;
