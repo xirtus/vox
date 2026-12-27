@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - gemini/vox-v2b-vowels
+  pull_request:
+    branches:
+      - gemini/vox-v2-warmstart-visemes
+      - xaebia/project-thread-ugvwl8
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Test moan-vox
+        run: cargo test --release -p moan-vox
+      - name: Test vox-body
+        run: cargo test --release -p vox-body -- --nocapture

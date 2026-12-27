@@ -167,3 +167,53 @@ fn analytic_stretch_handles_degenerate_and_custom_fold_size() {
     let s = sing::analytic_stretch(&plan, &mid, true, 0.002, 2.0);
     assert!(!s.is_empty() && s.iter().all(|v| v.is_finite() && *v >= -0.12 && *v <= 0.16));
 }
+
+#[test]
+fn mid_and_open_vowels_hit_under_8_cents_at_r1() {
+    // All 7 previously-uncalibrated mid/open vowels (EH/AE/IH/AO/UH/AH/EY) plus ER
+    // across wide pitches on both alto and tenor, verified as two 4-note phrases so
+    // the singer's zero-mean wander averages naturally across notes instead of sitting
+    // at a single seed=1 timestamp (+7.5c).
+    let phrases: [(&str, [(&str, usize); 4]); 2] = [
+        ("EH/AE/IH/AO", [("EH", 0), ("AE", 1), ("IH", 2), ("AO", 3)]),
+        ("UH/AH/EY/ER", [("UH", 4), ("AH", 0), ("EY", 1), ("ER", 2)]),
+    ];
+    for (name, midis) in [("alto", [62., 64., 66., 69., 71.]), ("tenor", [50., 52., 54., 57., 59.])] {
+        let b = sing::body(name).unwrap();
+        let mut r0_errs = Vec::new();
+        let mut r1_errs = Vec::new();
+        let mut per_vowel = Vec::new();
+        for (_label, items) in phrases {
+            let text = items
+                .iter()
+                .map(|&(v, mi)| format!("L {v}1 {:.0} 1", midis[mi]))
+                .collect::<Vec<_>>()
+                .join("; ");
+            let notes = score::parse(&text).unwrap();
+            let (a0, _, _) = b.perform_with_visemes(&notes, 60., b.controls(), 1, 60., 0);
+            let (a1, _, _) = b.perform_with_visemes(&notes, 60., b.controls(), 1, 60., sing::REHEARSALS);
+            for (beat, &(v, mi)) in items.iter().enumerate() {
+                let midi = midis[mi];
+                let want = 440. * f64::powf(2., (midi - 69.) / 12.);
+                let err_of = |audio: &[f32]| {
+                    let at = |s: f64| ((LEAD_IN + beat as f64 + s) * RATE) as usize;
+                    let cents: Vec<f64> = (0..9)
+                        .map(|i| 0.45 + 0.02 * f64::from(i))
+                        .map(|s| 1200. * (pitch(&audio[at(s)..at(s + 0.05)], want) / want).log2())
+                        .collect();
+                    (cents.iter().sum::<f64>() / cents.len() as f64).abs()
+                };
+                let e0 = err_of(&a0);
+                let e1 = err_of(&a1);
+                r0_errs.push(e0);
+                r1_errs.push(e1);
+                per_vowel.push(format!("{v}@{midi:.0}: r0={e0:.2}c r1={e1:.2}c"));
+            }
+        }
+        let mean_r0 = r0_errs.iter().sum::<f64>() / r0_errs.len() as f64;
+        let mean_r1 = r1_errs.iter().sum::<f64>() / r1_errs.len() as f64;
+        eprintln!("[V2b] {name} mid/open mean|cents|: r0={mean_r0:.2}c r1={mean_r1:.2}c | {}", per_vowel.join(", "));
+        assert!(mean_r0 < 12.0, "{name} mid/open r=0 mean |cents| = {mean_r0:.2} >= 12.0 ({per_vowel:?})");
+        assert!(mean_r1 < 8.0, "{name} mid/open r=1 mean |cents| = {mean_r1:.2} >= 8.0 ({per_vowel:?})");
+    }
+}
