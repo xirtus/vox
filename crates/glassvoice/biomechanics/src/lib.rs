@@ -42,6 +42,16 @@ use modal::Field;
 use tongue::Tongue;
 use tract::{Mouth, SECTIONS, Shape, Transition};
 
+use std::sync::atomic::{AtomicU64, Ordering};
+pub static PROF_CTRL_NS: AtomicU64 = AtomicU64::new(0);
+pub static PROF_FOLDS_NS: AtomicU64 = AtomicU64::new(0);
+pub static PROF_AIRWAY_NS: AtomicU64 = AtomicU64::new(0);
+pub static PROF_SPATIAL_NS: AtomicU64 = AtomicU64::new(0);
+pub static PROF_WAKE_NS: AtomicU64 = AtomicU64::new(0);
+pub static PROF_TONGUE_NS: AtomicU64 = AtomicU64::new(0);
+pub static PROF_DEFORM_NS: AtomicU64 = AtomicU64::new(0);
+pub static PROF_APPROACH_NS: AtomicU64 = AtomicU64::new(0);
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Solver {
     Moving,
@@ -543,7 +553,9 @@ impl Voice {
                 };
                 let k = self.transition.step(scan, dt, duration);
                 if let Some(project) = &mut self.spatial {
+                    let tp = std::time::Instant::now();
                     project.approach(scan, k, self.control_count);
+                    PROF_APPROACH_NS.fetch_add(tp.elapsed().as_nanos() as u64, Ordering::Relaxed);
                 }
                 self.shape.approach(scan, k);
                 self.tongue.approach(scan, k);
@@ -587,6 +599,7 @@ impl Voice {
             });
             let steps = (dt * 4000.).ceil() as usize;
             let h = dt / steps as f64;
+            let tp_t = std::time::Instant::now();
             for _ in 0..steps {
                 self.mouth.lips.step(c, h, &self.shape, self.mean[29]);
                 let s = &mut self.mouth.skeleton;
@@ -606,6 +619,7 @@ impl Voice {
                 }
                 self.tongue.step(h, c, &b);
             }
+            PROF_TONGUE_NS.fetch_add(tp_t.elapsed().as_nanos() as u64, Ordering::Relaxed);
             if registered {
                 self.tongue.measure_volume();
             }
@@ -640,7 +654,9 @@ impl Voice {
                     c.fraction(IncisorJet) * c.fraction(JetMouth) * self.airway.net.noise_scale
                 };
                 project.margin.update(&self.shape, self.fs, gain);
+                let tp_d = std::time::Instant::now();
                 project.deform(&self.shape, self.control_count);
+                PROF_DEFORM_NS.fetch_add(tp_d.elapsed().as_nanos() as u64, Ordering::Relaxed);
             }
             if let Some(grid) = &mut self.volume {
                 grid.deform(&self.shape, self.control_count);
@@ -694,7 +710,9 @@ impl Voice {
         for sample in out {
             for _ in 0..self.dec.factor {
                 if self.remaining == 0 {
+                    let tp = std::time::Instant::now();
                     self.control();
+                    PROF_CTRL_NS.fetch_add(tp.elapsed().as_nanos() as u64, Ordering::Relaxed);
                 }
                 self.remaining -= 1;
                 let net = &mut self.airway;
@@ -710,7 +728,9 @@ impl Voice {
                     net.sub() - net.supra(),
                     self.filtered.fraction(JetLoad),
                 );
+                let tp_f = std::time::Instant::now();
                 let raw_area = self.folds.step(dt, net.sub(), net.supra());
+                PROF_FOLDS_NS.fetch_add(tp_f.elapsed().as_nanos() as u64, Ordering::Relaxed);
                 let chink_area = self.filtered.fraction(GlottalChink) * 0.06;
                 let area = if self.filtered[ReturnPhase] > 0. {
                     let tau = self.filtered[ReturnPhase] * 1e-6;
@@ -738,12 +758,15 @@ impl Voice {
                 if lower != 0. {
                     net.net.ext_flow[net.trachea.last_node()] -= lower;
                 }
+                let tp_a = std::time::Instant::now();
                 let mut y = net.step(palv, area);
+                PROF_AIRWAY_NS.fetch_add(tp_a.elapsed().as_nanos() as u64, Ordering::Relaxed);
                 if let Some(field) = &mut self.field {
                     y = field.step(net.flow()) * self.fs;
                     net.net
                         .set_fixed_pressure(net.port3d.unwrap(), field.below * 10.);
                 } else if let Some(project) = &mut self.spatial {
+                    let tp_w = std::time::Instant::now();
                     let wake = self.wake.pressure_shaped(
                         dt,
                         net.flow(),
@@ -757,11 +780,14 @@ impl Voice {
                         self.filtered.fraction(JetClarity),
                         chink_area,
                     );
+                    PROF_WAKE_NS.fetch_add(tp_w.elapsed().as_nanos() as u64, Ordering::Relaxed);
+                    let tp_s = std::time::Instant::now();
                     let cavity_oral =
                         project.step_with_wake(net.flow() - upper, net.net.u[net.velum], wake)
                             * self.fs;
                     let oral = project.diffract_outlet(cavity_oral)
                         + project.margin.pressure(project.flow, self.fs);
+                    PROF_SPATIAL_NS.fetch_add(tp_s.elapsed().as_nanos() as u64, Ordering::Relaxed);
                     observe_mouth(oral);
                     y += oral;
                     // A compact monopole for the vibrating soft walls, as in

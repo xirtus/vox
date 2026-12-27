@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - gemini/vox-unified-v3-rt
+  pull_request:
+    branches:
+      - gemini/vox-v2-warmstart-visemes
+      - xaebia/project-thread-ugvwl8
+      - main
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Test moan-vox
+        run: cargo test --release -p moan-vox
+      - name: Test vox-body
+        run: cargo test --release -p vox-body -- --nocapture
+      - name: Profile 4.0s synthesis (single-threaded)
+        run: cargo test --release -p vox-body --test sings synth_4s_realtime_factor -- --exact --nocapture
+      - name: Benchmark vox-sing CLI (4.0s audio)
+        run: cargo run --release -p vox-body -- body alto "M AA1 62 1; T UW1 66 1; - 69 1," /tmp/m7_bench.wav --bpm 60 --sounds /tmp/m7_bench.csv && head -n 10 /tmp/m7_bench.csv
