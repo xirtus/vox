@@ -319,7 +319,7 @@ impl BlockGeometry {
             still_nl: Vec::with_capacity(net.n_branches),
             dyn_series: Vec::with_capacity(net.n_branches),
             dyn_series_cache: Vec::with_capacity(net.n_branches),
-            dyn_ports: Vec::with_capacity(8),
+            dyn_ports: Vec::with_capacity(net.port_specs.iter().filter(|s| s.is_some()).count()),
             still_walls: Vec::with_capacity(net.n_nodes),
             dyn_walls: Vec::with_capacity(net.n_nodes),
             simple_nodes: Vec::with_capacity(net.n_nodes),

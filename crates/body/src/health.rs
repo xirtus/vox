@@ -142,6 +142,9 @@ impl VoiceHealth {
         if self.non_finite > 0 {
             return Err(format!("{} non-finite samples", self.non_finite));
         }
+        if self.clipped > 0 {
+            return Err(format!("clipped audio ({} samples, peak={:.3})", self.clipped, self.peak));
+        }
         if self.rms < 1e-3 {
             return Err(format!("nearly silent (rms={:.5})", self.rms));
         }
@@ -182,8 +185,13 @@ mod tests {
         dc.iter_mut().for_each(|s| *s += 0.2);
         assert!(VoiceHealth::measure(&dc, 0.2, 0.8, 220.0).check().is_err());
 
-        let mut nan = clean;
+        let mut nan = clean.clone();
         nan[100] = f32::NAN;
         assert!(VoiceHealth::measure(&nan, 0.2, 0.8, 220.0).check().is_err());
+
+        let clipped: Vec<f32> = clean.iter().map(|&s| (s * 4.0).clamp(-1.0, 1.0)).collect();
+        let hc = VoiceHealth::measure(&clipped, 0.2, 0.8, 220.0);
+        assert!(hc.clipped > 0, "{hc:?}");
+        assert!(hc.check().is_err(), "{hc:?}");
     }
 }

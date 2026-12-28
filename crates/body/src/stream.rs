@@ -139,6 +139,51 @@ impl StreamFrame {
     }
 }
 
+fn emit_frame_visemes(
+    segments: &[PlannedSegment],
+    t_start: f64,
+    n: usize,
+    amp: f32,
+    last_viseme: &mut Option<u8>,
+    visemes: &mut Vec<StreamViseme>,
+) {
+    let push_transition = |out: &mut Vec<StreamViseme>, last_id: &mut Option<u8>, off: usize, id: u8, a: f32| {
+        if out.len() >= MAX_FRAME_VISEMES || off >= n {
+            return;
+        }
+        if *last_id != Some(id) {
+            out.push(StreamViseme { offset_samples: off as u16, phoneme_id: id.min(14), amp: a.clamp(0.0, 1.0) });
+            *last_id = Some(id);
+        }
+    };
+    let off_of = |t: f64| -> usize {
+        if t <= t_start {
+            0
+        } else {
+            ((t - t_start) * RATE).round().clamp(0.0, n.saturating_sub(1) as f64) as usize
+        }
+    };
+    let t_end = t_start + n as f64 / RATE;
+    let gap_eps = 1.0 / RATE;
+    let mut cursor = t_start;
+    for seg in segments {
+        if seg.t1 <= t_start || seg.t0 >= t_end {
+            continue;
+        }
+        let s0 = seg.t0.max(t_start);
+        let s1 = seg.t1.min(t_end);
+        if s0 - cursor > gap_eps {
+            push_transition(visemes, last_viseme, off_of(cursor), 0, 0.0);
+        }
+        let id = if seg.kind == "breath" { 0 } else { ipa_to_foreplay_viseme_id(&seg.ipa) };
+        push_transition(visemes, last_viseme, off_of(s0), id, amp);
+        cursor = cursor.max(s1);
+    }
+    if t_end - cursor > gap_eps {
+        push_transition(visemes, last_viseme, off_of(cursor), 0, 0.0);
+    }
+}
+
 /// Incremental `20 ms` singing streamer driving a live simulated vocal tract.
 pub struct BodyStreamer {
     voice: Voice,
@@ -176,6 +221,7 @@ impl BodyStreamer {
         }
         voice.rehearse(stretch);
         let total_samples = (seconds * RATE).max(0.0) as usize;
+        voice.reserve_take(((seconds + 0.5) / step).ceil().max(0.0) as usize + 64);
         Self {
             voice,
             segments,
@@ -244,35 +290,7 @@ impl BodyStreamer {
         let full_viseme = mouth.to_viseme_frame(mid_ipa, amp);
 
         visemes.clear();
-        let push_transition = |out: &mut Vec<StreamViseme>, last_id: &mut Option<u8>, off: usize, id: u8, a: f32| {
-            if out.len() >= MAX_FRAME_VISEMES || off >= n {
-                return;
-            }
-            if *last_id != Some(id) {
-                out.push(StreamViseme { offset_samples: off as u16, phoneme_id: id.min(14), amp: a.clamp(0.0, 1.0) });
-                *last_id = Some(id);
-            }
-        };
-
-        let mut matched_seg = false;
-        for seg in &self.segments {
-            if seg.t1 <= t_start || seg.t0 >= t_end {
-                continue;
-            }
-            matched_seg = true;
-            let id = if seg.kind == "breath" { 0 } else { ipa_to_foreplay_viseme_id(&seg.ipa) };
-            let off = if seg.t0 <= t_start {
-                0
-            } else {
-                ((seg.t0 - t_start) * RATE).round().clamp(0.0, (n.saturating_sub(1)) as f64) as usize
-            };
-            push_transition(visemes, &mut self.last_viseme, off, id, amp);
-        }
-        if !matched_seg && busy <= 0.01 {
-            push_transition(visemes, &mut self.last_viseme, 0, 0, 0.0);
-        } else if visemes.is_empty() && self.last_viseme.is_none() {
-            push_transition(visemes, &mut self.last_viseme, 0, full_viseme.phoneme_id, amp);
-        }
+        emit_frame_visemes(&self.segments, t_start, n, amp, &mut self.last_viseme, visemes);
 
         self.pos += n;
         Some((n, self.epoch, mouth, full_viseme))
@@ -335,5 +353,34 @@ mod tests {
         let bad_v = StreamViseme { offset_samples: FRAME_SAMPLES as u16, phoneme_id: 5, amp: 0.5 }.pack();
         bad_off[20..28].copy_from_slice(&bad_v.to_le_bytes());
         assert!(StreamFrame::decode_voxs1(&bad_off).is_err());
+    }
+
+    #[test]
+    fn inter_phrase_gap_emits_silence_and_retriggers_same_vowel() {
+        let segs = vec![
+            PlannedSegment { ipa: "ɑː".into(), kind: "vowel".into(), t0: 0.60, t1: 1.00, stress: Some(1) },
+            PlannedSegment { ipa: "ɑː".into(), kind: "vowel".into(), t0: 1.45, t1: 1.85, stress: Some(1) },
+        ];
+        let mut last = None;
+        let mut out = Vec::with_capacity(MAX_FRAME_VISEMES);
+
+        // Frame covering phrase 1 end (1.00) -> mid-frame gap must emit SIL (0).
+        emit_frame_visemes(&segs, 0.99, FRAME_SAMPLES, 0.8, &mut last, &mut out);
+        assert_eq!(out.len(), 2, "{out:?}");
+        assert_eq!(out[0].phoneme_id, 10);
+        assert_eq!(out[1].phoneme_id, 0);
+        assert_eq!(out[1].offset_samples, 480);
+
+        // Frame inside the breath gap emits no duplicate SIL.
+        out.clear();
+        emit_frame_visemes(&segs, 1.10, FRAME_SAMPLES, 0.0, &mut last, &mut out);
+        assert!(out.is_empty(), "{out:?}");
+
+        // Frame starting phrase 2 with the same vowel re-triggers viseme 10.
+        out.clear();
+        emit_frame_visemes(&segs, 1.44, FRAME_SAMPLES, 0.75, &mut last, &mut out);
+        assert_eq!(out.len(), 1, "{out:?}");
+        assert_eq!(out[0].phoneme_id, 10);
+        assert_eq!(out[0].offset_samples, 480);
     }
 }
