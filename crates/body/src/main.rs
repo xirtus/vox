@@ -2,6 +2,7 @@
 use moan_vox::{pronounce::arpabet_token_to_phonemes, PhonemeEvent, PmsInstrument, VocalSynth, VocalVoiceKind};
 use std::{path::Path, process::ExitCode, time::Instant};
 use vox_body::{
+    cast::CastCatalog,
     health::VoiceHealth,
     morph::{morph_controls, MorphSpec},
     mouth::{Mouth, VisemeFrame},
@@ -15,6 +16,7 @@ const USAGE: &str = "vox-sing: sing a melody with a simulated body
   vox-sing voices
   vox-sing body <voice> <score.txt | \"notes\"> <out.wav> [--bpm N] [--seed N] [--set Name=value]... [--vibrato cents] [--rehearse takes] [--mouth out.csv] [--visemes out.csv] [--sounds out.csv]
   vox-sing morph <0.0..=1.0 | seed:N> <score.txt | \"notes\"> <out.wav> [--tract N] [--bright N] [--breath N] [--bpm N] [--seed N]
+  vox-sing cast <catalog.csv> <id> <score.txt | \"notes\"> <out.wav> [--bpm N] [--seed N] [--rehearse takes]
   vox-sing stream <voice> <score.txt | \"notes\"> <out.voxs1> [--bpm N] [--seed N] [--rehearse takes]
   vox-sing choir <\"voice:notes|voice:notes|...\"> <out.wav> [--bpm N] [--seed N] [--rehearse takes]
   vox-sing health <voice> <score.txt | \"notes\"> [--bpm N] [--seed N] [--rehearse takes]
@@ -50,6 +52,9 @@ fn run(args: &[String]) -> Result<(), String> {
             println!("tube  {:<12} {name}", *k as usize);
         }
         return Ok(());
+    }
+    if let ["cast", catalog_path, id, notes, out, rest @ ..] = args.as_slice() {
+        return run_cast(catalog_path, id, notes, out, rest);
     }
     if let ["choir", spec, out, rest @ ..] = args.as_slice() {
         return run_choir(spec, out, rest);
@@ -267,6 +272,34 @@ fn run_morph(spec_arg: &str, notes_arg: &str, out: &str, rest: &[&str]) -> Resul
         spec.tract_scale,
         spec.brightness,
         spec.breathiness,
+        made / took.max(1e-6)
+    );
+    Ok(())
+}
+
+fn run_cast(catalog_path: &str, id: &str, notes_arg: &str, out: &str, rest: &[&str]) -> Result<(), String> {
+    let (bpm, seed, rehearsals) = parse_common_flags(rest)?;
+    let cat = CastCatalog::from_file(Path::new(catalog_path))?;
+    let voice = cat.by_id(id).ok_or(format!("unknown cast id '{id}' in {catalog_path}"))?;
+    let notes = read_score_arg(notes_arg)?;
+    let (anchor, controls) = voice.materialize();
+    let clock = Instant::now();
+    let (mut audio, _, _, _) = anchor.perform_all(&notes, bpm, controls, seed, 60., rehearsals);
+    let peak = audio.iter().fold(0f32, |m, x| m.max(x.abs()));
+    if peak <= 0. || !peak.is_finite() {
+        return Err("the cast voice made no sound".into());
+    }
+    audio.iter_mut().for_each(|x| *x *= 0.8 / peak);
+    moan_vox::wav::write_wav_mono_f32(Path::new(out), RATE as u32, &audio)?;
+    let (made, took) = (audio.len() as f64 / RATE, clock.elapsed().as_secs_f64());
+    println!(
+        "{out}: id={} ({}, {}, {}) reg={:.2} anchor={} {made:.1}s in {took:.2}s ({:.2}x RT)",
+        voice.id,
+        voice.source,
+        voice.accent,
+        voice.license,
+        voice.spec.register,
+        anchor.name,
         made / took.max(1e-6)
     );
     Ok(())
