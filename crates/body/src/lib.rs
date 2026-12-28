@@ -6,6 +6,8 @@
 //! on Chimera (Jameson Hodge); both are in `crates/glassvoice` under the MIT license.
 
 pub mod health;
+pub mod live;
+pub mod morph;
 pub mod mouth;
 pub mod score;
 pub mod sing;

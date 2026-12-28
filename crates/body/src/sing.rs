@@ -427,43 +427,41 @@ fn classify_vowel_ipa(ipa: &str) -> Option<VowelClass> {
     }
 }
 
-/// Active vowel class at `t`, holding the current/previous vowel through consonants
+/// Active vowel IPA at `t`, holding the current/previous vowel through consonants
 /// and looking slightly ahead during pre-vowel onset consonants and vowel-to-vowel
 /// glides (so diphthong offglides like `/eɪ/` -> `/i/` pre-stretch before the tongue rises).
-fn vowel_class_at(segments: &[PlannedSegment], t: f64) -> VowelClass {
-    let mut prev: Option<VowelClass> = None;
+fn vowel_ipa_at(segments: &[PlannedSegment], t: f64) -> &str {
+    let mut prev: Option<&str> = None;
     for (idx, seg) in segments.iter().enumerate() {
         if let Some(vc) = classify_vowel_ipa(&seg.ipa) {
             if t >= seg.t0 && t <= seg.t1 {
                 if seg.t1 - t < 0.08 {
-                    if let Some(next_vc) = segments.get(idx + 1).and_then(|n| classify_vowel_ipa(&n.ipa)) {
-                        if matches!(next_vc, VowelClass::Iy | VowelClass::Uw) && next_vc != vc {
-                            return next_vc;
+                    if let Some(next_seg) = segments.get(idx + 1) {
+                        if let Some(next_vc) = classify_vowel_ipa(&next_seg.ipa) {
+                            if matches!(next_vc, VowelClass::Iy | VowelClass::Uw) && next_vc != vc {
+                                return &next_seg.ipa;
+                            }
                         }
                     }
                 }
-                return vc;
+                return &seg.ipa;
             }
             if seg.t0 > t {
                 return match prev {
                     Some(p) if seg.t0 - t > 0.12 => p,
-                    _ => vc,
+                    _ => &seg.ipa,
                 };
             }
-            prev = Some(vc);
+            prev = Some(&seg.ipa);
         }
     }
-    prev.unwrap_or(VowelClass::Aa)
+    prev.unwrap_or("ɑ")
 }
 
-/// Analytic initial fold-stretch `trim` curve for every control step of `plan`,
-/// eliminating blind rehearsal renders required to converge from 66 cents.
-///
-/// Uses the exact `ControlKey::F0` pitch schedule (cosine `activation` with the
-/// +29 ms mechanical lookahead from `chimera_biomechanics::score`) and body- +
-/// per-vowel `(ln(f0/ref), trim)` knots measured on the 3-cover vocal fold model
-/// (`FoldSize` blends smoothly across bodies).
-pub fn analytic_stretch(plan: &Plan, controls: &Controls, woman: bool, step: f64, seconds: f64) -> Vec<f64> {
+/// Single-point analytic fold-stretch `trim` lookup shared by `analytic_stretch`
+/// (scored singing) and `LiveSinger` (real-time MIDI/MPE singing).
+#[must_use]
+pub fn analytic_trim_for_pitch(controls: &Controls, f0_hz: f64, vowel_ipa: &str, t_phrase: f64) -> f64 {
     // Alto `ref = 2350 / 11.8 * sqrt(0.768) = 174.5286 Hz`; knots at m = 62, 64, 66, 69, 71.
     const AX: [f64; 5] = [0.52035, 0.63587, 0.75140, 0.92469, 1.04021];
     // Tenor `ref = 2350 / 17.2 * sqrt(0.760) = 119.1088 Hz`; knots at m = 50, 52, 54, 57, 59.
@@ -503,15 +501,78 @@ pub fn analytic_stretch(plan: &Plan, controls: &Controls, woman: bool, step: f64
         (1.19121, 0.02013),
     ];
 
+    let fsize = controls[FoldSize].max(1.0);
+    let fstiff = controls.fraction(FoldStiffness).max(1e-4);
+    let reference = 2350.0 / fsize * fstiff.sqrt();
+    let w_alto = ((17.2 - fsize) / (17.2 - 11.8)).clamp(0.0, 1.0);
+    let ratio = (f0_hz.max(40.0) / reference).clamp(0.5, 5.0);
+    let ln_r = ratio.ln();
+    let vc = classify_vowel_ipa(vowel_ipa).unwrap_or(VowelClass::Aa);
+    let (ta, tt) = match vc {
+        VowelClass::Aa => (interp_knots(ALTO_AA_EXT, ln_r), interp_knots(TENOR_AA_EXT, ln_r)),
+        VowelClass::Eh => (
+            interp5(&AX, &[0.0112, 0.0101, 0.0089, 0.0111, 0.0139], ln_r),
+            interp5(&TX, &[-0.0005, 0.0032, 0.0063, 0.0159, 0.0186], ln_r),
+        ),
+        VowelClass::Ae => (
+            interp5(&AX, &[0.0114, 0.0111, 0.0099, 0.0121, 0.0151], ln_r),
+            interp5(&TX, &[0.0002, 0.0030, 0.0072, 0.0110, 0.0191], ln_r),
+        ),
+        VowelClass::Ah => (
+            interp5(&AX, &[0.0079, 0.0043, 0.0026, 0.0020, 0.0061], ln_r),
+            interp5(&TX, &[-0.0017, 0.0014, 0.0052, 0.0108, 0.0224], ln_r),
+        ),
+        VowelClass::Ao => (
+            interp5(&AX, &[0.0035, 0.0022, 0.0017, 0.0027, 0.0083], ln_r),
+            interp5(&TX, &[0.0008, 0.0033, 0.0092, 0.0194, 0.0156], ln_r),
+        ),
+        VowelClass::Ow => (
+            interp5(&AX, &[0.0031, 0.0027, 0.0022, 0.0054, 0.0156], ln_r),
+            interp5(&TX, &[0.0039, 0.0115, 0.0153, 0.0099, 0.0092], ln_r),
+        ),
+        VowelClass::Er => (
+            interp5(&AX, &[0.0042, 0.0044, 0.0049, 0.0075, 0.0173], ln_r),
+            interp5(&TX, &[0.0006, 0.0080, 0.0145, 0.0134, 0.0109], ln_r),
+        ),
+        VowelClass::Ey => (
+            interp5(&AX, &[0.0033, 0.0028, 0.0030, 0.0175, 0.0351], ln_r),
+            interp5(&TX, &[0.0040, 0.0115, 0.0157, 0.0105, 0.0095], ln_r),
+        ),
+        VowelClass::Ih => (
+            interp5(&AX, &[0.0066, 0.0066, 0.0063, 0.0107, 0.0326], ln_r),
+            interp5(&TX, &[0.0006, 0.0077, 0.0149, 0.0150, 0.0121], ln_r),
+        ),
+        VowelClass::Uh => (
+            interp5(&AX, &[0.0030, 0.0026, 0.0017, 0.0063, 0.0293], ln_r),
+            interp5(&TX, &[0.0051, 0.0126, 0.0153, 0.0088, 0.0093], ln_r),
+        ),
+        VowelClass::Uw => (
+            interp5(&AX, &[0.0037, 0.0036, 0.0043, 0.0235, 0.0408], ln_r),
+            interp5(&TX, &[0.0092, 0.0095, 0.0071, 0.0066, 0.0087], ln_r),
+        ),
+        VowelClass::Iy => (
+            interp5(&AX, &[0.0046, 0.0125, 0.0261, 0.0466, 0.0529], ln_r),
+            interp5(&TX, &[0.0095, 0.0101, 0.0080, 0.0078, 0.0102], ln_r),
+        ),
+    };
+    let breath_comp = (0.00030 * (t_phrase - 0.5).max(0.0).powi(2)).min(0.0045);
+    (w_alto * ta + (1.0 - w_alto) * tt + breath_comp).clamp(-0.12, 0.16)
+}
+
+/// Analytic initial fold-stretch `trim` curve for every control step of `plan`,
+/// eliminating blind rehearsal renders required to converge from 66 cents.
+///
+/// Uses the exact `ControlKey::F0` pitch schedule (cosine `activation` with the
+/// +29 ms mechanical lookahead from `chimera_biomechanics::score`) and body- +
+/// per-vowel `(ln(f0/ref), trim)` knots measured on the 3-cover vocal fold model
+/// (`FoldSize` blends smoothly across bodies).
+pub fn analytic_stretch(plan: &Plan, controls: &Controls, woman: bool, step: f64, seconds: f64) -> Vec<f64> {
     if step <= 0.0 || !step.is_finite() || seconds <= 0.0 {
         return Vec::new();
     }
     let fsize = controls[FoldSize].max(1.0);
     let fstiff = controls.fraction(FoldStiffness).max(1e-4);
     let reference = 2350.0 / fsize * fstiff.sqrt();
-    // Smooth blend weight by FoldSize (alto=11.8 -> 1.0, tenor=17.2 -> 0.0) so custom
-    // `--set FoldSize=...` voices interpolate smoothly instead of snapping.
-    let w_alto = ((17.2 - fsize) / (17.2 - 11.8)).clamp(0.0, 1.0);
     let _ = woman;
 
     let n = ((seconds / step).ceil() as usize).saturating_add(4);
@@ -546,60 +607,8 @@ pub fn analytic_stretch(plan: &Plan, controls: &Controls, woman: bool, step: f64
         if wsum > 0.03 {
             f0 = sum / wsum;
         }
-        let ratio = (f0 / reference).clamp(0.5, 5.0);
-        let ln_r = ratio.ln();
-        let vc = vowel_class_at(&plan.segments, t_look);
-        let (ta, tt) = match vc {
-            VowelClass::Aa => (interp_knots(ALTO_AA_EXT, ln_r), interp_knots(TENOR_AA_EXT, ln_r)),
-            VowelClass::Eh => (
-                interp5(&AX, &[0.0112, 0.0101, 0.0089, 0.0111, 0.0139], ln_r),
-                interp5(&TX, &[-0.0005, 0.0032, 0.0063, 0.0159, 0.0186], ln_r),
-            ),
-            VowelClass::Ae => (
-                interp5(&AX, &[0.0114, 0.0111, 0.0099, 0.0121, 0.0151], ln_r),
-                interp5(&TX, &[0.0002, 0.0030, 0.0072, 0.0110, 0.0191], ln_r),
-            ),
-            VowelClass::Ah => (
-                interp5(&AX, &[0.0079, 0.0043, 0.0026, 0.0020, 0.0061], ln_r),
-                interp5(&TX, &[-0.0017, 0.0014, 0.0052, 0.0108, 0.0224], ln_r),
-            ),
-            VowelClass::Ao => (
-                interp5(&AX, &[0.0035, 0.0022, 0.0017, 0.0027, 0.0083], ln_r),
-                interp5(&TX, &[0.0008, 0.0033, 0.0092, 0.0194, 0.0156], ln_r),
-            ),
-            VowelClass::Ow => (
-                interp5(&AX, &[0.0031, 0.0027, 0.0022, 0.0054, 0.0156], ln_r),
-                interp5(&TX, &[0.0039, 0.0115, 0.0153, 0.0099, 0.0092], ln_r),
-            ),
-            VowelClass::Er => (
-                interp5(&AX, &[0.0042, 0.0044, 0.0049, 0.0075, 0.0173], ln_r),
-                interp5(&TX, &[0.0006, 0.0080, 0.0145, 0.0134, 0.0109], ln_r),
-            ),
-            VowelClass::Ey => (
-                interp5(&AX, &[0.0033, 0.0028, 0.0030, 0.0175, 0.0351], ln_r),
-                interp5(&TX, &[0.0040, 0.0115, 0.0157, 0.0105, 0.0095], ln_r),
-            ),
-            VowelClass::Ih => (
-                interp5(&AX, &[0.0066, 0.0066, 0.0063, 0.0107, 0.0326], ln_r),
-                interp5(&TX, &[0.0006, 0.0077, 0.0149, 0.0150, 0.0121], ln_r),
-            ),
-            VowelClass::Uh => (
-                interp5(&AX, &[0.0030, 0.0026, 0.0017, 0.0063, 0.0293], ln_r),
-                interp5(&TX, &[0.0051, 0.0126, 0.0153, 0.0088, 0.0093], ln_r),
-            ),
-            VowelClass::Uw => (
-                interp5(&AX, &[0.0037, 0.0036, 0.0043, 0.0235, 0.0408], ln_r),
-                interp5(&TX, &[0.0092, 0.0095, 0.0071, 0.0066, 0.0087], ln_r),
-            ),
-            VowelClass::Iy => (
-                interp5(&AX, &[0.0046, 0.0125, 0.0261, 0.0466, 0.0529], ln_r),
-                interp5(&TX, &[0.0095, 0.0101, 0.0080, 0.0078, 0.0102], ln_r),
-            ),
-        };
-        // Compensate subglottal-pressure pitch droop as lung volume empties across a phrase
-        // (Titze 1989: df0/dPs drops ~0 -> -2.5 -> -5.3 -> -21.6 c over 3.5 s without inhaling).
-        let breath_comp = (0.00030 * (t_phrase - 0.5).max(0.0).powi(2)).min(0.0045);
-        let raw = (w_alto * ta + (1.0 - w_alto) * tt + breath_comp).clamp(-0.12, 0.16);
+        let ipa = vowel_ipa_at(&plan.segments, t_look);
+        let raw = analytic_trim_for_pitch(controls, f0, ipa, t_phrase);
         smoothed = if i == 0 { raw } else { smoothed + alpha * (raw - smoothed) };
         stretch.push(smoothed);
     }

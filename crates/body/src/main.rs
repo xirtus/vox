@@ -3,6 +3,7 @@ use moan_vox::{pronounce::arpabet_token_to_phonemes, PhonemeEvent, PmsInstrument
 use std::{path::Path, process::ExitCode, time::Instant};
 use vox_body::{
     health::VoiceHealth,
+    morph::{morph_controls, MorphSpec},
     mouth::{Mouth, VisemeFrame},
     score::{self, is_vowel, Note},
     sing::{self, LEAD_IN, RATE},
@@ -13,6 +14,7 @@ const USAGE: &str = "vox-sing: sing a melody with a simulated body
 
   vox-sing voices
   vox-sing body <voice> <score.txt | \"notes\"> <out.wav> [--bpm N] [--seed N] [--set Name=value]... [--vibrato cents] [--rehearse takes] [--mouth out.csv] [--visemes out.csv] [--sounds out.csv]
+  vox-sing morph <0.0..=1.0 | seed:N> <score.txt | \"notes\"> <out.wav> [--tract N] [--bright N] [--breath N] [--bpm N] [--seed N]
   vox-sing stream <voice> <score.txt | \"notes\"> <out.voxs1> [--bpm N] [--seed N] [--rehearse takes]
   vox-sing choir <\"voice:notes|voice:notes|...\"> <out.wav> [--bpm N] [--seed N] [--rehearse takes]
   vox-sing health <voice> <score.txt | \"notes\"> [--bpm N] [--seed N] [--rehearse takes]
@@ -60,6 +62,9 @@ fn run(args: &[String]) -> Result<(), String> {
     };
     if *engine == "stream" {
         return run_stream(voice, notes, out, rest);
+    }
+    if *engine == "morph" {
+        return run_morph(voice, notes, out, rest);
     }
     let text = if Path::new(notes).is_file() {
         std::fs::read_to_string(notes).map_err(|e| format!("{notes}: {e}"))?
@@ -219,6 +224,51 @@ fn run_choir(spec: &str, out: &str, rest: &[&str]) -> Result<(), String> {
     let made = left.len() as f64 / RATE;
     let took = clock.elapsed().as_secs_f64();
     println!("{out}: {} voices, {made:.1}s stereo sung in {took:.2}s ({:.2}x RT)", parts.len(), made / took.max(1e-6));
+    Ok(())
+}
+
+fn run_morph(spec_arg: &str, notes_arg: &str, out: &str, rest: &[&str]) -> Result<(), String> {
+    let mut spec = if let Some(seed_s) = spec_arg.strip_prefix("seed:") {
+        let seed: u64 = seed_s.parse().map_err(|_| format!("invalid seed: {seed_s}"))?;
+        MorphSpec::from_seed(seed)
+    } else {
+        let reg: f64 = spec_arg.parse().map_err(|_| format!("expected 0.0..=1.0 or seed:N, got {spec_arg}"))?;
+        MorphSpec { register: reg.clamp(0.0, 1.0), ..Default::default() }
+    };
+    let (mut bpm, mut seed, mut rehearsals) = (90.0, 1u32, sing::REHEARSALS);
+    for pair in rest.chunks(2) {
+        let [flag, value] = pair else { return Err(format!("{} needs a value", pair[0])) };
+        let number = |v: &str| v.parse::<f64>().map_err(|_| format!("{flag}: {v} is not a number"));
+        match *flag {
+            "--tract" => spec.tract_scale = number(value)?,
+            "--bright" => spec.brightness = number(value)?,
+            "--breath" => spec.breathiness = number(value)?,
+            "--bpm" => bpm = number(value)?.clamp(20., 300.),
+            "--seed" => seed = number(value)? as u32,
+            "--rehearse" => rehearsals = number(value)?.clamp(0., 20.) as usize,
+            _ => return Err(format!("unknown option {flag}\n\n{USAGE}")),
+        }
+    }
+    let notes = read_score_arg(notes_arg)?;
+    let (anchor, controls) = morph_controls(spec);
+    let clock = Instant::now();
+    let (mut audio, _, _, _) = anchor.perform_all(&notes, bpm, controls, seed, 60., rehearsals);
+    let peak = audio.iter().fold(0f32, |m, x| m.max(x.abs()));
+    if peak <= 0. || !peak.is_finite() {
+        return Err("the morphed voice made no sound".into());
+    }
+    audio.iter_mut().for_each(|x| *x *= 0.8 / peak);
+    moan_vox::wav::write_wav_mono_f32(Path::new(out), RATE as u32, &audio)?;
+    let (made, took) = (audio.len() as f64 / RATE, clock.elapsed().as_secs_f64());
+    println!(
+        "{out}: reg={:.2} anchor={} tract={:.2} bright={:+.2} breath={:+.2} {made:.1}s in {took:.2}s ({:.2}x RT)",
+        spec.register,
+        anchor.name,
+        spec.tract_scale,
+        spec.brightness,
+        spec.breathiness,
+        made / took.max(1e-6)
+    );
     Ok(())
 }
 
