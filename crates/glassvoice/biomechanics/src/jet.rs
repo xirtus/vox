@@ -56,6 +56,11 @@ pub(crate) struct Wake {
     large: f64,
     hp: f64,
     lp: f64,
+    hp_hz_cache: f64,
+    hp_a_cache: f64,
+    lp_hz_cache: f64,
+    lp_a_cache: f64,
+    dt_cache: f64,
 }
 
 impl Wake {
@@ -66,6 +71,11 @@ impl Wake {
             large: 0.,
             hp: 0.,
             lp: 0.,
+            hp_hz_cache: -1.,
+            hp_a_cache: 0.,
+            lp_hz_cache: -1.,
+            lp_a_cache: 0.,
+            dt_cache: -1.,
         }
     }
 
@@ -147,20 +157,31 @@ impl Wake {
         };
         let eddy_raw = self.eddies(dt, travel);
         let eddy = if clarity > 0. {
+            if dt != self.dt_cache {
+                self.dt_cache = dt;
+                self.hp_hz_cache = -1.;
+                self.lp_hz_cache = -1.;
+            }
             let hp_hz = if chink_area > 0. {
                 110. + 60. * clarity.min(1.5)
             } else {
                 160. + 140. * clarity.min(1.5)
             };
-            let a_hp = 1. - chimera::math::exp(-2. * chimera::math::PI * hp_hz * dt);
-            self.hp += a_hp * (eddy_raw - self.hp);
+            if hp_hz != self.hp_hz_cache {
+                self.hp_hz_cache = hp_hz;
+                self.hp_a_cache = 1. - chimera::math::exp(-2. * chimera::math::PI * hp_hz * dt);
+            }
+            self.hp += self.hp_a_cache * (eddy_raw - self.hp);
             let mut e = eddy_raw - self.hp;
             if chink_area > 0. {
                 // Warm convective turbulence roll-off (~1.6 kHz) matching human
                 // whispered breath (-6 dB/oct above F2 after lip diffraction).
                 let lp_hz = 1550. + 550. * (1. - chink_w);
-                let a_lp = 1. - chimera::math::exp(-2. * chimera::math::PI * lp_hz * dt);
-                self.lp += a_lp * (e - self.lp);
+                if lp_hz != self.lp_hz_cache {
+                    self.lp_hz_cache = lp_hz;
+                    self.lp_a_cache = 1. - chimera::math::exp(-2. * chimera::math::PI * lp_hz * dt);
+                }
+                self.lp += self.lp_a_cache * (e - self.lp);
                 e = self.lp * 2.1;
             }
             e * (1. + 0.35 * clarity.min(1.5))

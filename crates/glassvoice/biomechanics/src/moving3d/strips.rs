@@ -15,25 +15,26 @@ const DATA: &[u8] = include_bytes!("../../data/strips.bin");
 const LO: usize = 5;
 const HI: usize = 31;
 const PACKED: usize = N * (N + 1) / 2;
-type Packed = [f64; PACKED];
+type Packed = [f32; PACKED];
 
 // Data generated from the same eigenvectors as the pressure modes in
 // modes.json. Expand quantized positive factors once, before rendering.
 fn read(data: &mut &[u8]) -> Packed {
     let n = data[0] as usize;
     *data = &data[1..];
-    let mut gram = [0.; PACKED];
+    let mut gram = [0f32; PACKED];
     for i in 0..n {
-        let step = f32::from_le_bytes(data[4 * i..4 * i + 4].try_into().unwrap()) as f64;
-        let mut v = ZERO;
+        let step = f32::from_le_bytes(data[4 * i..4 * i + 4].try_into().unwrap());
+        let mut v = [0f32; N];
         let at = 4 * n + 2 * i * N;
         for (x, pair) in v.iter_mut().zip(data[at..].chunks_exact(2)) {
-            *x = step * i16::from_le_bytes([pair[0], pair[1]]) as f64;
+            *x = step * i16::from_le_bytes([pair[0], pair[1]]) as f32;
         }
         let mut p = 0;
         for j in 0..N {
+            let vj = v[j];
             for k in 0..=j {
-                gram[p] += v[j] * v[k];
+                gram[p] += vj * v[k];
                 p += 1;
             }
         }
@@ -81,7 +82,7 @@ impl Strips {
         self.patches.extend((0..(HI - LO) * NZ).map(|_| {
             let mass = read(&mut data);
             let mean = if mass[0] > 1e-10 {
-                std::array::from_fn(|i| mass[i * (i + 1) / 2] / mass[0])
+                std::array::from_fn(|i| mass[i * (i + 1) / 2] as f64 / mass[0] as f64)
             } else {
                 ZERO
             };
@@ -106,12 +107,16 @@ impl Strips {
                 let mut a = super::EMPTY;
                 for (i, row) in a.iter_mut().enumerate() {
                     let at = i * (i + 1) / 2;
-                    row[..=i].copy_from_slice(&packed[at..=at + i]);
+                    for (dst, &src) in row[..=i].iter_mut().zip(&packed[at..=at + i]) {
+                        *dst = src as f64;
+                    }
                 }
                 glide::rotate(&mut a, r);
                 for (i, row) in a.iter().enumerate() {
                     let at = i * (i + 1) / 2;
-                    packed[at..=at + i].copy_from_slice(&row[..=i]);
+                    for (dst, &src) in packed[at..=at + i].iter_mut().zip(&row[..=i]) {
+                        *dst = src as f32;
+                    }
                 }
             }
         }
@@ -129,20 +134,22 @@ impl Strips {
     ) {
         for (slot, (a, b)) in self.patches.iter_mut().zip(&target.patches).enumerate() {
             let j = LO + slot / NZ;
-            let prev = old * a.mass[0];
+            let prev = old * a.mass[0] as f64;
             for (x, y) in [
                 (&mut a.mass, &b.mass),
                 (&mut a.depth, &b.depth),
                 (&mut a.side, &b.side),
             ] {
+                let kf = k as f32;
                 for (u, &v) in x.iter_mut().zip(y) {
-                    *u = glide::mix(*u, v, k);
+                    *u = if k == 1. { v } else { *u + kf * (v - *u) };
                 }
             }
-            let dv = scale * (new * a.mass[0] - prev);
+            let am0 = a.mass[0] as f64;
+            let dv = scale * (new * am0 - prev);
             for (i, q) in sweep.iter_mut().enumerate() {
-                let mean = if a.mass[0] > 1e-10 {
-                    a.mass[i * (i + 1) / 2] / a.mass[0]
+                let mean = if am0 > 1e-10 {
+                    a.mass[i * (i + 1) / 2] as f64 / am0
                 } else {
                     0.
                 };
@@ -150,7 +157,7 @@ impl Strips {
                 // net flow. The section mean is already in the base term.
                 let local = if prev <= 1e-10 {
                     mean
-                } else if a.mass[0] <= 1e-10 {
+                } else if am0 <= 1e-10 {
                     a.mean[i]
                 } else {
                     0.5 * (mean + a.mean[i])
@@ -168,7 +175,7 @@ impl Strips {
         }
         for (idx, patch) in self.patches.iter_mut().enumerate() {
             let j = LO + idx / NZ;
-            let total = patch.mass[0];
+            let total = patch.mass[0] as f64;
             let avg = dot(integrated, &patch.mean) / count as f64;
             let local = if total > 1e-10 {
                 (avg - section[j]) * self.detail
@@ -205,7 +212,7 @@ impl Strips {
         }
         let a = self.detail;
         let patches = &mut self.patches[(j - LO) * NZ..(j + 1 - LO) * NZ];
-        let weights: [f64; NZ] = std::array::from_fn(|k| patches[k].mass[0]);
+        let weights: [f64; NZ] = std::array::from_fn(|k| patches[k].mass[0] as f64);
         let (ratio, bounded) = ratios(&weights, &shape.lateral[j], &shape.opening[j], r, a);
         self.bounded += usize::from(bounded);
         // Interpolate continuously from the original sqrt(area) stretch
@@ -213,27 +220,39 @@ impl Strips {
         let w0 = sqrt(r);
         let w = w0 + a * (shape.span[j].clamp(0.45, 1.8) - w0);
         let w2 = w * w;
+        let mut mass_acc = [0f32; PACKED];
+        let mut flux_acc = [0f32; PACKED];
+        let mut any = false;
         for (p, local) in patches.iter_mut().zip(ratio) {
-            // F diagonal in the local tangent frame, entries l, d, w.
-            // J=l*d*w=l*local. Kinetic metric is F^t F / J.
-            // Only add the difference from the existing uniform metric.
             let dm = l * (local - r);
-            // Parallel strips in a short section see the same axial
-            // pressure drop. Their mobilities add before inversion.
-            // The resulting inertia l/r is already in the section term.
-            // Using l/local here forces finite flux through a closing
-            // side and gives the whole section excessive inertia.
             let dd = (local / w2 - 1.) / l;
             let dw = (w2 / local - 1.) / l;
             let change = -BULK * (dm - p.difference) / count as f64;
             p.difference = dm;
+            if dm == 0. && dd == 0. && dw == 0. && change == 0. {
+                continue;
+            }
+            any = true;
+            let dm_f = dm as f32;
+            let dd_f = dd as f32;
+            let dw_f = dw as f32;
+            for i in 0..N {
+                sweep[i] += p.mass[i * (i + 1) / 2] as f64 * change;
+            }
+            // Accumulate all 130 patches in contiguous f32 arrays for clean SSE2 auto-vec.
+            for h in 0..PACKED {
+                mass_acc[h] += p.mass[h] * dm_f;
+                flux_acc[h] += p.depth[h] * dd_f + p.side[h] * dw_f;
+            }
+        }
+        if any {
             for i in 0..N {
                 let at = i * (i + 1) / 2;
-                sweep[i] += p.mass[at] * change;
+                let mass_row = &mut mass[i][..=i];
+                let flux_row = &mut flux[i][..=i];
                 for k in 0..=i {
-                    let h = at + k;
-                    mass[i][k] += p.mass[h] * dm;
-                    flux[i][k] += p.depth[h] * dd + p.side[h] * dw;
+                    mass_row[k] += mass_acc[at + k] as f64;
+                    flux_row[k] += flux_acc[at + k] as f64;
                 }
             }
         }
@@ -298,7 +317,7 @@ mod tests {
             let strips = Strips::new(i);
             let shape = Shape::new(i);
             for (j, patches) in strips.patches.chunks(NZ).enumerate() {
-                let weights = std::array::from_fn(|k| patches[k].mass[0]);
+                let weights: [f64; NZ] = std::array::from_fn(|k| patches[k].mass[0] as f64);
                 let base = shape.lateral[j + LO];
                 for r in [MIN_RATIO, 0.12, 0.18, 0.5, 1., 1.7, 4.8, MAX_RATIO] {
                     for gaps in [

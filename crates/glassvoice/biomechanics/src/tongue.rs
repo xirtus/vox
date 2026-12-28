@@ -113,6 +113,92 @@ impl Anatomy {
     }
 }
 
+/// Compact 48-byte `f32` tetrahedron view (384 * 48 B = 18.4 KiB, fits in L1 cache).
+#[derive(Clone, Copy)]
+struct TetF32 {
+    n: [u16; 4],
+    gf: [[f32; 3]; 3],
+    vol: f32,
+}
+
+impl TetF32 {
+    #[inline(always)]
+    fn accumulate_passive(
+        &self,
+        x: &[[f32; 3]; COUNT],
+        v: &[[f32; 3]; COUNT],
+        f: &mut [[f32; 3]; COUNT],
+    ) -> f32 {
+        let [a, b, c, d] = [self.n[0] as usize, self.n[1] as usize, self.n[2] as usize, self.n[3] as usize];
+        let [gb, gc, gd] = self.gf;
+        let xa = x[a];
+        let u = [x[b][0] - xa[0], x[b][1] - xa[1], x[b][2] - xa[2]];
+        let w = [x[c][0] - xa[0], x[c][1] - xa[1], x[c][2] - xa[2]];
+        let z = [x[d][0] - xa[0], x[d][1] - xa[1], x[d][2] - xa[2]];
+        let va = v[a];
+        let du = [v[b][0] - va[0], v[b][1] - va[1], v[b][2] - va[2]];
+        let dw = [v[c][0] - va[0], v[c][1] - va[1], v[c][2] - va[2]];
+        let dz = [v[d][0] - va[0], v[d][1] - va[1], v[d][2] - va[2]];
+        #[inline(always)]
+        fn col3(u: [f32; 3], w: [f32; 3], z: [f32; 3], i: f32, j: f32, k: f32) -> [f32; 3] {
+            [
+                u[0] * i + w[0] * j + z[0] * k,
+                u[1] * i + w[1] * j + z[1] * k,
+                u[2] * i + w[2] * j + z[2] * k,
+            ]
+        }
+        #[inline(always)]
+        fn cross3(a: [f32; 3], b: [f32; 3]) -> [f32; 3] {
+            [
+                a[1] * b[2] - a[2] * b[1],
+                a[2] * b[0] - a[0] * b[2],
+                a[0] * b[1] - a[1] * b[0],
+            ]
+        }
+        let e = col3(u, w, z, gb[0], gc[0], gd[0]);
+        let h = col3(u, w, z, gb[1], gc[1], gd[1]);
+        let t = col3(u, w, z, gb[2], gc[2], gd[2]);
+        let cof = cross3(h, t);
+        let j = e[0] * cof[0] + e[1] * cof[1] + e[2] * cof[2];
+        const MU: f32 = 1050.;
+        const BULK: f32 = 19_000.;
+        const VISC: f32 = 1.1;
+        let s = BULK * (j - 1.) - MU;
+        let te = cross3(t, e);
+        let eh = cross3(e, h);
+        let ve = col3(du, dw, dz, gb[0], gc[0], gd[0]);
+        let vh = col3(du, dw, dz, gb[1], gc[1], gd[1]);
+        let vt = col3(du, dw, dz, gb[2], gc[2], gd[2]);
+        let p = [e[0] * MU + cof[0] * s + ve[0] * VISC, e[1] * MU + cof[1] * s + ve[1] * VISC, e[2] * MU + cof[2] * s + ve[2] * VISC];
+        let q = [h[0] * MU + te[0] * s + vh[0] * VISC, h[1] * MU + te[1] * s + vh[1] * VISC, h[2] * MU + te[2] * s + vh[2] * VISC];
+        let r = [t[0] * MU + eh[0] * s + vt[0] * VISC, t[1] * MU + eh[1] * s + vt[1] * VISC, t[2] * MU + eh[2] * s + vt[2] * VISC];
+        let vol = self.vol;
+        let force3 = |g: [f32; 3]| {
+            [
+                (p[0] * g[0] + q[0] * g[1] + r[0] * g[2]) * vol,
+                (p[1] * g[0] + q[1] * g[1] + r[1] * g[2]) * vol,
+                (p[2] * g[0] + q[2] * g[1] + r[2] * g[2]) * vol,
+            ]
+        };
+        let fb = force3(gb);
+        let fc = force3(gc);
+        let fd = force3(gd);
+        f[a][0] += fb[0] + fc[0] + fd[0];
+        f[a][1] += fb[1] + fc[1] + fd[1];
+        f[a][2] += fb[2] + fc[2] + fd[2];
+        f[b][0] -= fb[0];
+        f[b][1] -= fb[1];
+        f[b][2] -= fb[2];
+        f[c][0] -= fc[0];
+        f[c][1] -= fc[1];
+        f[c][2] -= fc[2];
+        f[d][0] -= fd[0];
+        f[d][1] -= fd[1];
+        f[d][2] -= fd[2];
+        j
+    }
+}
+
 #[derive(Clone)]
 struct Tet {
     n: [usize; 4],
@@ -128,6 +214,7 @@ impl Tet {
         let det = x.dot(y.cross(z));
         assert!(det > 1.0e-11);
         let g = [y.cross(z), z.cross(x), x.cross(y)].map(|v| v * (1. / det));
+        let volume = det.abs() / 6.;
         // Follow the curved superior and inferior muscle paths.
         let i = n[0] / (NY * NZ);
         let j = layer * (NY - 1);
@@ -135,9 +222,16 @@ impl Tet {
         Self {
             n,
             g,
-            volume: det.abs() / 6.,
+            volume,
             layer,
             axis,
+        }
+    }
+    fn compact(&self) -> TetF32 {
+        TetF32 {
+            n: self.n.map(|i| i as u16),
+            gf: self.g.map(|v| [v.0 as f32, v.1 as f32, v.2 as f32]),
+            vol: self.volume as f32,
         }
     }
     /// P = μ(F − cof F) + κ (J − 1) cof F + active stress.
@@ -205,6 +299,9 @@ pub struct Tongue {
     v: [V; COUNT],
     mass: [f64; COUNT],
     tets: Vec<Tet>,
+    tets_f32: Vec<TetF32>,
+    drag_dt_cache: f64,
+    drag_cache: f64,
     pub volume_ratio: f64,
     pub min_j: f64,
     pub contact_mm: f64,
@@ -285,6 +382,7 @@ impl Tongue {
                 }
             }
         }
+        let tets_f32: Vec<TetF32> = tets.iter().map(Tet::compact).collect();
         let rest_ml = tets.iter().map(|t| t.volume).sum::<f64>() * 1e6;
         Self {
             stop: base::Stop::default(),
@@ -294,6 +392,9 @@ impl Tongue {
             v: [ZERO; COUNT],
             mass,
             tets,
+            tets_f32,
+            drag_dt_cache: -1.,
+            drag_cache: 1.,
             volume_ratio: 1.,
             min_j: 1.,
             rest_ml,
@@ -329,8 +430,9 @@ impl Tongue {
     fn rebuild(&mut self) {
         self.mass.fill(0.);
         self.rest_ml = 0.;
-        for t in &mut self.tets {
+        for (t, tf) in self.tets.iter_mut().zip(&mut self.tets_f32) {
             *t = Tet::new(t.n, &self.rest, t.layer);
+            *tf = t.compact();
             self.rest_ml += t.volume * 1e6;
             for n in t.n {
                 self.mass[n] += t.volume * 260.;
@@ -356,10 +458,36 @@ impl Tongue {
         let mut vol = 0.;
         self.min_j = 1.;
         let mut mean = [[0.; 2]; 4];
-        for tet in &self.tets {
-            let j = tet.accumulate(&self.x, &self.v, &mut f, &fiber, &mut mean);
-            vol += j * tet.volume;
-            self.min_j = self.min_j.min(j);
+        if !muscles {
+            let mut xf = [[0f32; 3]; COUNT];
+            let mut vf = [[0f32; 3]; COUNT];
+            let mut ff = [[0f32; 3]; COUNT];
+            for idx in 0..COUNT {
+                let p = self.x[idx];
+                let vel = self.v[idx];
+                xf[idx] = [p.0 as f32, p.1 as f32, p.2 as f32];
+                vf[idx] = [vel.0 as f32, vel.1 as f32, vel.2 as f32];
+            }
+            let mut min_jf = 1.0f32;
+            let mut vol_f = 0.0f32;
+            for tet in &self.tets_f32 {
+                let j = tet.accumulate_passive(&xf, &vf, &mut ff);
+                vol_f += j * tet.vol;
+                if j < min_jf {
+                    min_jf = j;
+                }
+            }
+            vol = vol_f as f64;
+            self.min_j = min_jf as f64;
+            for idx in 0..COUNT {
+                f[idx] = V(ff[idx][0] as f64, ff[idx][1] as f64, ff[idx][2] as f64);
+            }
+        } else {
+            for tet in &self.tets {
+                let j = tet.accumulate(&self.x, &self.v, &mut f, &fiber, &mut mean);
+                vol += j * tet.volume;
+                self.min_j = self.min_j.min(j);
+            }
         }
         self.volume_ratio = vol * 1e6 / self.rest_ml;
         self.reaction.fill(ZERO);
@@ -467,7 +595,11 @@ impl Tongue {
                 self.reaction[1] -= floor_support * root;
             }
         }
-        let drag = exp(-dt * 69.);
+        if dt != self.drag_dt_cache {
+            self.drag_dt_cache = dt;
+            self.drag_cache = exp(-dt * 69.);
+        }
+        let drag = self.drag_cache;
         for (n, &force) in f.iter().enumerate() {
             self.v[n] = ((self.v[n] + force * (dt / self.mass[n])) * drag).limited(1.15);
             self.x[n] += self.v[n] * dt;

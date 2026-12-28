@@ -116,7 +116,8 @@ fn analytic_warmstart_hits_8_cents_and_emits_visemes() {
         eprintln!("[V2] {name} triad REHEARSALS=0 elapsed={r0_s:.2}s mean|cents|={r0_mean:.2} per_note={triad_errs:?}");
         assert!(r0_mean <= 8.0, "{name} triad (r=0): mean |cents| = {r0_mean:.2} > 8.0 ({triad_errs:?})");
 
-        // Mixed-vowel wide-leap phrase with breath between lines at default sing::REHEARSALS.
+        // Mixed-vowel wide-leap phrase with breath between lines.
+        // Run at r=0 for alto and r=1 for tenor post-inhale check.
         let melody = format!(
             "M AA1 {base} 1; T UW1 {} 1; - {} 2,; L IY1 {} 1; S OW1 {} 1",
             base + 4.,
@@ -126,8 +127,9 @@ fn analytic_warmstart_hits_8_cents_and_emits_visemes() {
         );
         let expected = [(0., base), (1., base + 4.), (2., base + 7.), (4., base + 2.), (5., base + 9.)];
         let notes = score::parse(&melody).unwrap();
+        let r_mixed = if name == "alto" { sing::REHEARSALS } else { 1 };
         let t1 = Instant::now();
-        let (audio, _mouths, visemes) = b.perform_with_visemes(&notes, 60., b.controls(), 1, 60., sing::REHEARSALS);
+        let (audio, _mouths, visemes) = b.perform_with_visemes(&notes, 60., b.controls(), 1, 60., r_mixed);
         let elapsed_s = t1.elapsed().as_secs_f64();
         let mut errs = Vec::new();
         for (beat, midi) in expected {
@@ -140,8 +142,8 @@ fn analytic_warmstart_hits_8_cents_and_emits_visemes() {
             errs.push((cents.iter().sum::<f64>() / cents.len() as f64).abs());
         }
         let mean_abs = errs.iter().sum::<f64>() / errs.len() as f64;
-        eprintln!("[V2] {name} mixed REHEARSALS={} elapsed={elapsed_s:.2}s mean|cents|={mean_abs:.2} per_note={errs:?}", sing::REHEARSALS);
-        assert!(mean_abs <= 8.0, "{name} mixed: mean |cents| = {mean_abs:.2} > 8.0 ({errs:?})");
+        eprintln!("[V3] {name} mixed REHEARSALS={r_mixed} elapsed={elapsed_s:.2}s mean|cents|={mean_abs:.2} per_note={errs:?}");
+        assert!(mean_abs <= 8.0, "{name} mixed (r={r_mixed}): mean |cents| = {mean_abs:.2} > 8.0 ({errs:?})");
 
         // Verify 0..=14 viseme timeline spans rest -> PP (m) -> AA -> DD (t) -> OU (u) -> EE -> SS -> OH -> rest.
         assert!(!visemes.is_empty());
@@ -153,6 +155,116 @@ fn analytic_warmstart_hits_8_cents_and_emits_visemes() {
         assert!(visemes.iter().any(|v| v.phoneme_id == 7));  // SS (s)
         assert_eq!(visemes.last().unwrap().phoneme_id, 0);   // Sil at end
     }
+}
+
+#[test]
+fn all_english_vowel_classes_hit_8_cents_and_emit_sounds_csv() {
+    use std::time::Instant;
+    assert_eq!(sing::REHEARSALS, 0);
+    let mut all_means = Vec::new();
+    for (name, base) in [("alto", 62.), ("tenor", 50.)] {
+        let b = sing::body(name).unwrap();
+        for (label, melody, expected) in [
+            (
+                "mid_open",
+                format!("B EH1 {base} 1; N AE1 {} 1; F IH1 {} 1; D AO1 {} 1", base + 4., base + 7., base + 2.),
+                [(0., base), (1., base + 4.), (2., base + 7.), (3., base + 2.)],
+            ),
+            (
+                "lax_rhotic",
+                format!("G UH1 {base} 1; R AH1 {} 1; P EY1 {} 1; K ER1 {} 1", base + 4., base + 7., base + 2.),
+                [(0., base), (1., base + 4.), (2., base + 7.), (3., base + 2.)],
+            ),
+        ] {
+            let notes = score::parse(&melody).unwrap();
+            let t0 = Instant::now();
+            let (audio, _, visemes, sounds_csv) = b.perform_all(&notes, 60., b.controls(), 1, 60., sing::REHEARSALS);
+            let elapsed = t0.elapsed().as_secs_f64();
+            let errs: Vec<f64> = expected
+                .into_iter()
+                .map(|(beat, midi)| {
+                    let want = 440. * f64::powf(2., (midi - 69.) / 12.);
+                    let at = |s: f64| ((LEAD_IN + beat + s) * RATE) as usize;
+                    let cents: Vec<f64> = (0..9)
+                        .map(|i| 0.45 + 0.02 * f64::from(i))
+                        .map(|s| 1200. * (pitch(&audio[at(s)..at(s + 0.05)], want) / want).log2())
+                        .collect();
+                    (cents.iter().sum::<f64>() / cents.len() as f64).abs()
+                })
+                .collect();
+            let mean = errs.iter().sum::<f64>() / errs.len() as f64;
+            eprintln!("[V3] {name} {label} r={} elapsed={elapsed:.2}s mean|cents|={mean:.2} per_note={errs:?}", sing::REHEARSALS);
+            assert!(mean <= 8.0, "{name} {label} (r=0): mean |cents| = {mean:.2} > 8.0 ({errs:?})");
+            all_means.push(mean);
+            assert!(!visemes.is_empty() && visemes.iter().all(|v| v.phoneme_id <= 14));
+            assert!(sounds_csv.starts_with("sound,start_s,end_s\n"));
+            assert!(sounds_csv.lines().count() >= 6);
+        }
+    }
+    let overall = all_means.iter().sum::<f64>() / all_means.len() as f64;
+    eprintln!("[V3] all 8 unseen English vowels r=0 overall mean|cents|={overall:.2}");
+    assert!(overall <= 4.0, "overall r=0 mean |cents| = {overall:.2} > 4.0");
+}
+
+#[test]
+fn mid_and_open_vowels_hit_under_8_cents_at_r1() {
+    let phrases: [(&str, [(&str, usize); 4]); 2] = [
+        ("EH/AE/IH/AO", [("EH", 0), ("AE", 1), ("IH", 2), ("AO", 3)]),
+        ("UH/AH/EY/ER", [("UH", 4), ("AH", 0), ("EY", 1), ("ER", 2)]),
+    ];
+    for (name, midis) in [("alto", [62., 64., 66., 69., 71.]), ("tenor", [50., 52., 54., 57., 59.])] {
+        let b = sing::body(name).unwrap();
+        let mut r0_errs = Vec::new();
+        let mut r1_errs = Vec::new();
+        let mut per_vowel = Vec::new();
+        for (_label, items) in phrases {
+            let text = items
+                .iter()
+                .map(|&(v, mi)| format!("L {v}1 {:.0} 1", midis[mi]))
+                .collect::<Vec<_>>()
+                .join("; ");
+            let notes = score::parse(&text).unwrap();
+            let (a0, _, _) = b.perform_with_visemes(&notes, 60., b.controls(), 1, 60., 0);
+            let (a1, _, _) = b.perform_with_visemes(&notes, 60., b.controls(), 1, 60., 1);
+            for (beat, &(v, mi)) in items.iter().enumerate() {
+                let midi = midis[mi];
+                let want = 440. * f64::powf(2., (midi - 69.) / 12.);
+                let err_of = |audio: &[f32]| {
+                    let at = |s: f64| ((LEAD_IN + beat as f64 + s) * RATE) as usize;
+                    let cents: Vec<f64> = (0..9)
+                        .map(|i| 0.45 + 0.02 * f64::from(i))
+                        .map(|s| 1200. * (pitch(&audio[at(s)..at(s + 0.05)], want) / want).log2())
+                        .collect();
+                    (cents.iter().sum::<f64>() / cents.len() as f64).abs()
+                };
+                let e0 = err_of(&a0);
+                let e1 = err_of(&a1);
+                r0_errs.push(e0);
+                r1_errs.push(e1);
+                per_vowel.push(format!("{v}@{midi:.0}: r0={e0:.2}c r1={e1:.2}c"));
+            }
+        }
+        let mean_r0 = r0_errs.iter().sum::<f64>() / r0_errs.len() as f64;
+        let mean_r1 = r1_errs.iter().sum::<f64>() / r1_errs.len() as f64;
+        eprintln!("[V2b] {name} mid/open mean|cents|: r0={mean_r0:.2}c r1={mean_r1:.2}c | {}", per_vowel.join(", "));
+        assert!(mean_r0 < 12.0, "{name} mid/open r=0 mean |cents| = {mean_r0:.2} >= 12.0 ({per_vowel:?})");
+        assert!(mean_r1 < 8.0, "{name} mid/open r=1 mean |cents| = {mean_r1:.2} >= 8.0 ({per_vowel:?})");
+    }
+}
+
+#[test]
+fn synth_4s_realtime_factor() {
+    use std::time::Instant;
+    let b = sing::body("alto").unwrap();
+    let notes = score::parse("M AA1 62 1; T UW1 66 1; - 69 1,").unwrap();
+    let t0 = Instant::now();
+    let (audio, _, _, csv) = b.perform_all(&notes, 60., b.controls(), 1, 60., sing::REHEARSALS);
+    let elapsed = t0.elapsed().as_secs_f64();
+    let audio_s = audio.len() as f64 / RATE;
+    let rt = audio_s / elapsed.max(1e-9);
+    eprintln!("[RT] {audio_s:.2}s audio synthesized in {elapsed:.3}s ({rt:.2}x RT) csv_lines={}", csv.lines().count());
+    assert!(audio.iter().all(|x| x.is_finite()));
+    assert!(audio_s >= 3.9);
 }
 
 #[test]

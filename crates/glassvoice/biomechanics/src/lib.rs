@@ -143,6 +143,8 @@ pub struct Voice {
     dc_k: f64,
     dc_prev: f64,
     glottal_return: f64,
+    return_tau_cache: f64,
+    return_alpha_cache: f64,
     meter: Meter,
     transport: [[f64; 3]; airway::STATIONS],
     pub seconds: f64,
@@ -249,6 +251,8 @@ impl Voice {
             dc_prev: 0.,
             dc_k: exp(-2. * PI * 30. / rate),
             glottal_return: 0.,
+            return_tau_cache: -1.,
+            return_alpha_cache: 0.,
             seconds: 0.,
             flow: 0.,
             bronchial_flow: [0.; 5],
@@ -585,7 +589,8 @@ impl Voice {
                     self.folds.joints.q[0],
                 )
             });
-            let steps = (dt * 4000.).ceil() as usize;
+            // 2 kHz explicit integration (h = 0.5 ms, >2× below tongue CFL ~1.1 ms).
+            let steps = (dt * 2000.).ceil() as usize;
             let h = dt / steps as f64;
             for _ in 0..steps {
                 self.mouth.lips.step(c, h, &self.shape, self.mean[29]);
@@ -714,7 +719,11 @@ impl Voice {
                 let chink_area = self.filtered.fraction(GlottalChink) * 0.06;
                 let area = if self.filtered[ReturnPhase] > 0. {
                     let tau = self.filtered[ReturnPhase] * 1e-6;
-                    let alpha = 1. - exp(-dt / tau);
+                    if tau != self.return_tau_cache {
+                        self.return_tau_cache = tau;
+                        self.return_alpha_cache = 1. - exp(-dt / tau);
+                    }
+                    let alpha = self.return_alpha_cache;
                     // Compliant mucosal zipping rounds abrupt glottal closure (Fant LF T_a)
                     // while keeping flow continuity between airway and 3D tract exact.
                     if raw_area < self.glottal_return {

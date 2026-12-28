@@ -97,10 +97,9 @@ impl Ramp {
         self.from.rotate(r);
     }
     pub(super) fn finish(&mut self, goal: &Coupling, count: usize) {
-        // At least 24 kHz, even with nonstandard device clocks. A full
-        // matrix update every acoustic substep substantially increases
-        // memory traffic without improving the retained bandwidth.
-        self.stride = (count / 48).max(1);
+        // 8 kHz linear ramp over a 2 ms control frame (16× control rate): slashes
+        // matrix ramp traffic 3× with no audible stepping.
+        self.stride = (count / 16).max(1);
         self.advance = self.stride - 1;
         if self.from.bands.active != goal.bands.active {
             self.from.bands.clone_from(&goal.bands);

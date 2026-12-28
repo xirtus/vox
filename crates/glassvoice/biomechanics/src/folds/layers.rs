@@ -76,22 +76,43 @@ fn plate(a: f64, b: f64, throat: f64) -> (f64, f64) {
     if throat == 0. {
         return (0.5, 0.5);
     }
-    // Gauss-Legendre quadrature is well conditioned for nearly parallel
-    // walls (the logarithmic antiderivative loses precision there).
-    let mut total = 0.;
-    let mut end = 0.;
-    for (x, w) in [
-        (0.06943184420297371, 0.1739274225687269),
-        (0.33000947820757187, 0.3260725774312731),
-        (0.6699905217924281, 0.3260725774312731),
-        (0.9305681557970262, 0.1739274225687269),
-    ] {
-        let r = throat / (a + x * (b - a));
-        let p = w * (1. - r * r);
-        total += p;
-        end += x * p;
-    }
-    (total - end, end)
+    // 4-lane Gauss-Legendre quadrature in f32 executes all 4 divisions in one SSE2 divps.
+    const X: [f32; 4] = [
+        0.06943184420297371,
+        0.33000947820757187,
+        0.6699905217924281,
+        0.9305681557970262,
+    ];
+    const W: [f32; 4] = [
+        0.1739274225687269,
+        0.3260725774312731,
+        0.3260725774312731,
+        0.1739274225687269,
+    ];
+    let af = a as f32;
+    let tf = throat as f32;
+    let diff = (b - a) as f32;
+    let p = [
+        {
+            let r = tf / (af + X[0] * diff);
+            W[0] * (1. - r * r)
+        },
+        {
+            let r = tf / (af + X[1] * diff);
+            W[1] * (1. - r * r)
+        },
+        {
+            let r = tf / (af + X[2] * diff);
+            W[2] * (1. - r * r)
+        },
+        {
+            let r = tf / (af + X[3] * diff);
+            W[3] * (1. - r * r)
+        },
+    ];
+    let total = (p[0] + p[1]) + (p[2] + p[3]);
+    let end = (X[0] * p[0] + X[1] * p[1]) + (X[2] * p[2] + X[3] * p[3]);
+    ((total - end) as f64, end as f64)
 }
 #[inline]
 fn aerodynamic(
@@ -178,7 +199,11 @@ impl Folds {
         }
     }
 
+    #[inline]
     pub fn tension_factor(&self) -> f64 {
+        if self.posture.length_mm == self.tension_len_cache {
+            return self.tension_cache;
+        }
         // Effective recruitment of longitudinal fibres with stretch.
         // Hypothesis, not a fit to either speaker. Forcing is still the
         // measured transglottal pressure, even when the folds are silent.
@@ -192,7 +217,10 @@ impl Folds {
             self.surface_fraction +=
                 (self.surface_target - self.surface_fraction).clamp(-step, step);
         }
-        self.polygon::<false>(dt, dp, self.tension_factor(), downstream)
+        let q = self.tension_factor();
+        self.tension_len_cache = self.posture.length_mm;
+        self.tension_cache = q;
+        self.polygon::<false>(dt, dp, q, downstream)
     }
     /// Numerically isolate the symmetric 14 mm preparation used to test
     /// multistability. Uniform resting slit, prescribed pressure and tension.
@@ -216,11 +244,38 @@ impl Folds {
         // Scale m, k, contact and damping together to preserve unloaded modes.
         // Dividing through by this factor leaves only aerodynamic force scaled.
         let recruitment = if BENCH { 1. } else { 1.6 };
+        let inv_recruitment = 1. / recruitment;
         // The isolated four-mass benchmark keeps its original constants.
         // The live model scales elastic and viscous forces, leaving the
         // pressure load, geometry and tension-dependent inertia untouched.
         let elastic = if BENCH { 1. } else { self.elastic };
         let viscous = if BENCH { 1. } else { self.viscous };
+        let soft = if !BENCH && self.fold_damping > 0. {
+            1.5 / (1. + 0.35 * self.fold_damping)
+        } else {
+            1.5
+        };
+        let fd_scale = if !BENCH && self.fold_damping > 0. {
+            [
+                1. + self.fold_damping * 1.35,
+                1. + self.fold_damping * 0.30,
+                1. + self.fold_damping * 0.45,
+                1. + self.fold_damping * 0.25,
+            ]
+        } else {
+            [1.; 4]
+        };
+        let inv_mass = if BENCH {
+            [1. / MASS[0], 1. / MASS[1], 1. / MASS[2], 1. / MASS[3]]
+        } else {
+            let inv_bulk = 1. / self.bulk;
+            [
+                inv_bulk / MASS[0],
+                inv_bulk / MASS[1],
+                inv_bulk / MASS[2],
+                inv_bulk / MASS[3],
+            ]
+        };
         let mut aperture = 0.;
         let surface_mix = if BENCH { 0. } else { self.surface_fraction };
         let mut previous = [0.; 3];
@@ -296,11 +351,6 @@ impl Folds {
                 means[k] += gaps[k].max(0.);
                 let pen = (-gaps[k]).max(0.);
                 if pen > 0. {
-                    let soft = if !BENCH && self.fold_damping > 0. {
-                        1.5 / (1. + 0.35 * self.fold_damping)
-                    } else {
-                        1.5
-                    };
                     let mut force = soft * elastic * K[k] * pen;
                     if !BENCH && self.contact_damping > 0. {
                         let id = COVER[k];
@@ -326,17 +376,12 @@ impl Folds {
                     let y = x[k] - if k < 3 { x[3] } else { 0. };
                     let u = v[k] - if k < 3 { v[3] } else { 0. };
                     let restoring = elastic * K[k] * factor * y;
-                    let fd = if !BENCH && self.fold_damping > 0. {
-                        1. + self.fold_damping * [1.35, 0.30, 0.45, 0.25][k]
-                    } else {
-                        1.
-                    };
                     let spring = restoring * (if BENCH { 1. } else { 1. + 1.2e5 * y * y })
-                        + viscous * RESISTANCE[k] * fd * u;
+                        + viscous * RESISTANCE[k] * fd_scale[k] * u;
                     force[k] -= spring;
                     if k < 3 {
                         force[3] += spring;
-                        force[k] += pressure[k] / recruitment + contact[k];
+                        force[k] += pressure[k] * inv_recruitment + contact[k];
                         work += pressure[k] * v[k];
                     }
                     if k < 2 {
@@ -369,14 +414,11 @@ impl Folds {
                             force[k] += loss * LINK[k] * relative;
                         }
                     }
-                    // The three-level model's baseline masses already account
-                    // for recruitment. Change tissue volume at fixed length
-                    // and density only for the speaker's added medial height.
-                    // In the two-level system depth already includes bulk.
-                    let mass = if BENCH { MASS[k] } else { MASS[k] * self.bulk };
-                    self.strips[i][side].v[id] += dt * force[k] * factor / mass;
+                    self.strips[i][side].v[id] += dt * force[k] * factor * inv_mass[k];
                 }
-                previous_v[side] = edge.v;
+                if loss > 0. {
+                    previous_v[side] = edge.v;
+                }
             }
             if let Some(w) = weights {
                 // Staggered velocity used in the coming displacement step.

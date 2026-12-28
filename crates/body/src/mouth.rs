@@ -180,6 +180,89 @@ fn viseme_targets(id: u8) -> (f32, f32, f32, f32, f32, f32) {
     }
 }
 
+/// Maps an IPA token from the English gestural planner to the lowercase ARPAbet
+/// token accepted by Foreplay's `foreplay-motion::speech::timed` (`sound,start_s,end_s`).
+#[must_use]
+pub fn ipa_to_arpabet(ipa: &str) -> &'static str {
+    let base = ipa.trim().trim_end_matches(|c: char| matches!(c, 'ː' | '̠' | '̝' | '̞' | '̪' | '̃'));
+    match base {
+        "" | "sil" | "sp" | "pau" => "sil",
+        "br" | "breath" | "inhale" => "br",
+        "p" => "p",
+        "b" => "b",
+        "m" => "m",
+        "f" => "f",
+        "v" => "v",
+        "θ" => "th",
+        "ð" => "dh",
+        "t" => "t",
+        "d" | "ɾ" => "d",
+        "l" | "ɫ" => "l",
+        "k" => "k",
+        "g" | "ɡ" => "g",
+        "h" => "hh",
+        "tʃ" => "ch",
+        "dʒ" => "jh",
+        "ʃ" => "sh",
+        "ʒ" => "zh",
+        "s" => "s",
+        "z" => "z",
+        "n" => "n",
+        "ŋ" => "ng",
+        "r" | "ɹ" | "ɻ" => "r",
+        "w" => "w",
+        "j" => "y",
+        "ɝ" | "ɚ" => "er",
+        "aɪ" => "ay",
+        "aʊ" => "aw",
+        "eɪ" => "ey",
+        "oʊ" | "əʊ" => "ow",
+        "ɔɪ" => "oy",
+        "i" => "iy",
+        "ɪ" | "ɨ" => "ih",
+        "e" | "ɛ" => "eh",
+        "æ" => "ae",
+        "a" | "ɑ" => "aa",
+        "ʌ" | "ə" | "ɐ" => "ah",
+        "ɔ" | "ɒ" => "ao",
+        "o" => "ow",
+        "u" | "ɯ" => "uw",
+        "ʊ" => "uh",
+        _ => "sil",
+    }
+}
+
+/// Formats timed [`PlannedSegment`] rows as a Foreplay-compatible
+/// `sound,start_s,end_s` CSV (matching `ursula sing --sounds` and `FP_VOICES`).
+#[must_use]
+pub fn format_sounds_csv(segments: &[PlannedSegment], total_seconds: f64) -> String {
+    let mut rows = vec!["sound,start_s,end_s".to_string()];
+    let mut cursor = 0.0_f64;
+    for seg in segments {
+        if !(seg.t0.is_finite() && seg.t1.is_finite()) || seg.t1 <= seg.t0 {
+            continue;
+        }
+        let start = seg.t0.max(cursor);
+        let end = seg.t1.max(start);
+        if start - cursor > 0.005 {
+            rows.push(format!("sil,{cursor:.4},{start:.4}"));
+        }
+        let label = if seg.kind == "breath" {
+            "br"
+        } else {
+            ipa_to_arpabet(&seg.ipa)
+        };
+        if end > start {
+            rows.push(format!("{label},{start:.4},{end:.4}"));
+            cursor = end;
+        }
+    }
+    if total_seconds.is_finite() && total_seconds > cursor + 0.005 {
+        rows.push(format!("sil,{cursor:.4},{total_seconds:.4}"));
+    }
+    rows.join("\n") + "\n"
+}
+
 /// Builds a Foreplay/Ursula-aligned `VisemeFrame` from an ARPAbet or IPA symbol and amplitude.
 #[must_use]
 pub fn viseme_frame_from_arpabet(time_s: f32, ph: &str, amplitude: f32) -> VisemeFrame {
@@ -354,5 +437,28 @@ mod tests {
         assert_eq!(f.phoneme_id, viseme_id::OH);
         assert_eq!(VisemeFrame::COLUMNS.split(',').count(), 9);
         assert_eq!(f.row().split(',').count(), 9);
+    }
+
+    #[test]
+    fn sounds_csv_matches_foreplay_arpabet_contract() {
+        let segs = [
+            PlannedSegment { kind: "consonant".into(), ipa: "m".into(), t0: 0.5, t1: 0.6, stress: None },
+            PlannedSegment { kind: "vowel".into(), ipa: "ɑː".into(), t0: 0.6, t1: 1.2, stress: Some(1) },
+            PlannedSegment { kind: "breath".into(), ipa: "br".into(), t0: 1.25, t1: 1.6, stress: None },
+            PlannedSegment { kind: "vowel".into(), ipa: "oʊ".into(), t0: 1.6, t1: 2.1, stress: Some(1) },
+        ];
+        let csv = format_sounds_csv(&segs, 2.5);
+        let lines: Vec<&str> = csv.lines().collect();
+        assert_eq!(lines[0], "sound,start_s,end_s");
+        assert_eq!(lines[1], "sil,0.0000,0.5000");
+        assert_eq!(lines[2], "m,0.5000,0.6000");
+        assert_eq!(lines[3], "aa,0.6000,1.2000");
+        assert_eq!(lines[4], "sil,1.2000,1.2500");
+        assert_eq!(lines[5], "br,1.2500,1.6000");
+        assert_eq!(lines[6], "ow,1.6000,2.1000");
+        assert_eq!(lines[7], "sil,2.1000,2.5000");
+        assert_eq!(ipa_to_arpabet("tʃ"), "ch");
+        assert_eq!(ipa_to_arpabet("θ"), "th");
+        assert_eq!(ipa_to_arpabet("ɝ"), "er");
     }
 }
