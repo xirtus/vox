@@ -114,6 +114,13 @@ impl LiveSinger {
         self.note_on
     }
 
+    /// Current lung gas volume in equivalent litres at atmospheric pressure.
+    #[inline]
+    #[must_use]
+    pub fn lung_gas_l(&self) -> f64 {
+        self.voice.chest.gas_l
+    }
+
     /// Sets portamento glide time in seconds (`0.005..=0.5`).
     pub fn set_portamento(&mut self, seconds: f64) {
         self.portamento_s = seconds.clamp(0.005, 0.5);
@@ -222,6 +229,8 @@ impl LiveSinger {
             c.set(Support, 0.0);
             c.set(FoldGap, 0.55);
             c.set(RearGap, 0.55);
+            // Request compliant inspiration between live phrases (Body::controls sets Cycle = 0).
+            c.set(Inhale, 1.0);
         }
         if self.auto_r1_f0 && self.note_on {
             let (jaw, lip) = sundberg_r1_f0_jaw(hz, self.vowel);
@@ -255,5 +264,37 @@ impl LiveSinger {
         }
         self.pos += n;
         (n, self.epoch, mouth, full_viseme)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::sing;
+
+    #[test]
+    fn live_singer_refills_lungs_during_note_off_rests() {
+        let b = sing::body("alto").unwrap();
+        let mut live = LiveSinger::new(b, b.controls(), 1);
+        let mut pcm = [0.0_f32; FRAME_SAMPLES];
+        let mut vis = Vec::with_capacity(MAX_FRAME_VISEMES);
+
+        // Sing for 1.6s to expend air with Cycle = 0.
+        live.push(LiveEvent::NoteOn { midi: 69.0, vowel: "ɑː", velocity: 0.9 });
+        for _ in 0..80 {
+            live.render_frame_into(FRAME_SAMPLES, &mut pcm, &mut vis);
+        }
+        let after_phrase = live.lung_gas_l();
+
+        // Rest for 1.0s with NoteOff -> lungs must actively refill.
+        live.push(LiveEvent::NoteOff);
+        for _ in 0..50 {
+            live.render_frame_into(FRAME_SAMPLES, &mut pcm, &mut vis);
+        }
+        let after_rest = live.lung_gas_l();
+        assert!(
+            after_rest > after_phrase + 0.05,
+            "expected lungs to refill during NoteOff rest (after_phrase={after_phrase:.3} L, after_rest={after_rest:.3} L)"
+        );
     }
 }

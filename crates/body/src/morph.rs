@@ -73,7 +73,7 @@ impl MorphSpec {
 /// vibrato depth; the returned `Controls` smoothly interpolate every setting across
 /// the two bracketing voices and apply clamped anatomical warping.
 #[must_use]
-pub fn morph_controls(spec: MorphSpec) -> (&'static Body, Controls) {
+pub fn morph_controls(spec: MorphSpec) -> (Body, Controls) {
     let reg = spec.register.clamp(0.0, 1.0);
     let max_idx = MORPH_ORDER.len() - 1;
     let scaled = reg * max_idx as f64;
@@ -118,7 +118,8 @@ pub fn morph_controls(spec: MorphSpec) -> (&'static Body, Controls) {
     out.set(GlottalChink, (out[GlottalChink] + 6.0 * breathy).clamp(2.0, 30.0));
     out.set(FoldDamping, (out[FoldDamping] + 3.0 * breathy).clamp(0.0, 20.0));
 
-    (anchor, out)
+    let vib = if spec.vibrato.is_finite() { spec.vibrato.clamp(0.0, 80.0) } else { anchor.vibrato };
+    (Body { vibrato: vib, ..*anchor }, out)
 }
 
 #[cfg(test)]
@@ -152,5 +153,17 @@ mod tests {
             assert!(c[TractScale] >= 65.0 && c[TractScale] <= 140.0);
             assert!(c[GlottalChink] >= 2.0 && c[GlottalChink] <= 30.0);
         }
+    }
+
+    #[test]
+    fn morph_propagates_requested_vibrato() {
+        let (b_flat, _) = morph_controls(MorphSpec { vibrato: 0.0, ..Default::default() });
+        let (b_wide, _) = morph_controls(MorphSpec { vibrato: 60.0, ..Default::default() });
+        assert_eq!(b_flat.vibrato, 0.0);
+        assert_eq!(b_wide.vibrato, 60.0);
+
+        let seeded = MorphSpec::from_seed(42);
+        let (b_seeded, _) = morph_controls(seeded);
+        assert!((b_seeded.vibrato - seeded.vibrato).abs() < 1e-12);
     }
 }
