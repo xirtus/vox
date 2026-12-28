@@ -105,11 +105,23 @@ pub fn arpabet_to_foreplay_viseme_id(ph: &str) -> u8 {
 /// exact `0..=14` `PhonemeToken` ID (matches Ursula's ARPAbet table).
 #[must_use]
 pub fn ipa_to_foreplay_viseme_id(ipa: &str) -> u8 {
-    // Strip tie bars, length marks, stress marks, and non-syllabic diacritics.
-    let clean: String = ipa
-        .chars()
-        .filter(|&c| !matches!(c, 'ˈ' | 'ˌ' | 'ː' | 'ˑ' | '͡' | '͜' | '̯' | '̃' | '̥' | '̬' | 'ʰ' | 'ʲ' | 'ˠ' | 'ʷ' | '̩'))
-        .collect();
+    // Strip tie bars, length marks, stress marks, and non-syllabic diacritics
+    // into a stack buffer so hot streaming paths perform zero heap allocations.
+    let mut buf = [0u8; 32];
+    let mut len = 0usize;
+    let mut tmp = [0u8; 4];
+    for c in ipa.chars() {
+        if matches!(c, 'ˈ' | 'ˌ' | 'ː' | 'ˑ' | '͡' | '͜' | '̯' | '̃' | '̥' | '̬' | 'ʰ' | 'ʲ' | 'ˠ' | 'ʷ' | '̩') {
+            continue;
+        }
+        let encoded = c.encode_utf8(&mut tmp);
+        if len + encoded.len() > buf.len() {
+            break;
+        }
+        buf[len..len + encoded.len()].copy_from_slice(encoded.as_bytes());
+        len += encoded.len();
+    }
+    let clean = std::str::from_utf8(&buf[..len]).unwrap_or("");
     let s = clean.trim();
     if s.is_empty() {
         return viseme_id::SIL;

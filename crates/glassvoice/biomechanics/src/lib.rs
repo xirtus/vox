@@ -359,6 +359,7 @@ impl Voice {
         if self.field.is_some() || self.volume.is_some() || plan.gestures.is_empty() {
             return false;
         }
+        let est_s = plan.segments.last().map_or(0.0, |s| s.t1) + 2.0;
         let mut p = score::Performance::new(plan, &self.controls, self.seed);
         self.controls = p.sample(0., self.control_count as f64 / self.fs, 0.);
         if self.seconds == 0. {
@@ -388,8 +389,17 @@ impl Voice {
             self.airway.set_shape(&self.shape, 0., self.control_count);
             self.airway.net.snap_to_targets();
         }
+        let est_steps = (est_s / self.control_seconds()).ceil().max(0.0) as usize + 128;
+        p.take.reserve(est_steps);
         self.performance = Some(Box::new(p));
         true
+    }
+    /// Pre-reserve `Performance::take` capacity so streaming renders do not allocate.
+    pub fn reserve_take(&mut self, total_steps: usize) {
+        if let Some(p) = &mut self.performance {
+            let need = total_steps.saturating_sub(p.take.len());
+            p.take.reserve(need);
+        }
     }
     /// Vox: what the performance wanted and heard at each control step so far.
     pub fn take(&self) -> &[score::Heard] {
@@ -399,6 +409,8 @@ impl Voice {
     /// Call right after [`Voice::perform`].
     pub fn rehearse(&mut self, stretch: Vec<f64>) {
         if let Some(p) = &mut self.performance {
+            let need = stretch.len().saturating_sub(p.take.len());
+            p.take.reserve(need);
             p.rehearsed = stretch;
         }
     }
