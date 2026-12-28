@@ -249,6 +249,7 @@ struct DynSeriesCache {
     b: usize,
     l: f64,
     l_inv_t: f64,
+    m0_inv_t: f64,
     bq: f64,
     bq_sq: f64,
     inv_bq: f64,
@@ -418,12 +419,19 @@ impl BlockGeometry {
         net.advance_cached(self)
     }
 
-    fn refresh_dyn_series(&mut self, net: &AirwayNetwork) {
+    fn refresh_dyn_series(&mut self, net: &mut AirwayNetwork) {
         let inv_t = net.inv_t;
         let closed = net.closed_area;
         let half_rho = 0.5 * RHO;
         let visc = sqrt((RHO * MU * net.viscous_omega) / 2.0) * net.viscous_scale;
         let symmetric = net.symmetric_kinetic;
+        let enable_energy_safe = net.energy_safe;
+        for br in &self.dyn_series_cache {
+            if !br.closed {
+                net.mom[br.j] = br.l * net.u[br.j];
+                net.l_prev[br.j] = br.l;
+            }
+        }
         self.dyn_series_cache.clear();
         for &j in &self.dyn_series {
             let a = net.b_a[j];
@@ -433,7 +441,10 @@ impl BlockGeometry {
             let ma = net.amin[a];
             let mb = net.amin[b];
             let a_eff = if ma < mb { ma } else { mb };
+            net.branch_area[j] = a_eff;
             if (if aa < ab { aa } else { ab }) < closed || a_eff < closed {
+                net.u[j] = 0.0;
+                net.mom[j] = 0.0;
                 self.dyn_series_cache.push(DynSeriesCache { j, a, b, closed: true, ..Default::default() });
                 continue;
             }
@@ -460,6 +471,8 @@ impl BlockGeometry {
                 kf = km;
                 kb = km;
             }
+            let lp = net.l_prev[j];
+            let m0 = if enable_energy_safe && l < lp { l * net.u[j] } else { net.mom[j] };
             let l_inv_t = l * inv_t;
             let bq = l_inv_t + r;
             let bq_sq = bq * bq;
@@ -469,6 +482,7 @@ impl BlockGeometry {
                 b,
                 l,
                 l_inv_t,
+                m0_inv_t: m0 * inv_t,
                 bq,
                 bq_sq,
                 inv_bq: 1.0 / bq,
@@ -1274,6 +1288,7 @@ impl AirwayNetwork {
         self.ext_flow.fill(0.0);
         let sq = self.squeeze_area;
         let vol_on = self.enable_volume_source;
+        let mut dyn_refreshed = false;
         let update_geo = !cache.moving_nodes.is_empty() && cache.geo_tick == 0 && cache.block_remaining > 0;
         if update_geo {
             if vol_on {
@@ -1339,6 +1354,7 @@ impl AirwayNetwork {
                 cache.dyn_raw_vol.copy_from_slice(&self.spill);
             }
             cache.refresh_dyn_series(self);
+            dyn_refreshed = true;
         }
         cache.geo_tick += 1;
         if cache.geo_tick >= GEO_STRIDE {
@@ -1403,7 +1419,8 @@ impl AirwayNetwork {
                         u_arr[br.j] = 0.0;
                         continue;
                     }
-                    let c = (p[br.a] - p[br.b]) + psrc[br.j] + br.l_inv_t * u_arr[br.j];
+                    let prev_m = if dyn_refreshed { br.m0_inv_t } else { br.l_inv_t * u_arr[br.j] };
+                    let c = (p[br.a] - p[br.b]) + psrc[br.j] + prev_m;
                     let k4 = if c >= 0.0 { br.four_kf } else { br.four_kb };
                     let u = if k4 == 0.0 {
                         c * br.inv_bq
@@ -1439,7 +1456,8 @@ impl AirwayNetwork {
                         u_arr[br.j] = 0.0;
                         continue;
                     }
-                    let c = (p[br.a] - p[br.b]) + br.l_inv_t * u_arr[br.j];
+                    let prev_m = if dyn_refreshed { br.m0_inv_t } else { br.l_inv_t * u_arr[br.j] };
+                    let c = (p[br.a] - p[br.b]) + prev_m;
                     let k4 = if c >= 0.0 { br.four_kf } else { br.four_kb };
                     let u = if k4 == 0.0 {
                         c * br.inv_bq
@@ -2118,5 +2136,77 @@ impl AirwayNetwork {
         self.rad_ul.fill(0.0);
         self.rad_l_prev.fill(0.0);
         self.rad_prev_total = 0.0;
+    }
+}
+
+#[cfg(test)]
+mod dyn_series_cache_tests {
+    use super::*;
+
+    fn two_node_tube(initial_area: f64) -> (AirwayNetwork, Tube) {
+        let mut net = AirwayNetwork::new(96_000.0);
+        let t = net.add_tube(TubeSpec::new("test", 2, 2.0, Area::Uniform(initial_area)));
+        net.finalize();
+        (net, t)
+    }
+
+    #[test]
+    fn cached_dyn_series_refreshes_branch_area_across_close_and_reopen() {
+        let (mut net, t) = two_node_tube(0.0);
+        net.snap_to_targets();
+        let mut cache = BlockGeometry::new(&net);
+        let j = 0;
+
+        // Reopen a tube that began sealed within one control block (sample 0 = 1.25e-4 < closed_area 2e-4).
+        net.set_tube_targets(t, &[0.002, 0.002], None, None);
+        cache.begin(&mut net, 16);
+        let _ = cache.step(&mut net);
+        assert!(net.branch_area[j] < net.closed_area, "expected sealed on sample 0");
+        for _ in 1..16 {
+            let _ = cache.step(&mut net);
+        }
+        assert!(
+            net.branch_area[j] > 0.001,
+            "expected branch_area to refresh when reopening, got {}",
+            net.branch_area[j]
+        );
+    }
+
+    #[test]
+    fn cached_dyn_series_preserves_momentum_when_narrowing() {
+        for with_noise in [false, true] {
+            let (mut net, t) = two_node_tube(2.0);
+            if with_noise {
+                net.set_noise_sources(&[NoiseSpec::new(0, 0, 0, 0.0).band(4000.0, 200.0)]);
+            }
+            net.snap_to_targets();
+            let mut cache = BlockGeometry::new(&net);
+            let j = 0;
+            // Seed positive flow and momentum.
+            net.u[j] = 100.0;
+            let l0 = 0.5 * RHO * (net.half_l[0] + net.half_l[1]);
+            net.mom[j] = l0 * 100.0;
+            net.l_prev[j] = l0;
+
+            // Narrow sharply so inertance increases (~4x) on refresh.
+            net.set_tube_targets(t, &[0.5, 0.5], None, None);
+            cache.begin(&mut net, 16);
+            // Sample 0 runs uncached; sample 1 runs cached refresh across stride 8.
+            let _ = cache.step(&mut net);
+            let u_before_refresh = net.u[j];
+            let l_before = cache.dyn_series_cache[0].l;
+            let _ = cache.step(&mut net);
+            let l_after = cache.dyn_series_cache[0].l;
+            let u_after_refresh = net.u[j];
+            assert!(l_after > l_before * 1.5, "expected narrowing to raise inertance");
+            // Conserving momentum drops flow sharply compared to keeping old velocity.
+            let ratio = u_after_refresh / u_before_refresh;
+            assert!(
+                ratio < (l_before / l_after) * 1.05,
+                "noise={with_noise}: expected flow drop by <= l_prev/l ({:.3}), got {:.3}",
+                l_before / l_after,
+                ratio
+            );
+        }
     }
 }

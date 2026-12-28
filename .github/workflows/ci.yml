@@ -3,12 +3,9 @@ name: CI
 on:
   push:
     branches:
+      - main
       - gemini/vox-unified-v3-rt
   pull_request:
-    branches:
-      - gemini/vox-v2-warmstart-visemes
-      - xaebia/project-thread-ugvwl8
-      - main
   workflow_dispatch:
 
 jobs:

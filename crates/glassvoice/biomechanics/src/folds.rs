@@ -213,8 +213,9 @@ impl Folds {
         let active = self.body_load * self.joints.tension[1];
         let slope = self.slope + (self.target_slope - self.slope) * dt / (0.009 + dt);
         let target_posture = *p;
-        let q0 = self.tension_factor();
         let dl = target_posture.length_mm - old.length_mm;
+        self.posture = old;
+        let q0 = self.tension_factor();
         self.tension_cache = q0;
         self.tension_len_cache = old.length_mm;
         self.tension_mul = if count > 0 && dl != 0. {
@@ -223,7 +224,6 @@ impl Folds {
             1.
         };
         self.ramp = Some((count, target_posture, scale, active, slope));
-        self.posture = old;
     }
 
     pub fn finish_ramp(&mut self) {
@@ -619,5 +619,35 @@ mod tests {
                 assert!(hi - lo > 0.045);
             }
         }
+    }
+
+    #[test]
+    fn tension_ramp_initializes_from_old_posture() {
+        let mut f = Folds::default();
+        let old_len = f.posture.length_mm;
+        let target = Posture {
+            length_mm: old_len + 2.5,
+            ..f.posture
+        };
+        let count = 192usize;
+        f.steer(0.002, target, None, 0.0, 1.0, count);
+        let expected_start = 1.35 * chimera::math::exp(0.325 * (old_len - 15.));
+        assert!(
+            (f.tension_factor() - expected_start).abs() < 1e-12,
+            "got {} expected {}",
+            f.tension_factor(),
+            expected_start
+        );
+        let target_len = f.ramp.unwrap().1.length_mm;
+        for _ in 0..count {
+            f.advance_support();
+        }
+        let expected_end = 1.35 * chimera::math::exp(0.325 * (target_len - 15.));
+        assert!(
+            (f.tension_factor() - expected_end).abs() < 1e-9,
+            "got {} expected {}",
+            f.tension_factor(),
+            expected_end
+        );
     }
 }
