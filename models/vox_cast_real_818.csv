@@ -1,0 +1,819 @@
+id,source,license,accent,gender,style,register,tract_scale,brightness,breathiness,vibrato,comfort_midi
+globe_057,globe,CC0-1.0,malaysian_english,male,accented;malaysian english,0.0000,1.0141,0.5195,0.4682,9.35,43.0
+globe_058,globe,CC0-1.0,united_states_english,male,accented;united states english,0.0000,1.0974,-0.0915,0.4525,7.58,43.0
+globe_062,globe,CC0-1.0,united_states_english_canadian_english,male,accented;united states english_canadian english,0.0000,1.0134,0.3152,0.4538,11.45,43.0
+globe_063,globe,CC0-1.0,australian_english_sydney_-_middle_eastern_seaboard_australian,male,accented;australian english_sydney - middle eastern seaboard australian,0.0000,1.0324,0.5853,0.4190,12.51,43.0
+globe_085,globe,CC0-1.0,singaporean_english_england_english,male,neutral,0.0000,1.1107,0.1826,0.3244,9.12,43.0
+globe_130,globe,CC0-1.0,new_zealand_english,male,neutral,0.0000,1.0102,0.2764,0.4385,19.94,43.0
+globe_135,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),male,neutral,0.0000,1.0173,0.2045,0.4193,9.36,43.0
+globe_158,globe,CC0-1.0,new_zealand_english,male,neutral,0.0000,1.1508,-0.0323,0.3229,8.98,43.0
+globe_171,globe,CC0-1.0,southern_african_(south_africa__zimbabwe__namibia),male,neutral,0.0000,1.0249,0.5299,0.4123,14.25,43.0
+globe_215,globe,CC0-1.0,canadian_english,male,neutral,0.0000,1.0728,0.2069,0.4845,12.02,43.0
+globe_238,globe,CC0-1.0,new_zealand_english,male,neutral,0.0000,0.9844,0.2218,0.4584,12.70,43.0
+globe_250,globe,CC0-1.0,australian_english,male,neutral,0.0000,1.0815,0.1071,0.3873,10.18,43.0
+rpg_103,librivox_char,CC0-1.0,british,male,weary;gravelly;british,0.0000,1.0604,0.5154,0.4265,11.83,43.0
+rpg_192,librivox_char,CC0-1.0,american,male,deep;american,0.0000,1.0279,0.3973,0.4532,18.95,43.0
+globe_187,globe,CC0-1.0,new_zealand_english,female,neutral,0.0017,1.0751,0.1395,0.3383,16.35,43.0
+globe_165,globe,CC0-1.0,australian_english,male,neutral,0.0073,1.1077,0.0920,0.3688,13.39,43.2
+globe_197,globe,CC0-1.0,singaporean_english_england_english,male,neutral,0.0092,1.0950,-0.1303,0.3054,8.01,43.2
+globe_095,globe,CC0-1.0,united_states_english_mid-west_united_states_english,male,neutral,0.0129,1.0623,0.0832,0.3957,19.06,43.3
+globe_140,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),male,neutral,0.0129,1.0646,0.2898,0.3603,15.24,43.3
+globe_143,globe,CC0-1.0,new_zealand_english,male,neutral,0.0129,1.2200,0.3222,0.3040,11.68,43.3
+globe_193,globe,CC0-1.0,irish_english,male,neutral,0.0129,0.9501,0.3975,0.5146,13.22,43.3
+lt_1188,libritts_r,CC BY 4.0,english,male,read,0.0129,1.1040,-0.0112,0.3301,11.76,43.3
+globe_107,globe,CC0-1.0,hong_kong_english,male,neutral,0.0186,1.1141,0.1606,0.2692,10.48,43.5
+globe_084,globe,CC0-1.0,scottish_english,female,neutral,0.0205,1.1224,-0.1944,0.2616,10.92,43.5
+globe_163,globe,CC0-1.0,england_english,male,neutral,0.0205,1.0655,0.2520,0.3309,14.93,43.5
+globe_217,globe,CC0-1.0,malaysian_english,male,neutral,0.0205,0.9810,0.2012,0.3274,8.45,43.5
+globe_232,globe,CC0-1.0,united_states_english,male,neutral,0.0205,0.9872,0.2243,0.4147,15.33,43.5
+lt_4441,libritts_r,CC BY 4.0,english,male,read,0.0243,1.0736,-0.0388,0.3603,15.77,43.6
+globe_231,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),male,neutral,0.0281,1.1695,0.0356,0.3064,12.08,43.7
+lt_4397,libritts_r,CC BY 4.0,english,male,read,0.0300,1.1620,0.5864,0.3702,19.06,43.8
+globe_241,globe,CC0-1.0,scottish_english,male,neutral,0.0319,1.1202,0.4295,0.3010,10.09,43.8
+rpg_009,librivox_char,CC0-1.0,british,male,raspy;british;breathy;cockney,0.0319,0.8616,0.8896,0.6404,14.98,43.8
+globe_206,globe,CC0-1.0,filipino,male,neutral,0.0357,1.0491,-0.0291,0.3048,13.23,43.9
+lt_2843,libritts_r,CC BY 4.0,english,male,read,0.0357,0.8467,0.4944,0.4219,16.25,43.9
+globe_212,globe,CC0-1.0,united_states_english,male,neutral,0.0512,1.0161,0.1003,0.4042,12.23,44.3
+lt_5678,libritts_r,CC BY 4.0,english,male,read,0.0512,0.9622,0.4810,0.4744,16.09,44.3
+lt_7729,libritts_r,CC BY 4.0,english,male,read,0.0512,0.9838,0.6396,0.4706,15.29,44.3
+globe_183,globe,CC0-1.0,new_zealand_english,male,neutral,0.0552,1.1641,0.5515,0.3033,17.60,44.4
+globe_025,globe,CC0-1.0,filipino,male,accented;filipino,0.0591,1.0593,-0.2098,0.2467,12.26,44.5
+globe_239,globe,CC0-1.0,australian_english,male,neutral,0.0591,1.0285,0.0772,0.2876,11.93,44.5
+rpg_162,librivox_char,CC0-1.0,british,male,calm;british;warm,0.0591,0.8200,0.6867,0.8427,16.90,44.5
+globe_121,globe,CC0-1.0,canadian_english,male,neutral,0.0650,1.0382,0.2639,0.2664,12.54,44.7
+globe_111,globe,CC0-1.0,german_english_non_native_speaker,male,neutral,0.0670,1.0862,0.2638,0.2695,11.65,44.7
+globe_182,globe,CC0-1.0,united_states_english,male,neutral,0.0670,1.1748,0.2350,0.2940,19.13,44.7
+lt_2136,libritts_r,CC BY 4.0,english,male,read,0.0670,1.2200,0.2283,0.2492,11.61,44.7
+globe_036,globe,CC0-1.0,scottish_english,male,accented;scottish english,0.0750,0.9775,0.2556,0.3460,11.04,44.9
+globe_156,globe,CC0-1.0,filipino,male,neutral,0.0750,1.0771,0.4008,0.3289,10.00,44.9
+lt_2159,libritts_r,CC BY 4.0,english,male,read,0.0750,0.9544,0.0664,0.4692,14.06,44.9
+lt_2436,libritts_r,CC BY 4.0,english,male,read,0.0790,0.9969,0.2120,0.3488,28.00,45.1
+lt_6295,libritts_r,CC BY 4.0,english,male,read,0.0810,1.1281,-0.0133,0.2490,20.22,45.1
+lt_1089,libritts_r,CC BY 4.0,english,male,read,0.0830,1.0512,0.1403,0.2987,15.31,45.2
+lt_831,libritts_r,CC BY 4.0,english,male,read,0.0851,1.1830,-0.4386,0.3038,22.69,45.2
+globe_090,globe,CC0-1.0,southern_african_(south_africa__zimbabwe__namibia),male,neutral,0.0871,1.2200,0.7979,0.2323,14.85,45.3
+globe_091,globe,CC0-1.0,german_english_non_native_speaker,male,neutral,0.0871,1.1708,-0.1242,0.2320,18.09,45.3
+globe_190,globe,CC0-1.0,filipino,male,neutral,0.0871,1.0584,0.0404,0.2574,13.97,45.3
+globe_226,globe,CC0-1.0,england_english,male,neutral,0.0871,1.0466,0.7845,0.4521,11.64,45.3
+globe_144,globe,CC0-1.0,filipino,male,neutral,0.0932,1.1025,-0.2930,0.1685,9.57,45.4
+globe_177,globe,CC0-1.0,irish_english,male,neutral,0.0932,1.1486,-0.0778,0.1815,8.96,45.4
+rpg_148,librivox_char,CC0-1.0,unspecified,male,deep;rough;gravelly;weary,0.0932,0.9284,0.7657,0.4677,21.86,45.4
+globe_134,globe,CC0-1.0,united_states_english,male,neutral,0.0952,0.9935,0.1987,0.3095,12.70,45.5
+lt_652,libritts_r,CC BY 4.0,english,male,read,0.0993,1.0473,0.5493,0.4072,12.00,45.6
+globe_153,globe,CC0-1.0,australian_english,male,neutral,0.0994,0.9714,0.3339,0.3896,18.18,45.6
+globe_116,globe,CC0-1.0,welsh_english,male,neutral,0.1035,1.1536,0.3426,0.3390,16.27,45.7
+globe_123,globe,CC0-1.0,canadian_english,male,neutral,0.1035,1.0648,0.2119,0.3467,17.56,45.7
+globe_174,globe,CC0-1.0,new_zealand_english,male,neutral,0.1035,1.1873,0.1896,0.1698,12.49,45.7
+globe_067,globe,CC0-1.0,scottish_english,male,neutral,0.1076,0.9781,0.7325,0.4270,10.83,45.8
+globe_251,globe,CC0-1.0,southern_african_(south_africa__zimbabwe__namibia),male,neutral,0.1076,1.1217,-0.1357,0.1804,10.13,45.8
+lt_6880,libritts_r,CC BY 4.0,english,male,read,0.1097,1.0503,0.5830,0.4090,23.83,45.9
+globe_007,globe,CC0-1.0,england_english_new_zealand_english,male,accented;england english_new zealand english,0.1118,1.0096,0.3257,0.3288,11.39,45.9
+globe_032,globe,CC0-1.0,australian_english,male,accented;australian english,0.1118,1.0104,-0.2866,0.1936,12.60,45.9
+globe_052,globe,CC0-1.0,new_zealand_english,male,accented;new zealand english,0.1118,1.1013,-0.0736,0.1887,20.61,45.9
+lt_6081,libritts_r,CC BY 4.0,english,male,read,0.1159,1.1678,0.2179,0.2534,19.82,46.0
+globe_012,globe,CC0-1.0,canadian_english,male,accented;canadian english,0.1180,1.1024,0.6181,0.3460,16.66,46.1
+lt_8088,libritts_r,CC BY 4.0,english,male,read,0.1180,1.0918,0.4959,0.3264,19.45,46.1
+globe_179,globe,CC0-1.0,canadian_english,male,neutral,0.1201,1.0523,0.2433,0.2707,17.93,46.1
+globe_214,globe,CC0-1.0,australian_english,male,neutral,0.1201,1.0679,-0.1468,0.2320,13.65,46.1
+globe_219,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),male,neutral,0.1201,1.0511,0.4790,0.3246,19.30,46.1
+lt_2803,libritts_r,CC BY 4.0,english,male,read,0.1201,1.0982,-0.2302,0.1983,18.64,46.1
+lt_3486,libritts_r,CC BY 4.0,english,male,read,0.1222,0.9047,0.2445,0.5489,11.84,46.2
+globe_148,globe,CC0-1.0,australian_english,male,neutral,0.1243,1.0857,0.0161,0.2407,11.64,46.2
+lt_4859,libritts_r,CC BY 4.0,english,male,read,0.1243,1.0214,0.4436,0.3156,17.76,46.2
+lt_5192,libritts_r,CC BY 4.0,english,male,read,0.1243,1.1779,0.6624,0.2539,20.16,46.2
+rpg_010,librivox_char,CC0-1.0,british,male,solemn;british;theatrical;weary,0.1243,1.0637,0.0111,0.2538,16.43,46.2
+rpg_172,librivox_char,CC0-1.0,british,male,deep;theatrical;british;solemn,0.1243,1.2200,0.3580,0.1718,13.33,46.2
+globe_243,globe,CC0-1.0,new_zealand_english,male,neutral,0.1264,1.1257,0.1135,0.1551,17.75,46.3
+globe_115,globe,CC0-1.0,northern_irish,male,neutral,0.1286,1.2200,0.1333,0.1924,16.09,46.3
+lt_405,libritts_r,CC BY 4.0,english,male,read,0.1286,1.1137,0.6298,0.2167,13.96,46.3
+lt_5456,libritts_r,CC BY 4.0,english,male,read,0.1286,1.1634,0.0023,0.1685,12.31,46.3
+rpg_007,librivox_char,CC0-1.0,british,male,theatrical;raspy;gruff;warm;booming;british,0.1286,0.9922,0.1232,0.2206,11.52,46.3
+globe_098,globe,CC0-1.0,southern_african_(south_africa__zimbabwe__namibia),male,neutral,0.1328,1.1190,-0.0207,0.1892,13.66,46.5
+lt_2384,libritts_r,CC BY 4.0,english,male,read,0.1328,1.0204,0.4267,0.3197,21.89,46.5
+lt_6925,libritts_r,CC BY 4.0,english,male,read,0.1328,1.1127,0.1846,0.2707,18.43,46.5
+globe_038,globe,CC0-1.0,southern_african_(south_africa__zimbabwe__namibia),male,accented;southern african (south africa_ zimbabwe_ namibia),0.1371,1.0902,0.0180,0.1986,13.71,46.6
+globe_128,globe,CC0-1.0,united_states_english,female,neutral,0.1371,1.1094,0.1167,0.2996,27.16,46.6
+globe_208,globe,CC0-1.0,australian_english,male,neutral,0.1371,1.0407,0.0682,0.1976,13.00,46.6
+globe_173,globe,CC0-1.0,canadian_english,female,neutral,0.1392,1.1050,0.3382,0.2364,15.03,46.6
+globe_186,globe,CC0-1.0,england_english,male,neutral,0.1414,1.2162,0.1217,0.2132,15.53,46.7
+globe_230,globe,CC0-1.0,united_states_english,male,neutral,0.1414,1.0653,-0.1616,0.1212,13.23,46.7
+globe_066,globe,CC0-1.0,german_english_non_native_speaker,male,neutral,0.1457,1.1039,0.0667,0.2346,12.00,46.8
+lt_3240,libritts_r,CC BY 4.0,english,male,read,0.1457,1.1806,0.4258,0.3111,20.99,46.8
+rpg_194,librivox_char,CC0-1.0,british,male,earnest;british;american,0.1457,0.9625,0.5565,0.4220,14.77,46.8
+globe_220,globe,CC0-1.0,new_zealand_english,male,neutral,0.1479,1.1408,0.3714,0.2325,13.95,46.8
+rpg_027,librivox_char,CC0-1.0,british,male,gruff;raspy;gravelly;british,0.1500,1.0778,0.1057,0.1647,11.68,46.9
+globe_009,globe,CC0-1.0,hong_kong_english,male,accented;hong kong english,0.1522,1.0547,-0.0267,0.1383,14.08,47.0
+globe_164,globe,CC0-1.0,england_english,male,neutral,0.1543,1.1977,0.2970,0.1997,20.40,47.0
+rpg_239,librivox_char,CC0-1.0,american,male,american,0.1543,1.1230,0.2608,0.1934,13.17,47.0
+globe_203,globe,CC0-1.0,irish_english,male,neutral,0.1587,1.2039,0.5672,0.1976,16.67,47.1
+lt_1624,libritts_r,CC BY 4.0,english,male,read,0.1587,1.1219,0.4595,0.2544,28.00,47.1
+lt_7190,libritts_r,CC BY 4.0,english,male,read,0.1587,1.0867,0.1068,0.1842,17.21,47.1
+globe_021,globe,CC0-1.0,canadian_english,male,accented;canadian english,0.1631,1.1702,0.0227,0.2681,26.83,47.2
+globe_047,globe,CC0-1.0,new_zealand_english,male,accented;new zealand english,0.1631,1.0917,0.4782,0.2161,14.13,47.2
+globe_053,globe,CC0-1.0,irish_english,male,accented;irish english,0.1631,1.1250,0.1101,0.1557,14.68,47.2
+lt_481,libritts_r,CC BY 4.0,english,male,read,0.1631,1.1584,-0.0065,0.1511,15.61,47.2
+lt_78,libritts_r,CC BY 4.0,english,male,read,0.1631,1.1929,0.1366,0.1885,13.94,47.2
+rpg_125,librivox_char,CC0-1.0,british,male,theatrical;british;deep;haughty,0.1653,0.8200,0.9000,0.7369,17.86,47.3
+globe_035,globe,CC0-1.0,england_english,male,accented;england english,0.1675,1.0581,-0.1721,0.1707,15.50,47.4
+globe_061,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),male,accented;india and south asia (india_ pakistan_ sri lanka),0.1675,1.1720,0.0157,0.1306,12.58,47.4
+globe_081,globe,CC0-1.0,scottish_english,male,neutral,0.1675,1.2200,0.0016,0.1667,13.53,47.4
+globe_150,globe,CC0-1.0,australian_english,male,neutral,0.1675,0.9945,0.4143,0.2782,18.49,47.4
+globe_191,globe,CC0-1.0,england_english,male,neutral,0.1675,1.0706,0.4819,0.2119,10.63,47.4
+globe_229,globe,CC0-1.0,united_states_english,female,neutral,0.1675,1.0615,0.2022,0.2871,15.66,47.4
+lt_3607,libritts_r,CC BY 4.0,english,male,read,0.1675,1.1562,-0.1045,0.1561,17.41,47.4
+lt_3664,libritts_r,CC BY 4.0,english,male,read,0.1675,1.1088,-0.2625,0.1887,15.42,47.4
+rpg_156,librivox_char,CC0-1.0,british,male,theatrical;deep;haughty;british,0.1675,0.9764,0.4122,0.3417,19.67,47.4
+globe_138,globe,CC0-1.0,scottish_english,male,neutral,0.1719,1.0829,0.3723,0.2773,15.89,47.5
+globe_227,globe,CC0-1.0,united_states_english,male,neutral,0.1719,1.0021,0.0520,0.1787,19.15,47.5
+lt_3699,libritts_r,CC BY 4.0,english,male,read,0.1719,1.0496,0.8251,0.3586,18.76,47.5
+lt_5639,libritts_r,CC BY 4.0,english,male,read,0.1719,1.0486,0.1731,0.1569,11.42,47.5
+rpg_050,librivox_char,CC0-1.0,foreign,male,deep;gravelly;stern;theatrical;foreign,0.1719,0.9276,0.6401,0.4871,28.00,47.5
+globe_041,globe,CC0-1.0,england_english,male,accented;england english,0.1763,1.1180,0.2156,0.1874,9.91,47.6
+globe_065,globe,CC0-1.0,southern_african_(south_africa__zimbabwe__namibia),male,neutral,0.1763,1.2021,0.0617,0.1138,18.96,47.6
+globe_072,globe,CC0-1.0,filipino,male,neutral,0.1763,1.0463,0.0186,0.1722,16.97,47.6
+globe_169,globe,CC0-1.0,australian_english,male,neutral,0.1763,1.1122,0.1175,0.2167,14.38,47.6
+lt_460,libritts_r,CC BY 4.0,english,male,read,0.1763,1.1716,0.1097,0.1332,15.46,47.6
+lt_6529,libritts_r,CC BY 4.0,english,male,read,0.1763,1.1695,0.3629,0.2247,18.16,47.6
+rpg_072,librivox_char,CC0-1.0,british,female,weary;refined;british,0.1763,0.8492,0.5821,0.6726,19.98,47.6
+globe_125,globe,CC0-1.0,new_zealand_english,male,neutral,0.1764,1.0653,0.4435,0.3949,21.81,47.6
+globe_118,globe,CC0-1.0,england_english,female,neutral,0.1786,1.1556,0.0656,0.1701,14.49,47.6
+globe_146,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),male,neutral,0.1786,1.0108,0.4147,0.2917,13.41,47.6
+globe_004,globe,CC0-1.0,german_english_non_native_speaker,male,accented;german english_non native speaker,0.1808,1.1924,0.1492,0.1021,17.79,47.7
+globe_073,globe,CC0-1.0,filipino,male,neutral,0.1808,1.1289,0.3231,0.1410,12.37,47.7
+lt_6437,libritts_r,CC BY 4.0,english,male,read,0.1808,1.2200,-0.1974,0.1543,14.09,47.7
+lt_8455,libritts_r,CC BY 4.0,english,male,read,0.1808,1.0485,0.3994,0.2289,21.40,47.7
+globe_074,globe,CC0-1.0,german_english_non_native_speaker,male,neutral,0.1830,1.1134,-0.0140,0.1545,16.81,47.8
+rpg_131,librivox_char,CC0-1.0,unspecified,male,gruff;deep;gravelly,0.1830,0.9534,0.1034,0.3437,28.00,47.8
+lt_3000,libritts_r,CC BY 4.0,english,male,read,0.1875,1.2180,0.2883,0.3236,28.00,47.9
+lt_5536,libritts_r,CC BY 4.0,english,male,read,0.1875,1.2200,0.2956,0.1525,16.46,47.9
+globe_082,globe,CC0-1.0,german_english_non_native_speaker,male,neutral,0.1898,1.1621,0.0245,0.1295,14.43,47.9
+globe_154,globe,CC0-1.0,mild_northern_england_english,male,neutral,0.1898,1.0313,0.3039,0.2274,18.36,47.9
+globe_199,globe,CC0-1.0,hong_kong_english,male,neutral,0.1898,1.1563,0.0696,0.1321,14.48,47.9
+lt_3168,libritts_r,CC BY 4.0,english,male,read,0.1898,1.0199,0.0401,0.1491,19.95,47.9
+lt_6836,libritts_r,CC BY 4.0,english,male,read,0.1898,1.1386,0.5365,0.1793,24.99,47.9
+globe_020,globe,CC0-1.0,minor_french_accent,male,accented;minor french accent,0.1921,1.0938,-0.0098,0.1465,11.27,48.0
+globe_051,globe,CC0-1.0,german_english_non_native_speaker,male,accented;german english_non native speaker,0.1943,1.0347,0.1951,0.2061,14.43,48.1
+globe_105,globe,CC0-1.0,malaysian_english,male,neutral,0.1943,1.0687,0.1721,0.1353,22.17,48.1
+lt_446,libritts_r,CC BY 4.0,english,male,read,0.1943,0.9692,0.2682,0.1849,17.07,48.1
+lt_7447,libritts_r,CC BY 4.0,english,male,read,0.1943,1.2200,-0.1800,0.1050,20.45,48.1
+lt_8797,libritts_r,CC BY 4.0,english,male,read,0.1943,1.0997,0.3389,0.2121,19.35,48.1
+lt_8230,libritts_r,CC BY 4.0,english,male,read,0.1966,1.1663,0.2748,0.1652,18.74,48.1
+globe_097,globe,CC0-1.0,australian_english_sydney_-_middle_eastern_seaboard_australian,male,neutral,0.1989,1.0914,0.4132,0.3723,25.11,48.2
+globe_127,globe,CC0-1.0,australian_english,male,neutral,0.1989,1.1690,-0.1505,0.0788,11.92,48.2
+lt_6241,libritts_r,CC BY 4.0,english,male,read,0.1989,1.1056,-0.1660,0.1703,20.09,48.2
+lt_8095,libritts_r,CC BY 4.0,english,male,read,0.1989,1.2044,0.5758,0.1686,14.35,48.2
+lt_8098,libritts_r,CC BY 4.0,english,male,read,0.1989,1.2200,0.3387,0.1624,22.85,48.2
+lt_8297,libritts_r,CC BY 4.0,english,male,read,0.1989,1.2045,0.2258,0.1282,12.58,48.2
+lt_5703,libritts_r,CC BY 4.0,english,male,read,0.2011,1.1934,0.3048,0.3174,24.04,48.2
+globe_151,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),male,neutral,0.2034,1.1160,-0.2609,0.0962,10.06,48.3
+lt_1040,libritts_r,CC BY 4.0,english,male,read,0.2034,1.0862,-0.0822,0.2861,21.80,48.3
+globe_016,globe,CC0-1.0,canadian_english,male,accented;canadian english,0.2080,1.1386,-0.1596,0.1688,18.46,48.4
+globe_083,globe,CC0-1.0,england_london_academic,male,neutral,0.2080,1.2200,0.0060,0.1284,17.36,48.4
+globe_106,globe,CC0-1.0,southern_african_(south_africa__zimbabwe__namibia),male,neutral,0.2080,1.1457,0.3774,0.1564,12.26,48.4
+lt_6209,libritts_r,CC BY 4.0,english,male,read,0.2080,1.2020,-0.0949,0.1418,16.80,48.4
+lt_3723,libritts_r,CC BY 4.0,english,male,read,0.2103,1.1343,0.3661,0.1326,14.89,48.5
+globe_101,globe,CC0-1.0,a_savage_texas_gentleman,male,neutral,0.2126,1.0464,0.2826,0.1190,15.22,48.5
+globe_233,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),male,neutral,0.2126,1.1269,0.1838,0.2090,16.49,48.5
+lt_5322,libritts_r,CC BY 4.0,english,male,read,0.2126,1.1560,0.3413,0.1473,15.92,48.5
+rpg_152,librivox_char,CC0-1.0,unspecified,male,deep;theatrical,0.2126,0.8200,0.9000,0.9000,28.00,48.5
+lt_5104,libritts_r,CC BY 4.0,english,male,read,0.2127,1.0949,0.0945,0.1039,13.92,48.5
+globe_046,globe,CC0-1.0,irish_english,female,accented;irish english,0.2150,1.1062,0.2898,0.1099,13.96,48.6
+globe_011,globe,CC0-1.0,canadian_english_united_states_english,male,accented;canadian english_united states english,0.2173,1.1820,0.2091,0.1555,12.81,48.6
+lt_2289,libritts_r,CC BY 4.0,english,male,read,0.2173,1.2200,0.6342,0.1345,28.00,48.6
+lt_311,libritts_r,CC BY 4.0,english,male,read,0.2173,1.0599,0.3010,0.2905,28.00,48.6
+lt_3807,libritts_r,CC BY 4.0,english,male,read,0.2173,1.1526,0.8208,0.1753,16.03,48.6
+lt_4077,libritts_r,CC BY 4.0,english,male,read,0.2173,1.0722,0.2738,0.2282,23.74,48.6
+lt_909,libritts_r,CC BY 4.0,english,male,read,0.2173,1.1489,0.5808,0.1757,14.60,48.6
+globe_172,globe,CC0-1.0,canadian_english,male,neutral,0.2219,1.1436,0.2464,0.0931,9.58,48.8
+globe_201,globe,CC0-1.0,new_zealand_english,female,neutral,0.2219,1.2059,-0.0143,0.0755,11.47,48.8
+globe_240,globe,CC0-1.0,canadian_english,male,neutral,0.2219,1.2200,0.2808,0.1594,22.33,48.8
+lt_229,libritts_r,CC BY 4.0,english,male,read,0.2219,1.1814,-0.0384,0.1088,19.37,48.8
+lt_5049,libritts_r,CC BY 4.0,english,male,read,0.2219,1.2200,0.0585,0.0564,12.62,48.8
+lt_911,libritts_r,CC BY 4.0,english,male,read,0.2219,0.9901,0.2138,0.3222,17.82,48.8
+lt_1334,libritts_r,CC BY 4.0,english,male,read,0.2243,1.0543,0.3745,0.2156,22.94,48.8
+lt_6181,libritts_r,CC BY 4.0,english,male,read,0.2266,1.1895,-0.0085,0.1742,19.15,48.9
+lt_8108,libritts_r,CC BY 4.0,english,male,read,0.2266,1.0896,0.5945,0.1201,17.62,48.9
+globe_157,globe,CC0-1.0,england_english,male,neutral,0.2290,1.1521,0.4285,0.1137,19.02,49.0
+globe_210,globe,CC0-1.0,england_english,male,neutral,0.2290,1.1240,-0.0711,0.1539,16.46,49.0
+lt_4018,libritts_r,CC BY 4.0,english,male,read,0.2290,1.2200,0.0359,0.0452,14.26,49.0
+globe_141,globe,CC0-1.0,irish_english,female,neutral,0.2313,1.0766,0.0187,0.0880,8.76,49.0
+globe_195,globe,CC0-1.0,irish_english,female,neutral,0.2313,1.1316,-0.0057,0.0739,11.60,49.0
+lt_4830,libritts_r,CC BY 4.0,english,male,read,0.2313,1.1273,-0.1488,0.0549,16.05,49.0
+globe_030,globe,CC0-1.0,german,male,accented;german,0.2360,1.1154,-0.1737,0.0625,15.79,49.1
+lt_8747,libritts_r,CC BY 4.0,english,male,read,0.2360,1.0121,0.3163,0.2930,23.41,49.1
+globe_139,globe,CC0-1.0,irish_english,male,neutral,0.2361,1.1184,0.7622,0.1750,13.90,49.1
+globe_045,globe,CC0-1.0,scottish_english,male,accented;scottish english,0.2408,1.1635,0.2385,0.0861,12.51,49.3
+lt_1594,libritts_r,CC BY 4.0,english,male,read,0.2408,1.0307,0.0838,0.3029,20.03,49.3
+lt_60,libritts_r,CC BY 4.0,english,male,read,0.2408,1.1184,0.4395,0.1379,19.31,49.3
+lt_1743,libritts_r,CC BY 4.0,english,male,read,0.2432,1.0376,0.2808,0.1332,22.15,49.3
+globe_093,globe,CC0-1.0,german_english_non_native_speaker,male,neutral,0.2456,1.1419,-0.2638,0.0474,12.61,49.4
+rpg_053,librivox_char,CC0-1.0,unspecified,male,deep;stern;haughty;theatrical,0.2456,0.8246,0.9000,0.6576,15.82,49.4
+lt_8419,libritts_r,CC BY 4.0,english,male,read,0.2457,1.0901,0.2289,0.2091,17.55,49.4
+lt_8609,libritts_r,CC BY 4.0,english,male,read,0.2504,1.1059,0.6282,0.1534,14.95,49.5
+globe_071,globe,CC0-1.0,german_english_non_native_speaker,male,neutral,0.2552,1.1493,-0.1337,0.1075,14.58,49.6
+globe_110,globe,CC0-1.0,german_english_non_native_speaker,male,neutral,0.2552,1.0653,0.1427,0.0988,13.64,49.6
+lt_1081,libritts_r,CC BY 4.0,english,male,read,0.2552,1.2200,0.2705,0.0729,20.57,49.6
+globe_076,globe,CC0-1.0,scottish_english,male,neutral,0.2600,1.1396,0.1721,0.1829,21.37,49.8
+globe_160,globe,CC0-1.0,england_english,female,neutral,0.2600,1.0821,0.2185,0.0337,19.14,49.8
+lt_332,libritts_r,CC BY 4.0,english,male,read,0.2600,1.1564,0.0189,0.1029,28.00,49.8
+lt_6454,libritts_r,CC BY 4.0,english,male,read,0.2600,1.1644,0.0269,0.1633,21.61,49.8
+lt_7067,libritts_r,CC BY 4.0,english,male,read,0.2600,1.1112,0.2767,0.1297,19.57,49.8
+lt_7226,libritts_r,CC BY 4.0,english,male,read,0.2600,1.2200,0.3989,0.1275,18.83,49.8
+lt_4014,libritts_r,CC BY 4.0,english,male,read,0.2625,1.0355,0.3993,0.2574,17.89,49.8
+globe_056,globe,CC0-1.0,new_zealand_english,female,accented;new zealand english,0.2649,1.1916,0.4497,0.1250,17.59,49.9
+globe_204,globe,CC0-1.0,scottish_english,male,neutral,0.2649,1.1239,0.0195,0.0819,14.94,49.9
+lt_26,libritts_r,CC BY 4.0,english,male,read,0.2649,1.1643,0.1803,0.1592,28.00,49.9
+lt_3214,libritts_r,CC BY 4.0,english,male,read,0.2649,1.1064,0.0717,0.1267,15.17,49.9
+globe_014,globe,CC0-1.0,indonesian,female,accented;indonesian,0.2698,1.1735,0.1901,0.2726,28.00,50.0
+lt_2428,libritts_r,CC BY 4.0,english,male,read,0.2698,0.9317,0.5741,0.2052,18.87,50.0
+lt_2952,libritts_r,CC BY 4.0,english,male,read,0.2698,1.1323,0.2295,0.2164,20.13,50.0
+lt_3242,libritts_r,CC BY 4.0,english,male,read,0.2698,1.0590,0.2542,0.1743,26.20,50.0
+lt_908,libritts_r,CC BY 4.0,english,male,read,0.2698,1.1215,0.2043,0.1280,20.46,50.0
+globe_044,globe,CC0-1.0,irish_english,male,accented;irish english,0.2796,1.0645,0.3315,0.1005,12.47,50.3
+globe_079,globe,CC0-1.0,scottish_english,male,neutral,0.2796,1.1023,-0.2438,0.0753,12.93,50.3
+globe_094,globe,CC0-1.0,mix_of_american_and_british_accent,female,neutral,0.2796,1.1173,0.3701,0.0727,17.63,50.3
+globe_242,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),male,neutral,0.2796,1.0805,0.3826,0.1701,16.10,50.3
+lt_8063,libritts_r,CC BY 4.0,english,male,read,0.2796,1.1745,0.5204,0.1425,28.00,50.3
+globe_152,globe,CC0-1.0,canadian_english,male,neutral,0.2821,1.2072,0.0925,0.1988,23.71,50.3
+globe_235,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),male,neutral,0.2822,1.2200,0.3735,0.0293,14.35,50.3
+globe_166,globe,CC0-1.0,filipino,male,neutral,0.2846,1.1258,-0.0790,0.0211,17.60,50.4
+rpg_081,librivox_char,CC0-1.0,unspecified,male,gruff;theatrical;gravelly,0.2846,1.0128,0.1965,0.3531,28.00,50.4
+rpg_118,librivox_char,CC0-1.0,unspecified,male,theatrical;gravelly;deep,0.2846,1.0288,0.3809,0.2078,14.98,50.4
+lt_2902,libritts_r,CC BY 4.0,english,male,read,0.2847,1.1311,-0.1619,0.1183,19.24,50.4
+globe_142,globe,CC0-1.0,england_english,male,neutral,0.2896,1.0396,0.5532,0.2301,19.47,50.5
+lt_260,libritts_r,CC BY 4.0,english,male,read,0.2896,1.0681,0.2805,0.2132,28.00,50.5
+rpg_159,librivox_char,CC0-1.0,cockney,male,gravelly;raspy;cockney,0.2896,1.0518,0.1648,0.1339,28.00,50.5
+rpg_129,librivox_char,CC0-1.0,unspecified,male,gruff,0.2921,1.1033,-0.1206,0.1254,18.35,50.6
+globe_198,globe,CC0-1.0,irish_english,male,neutral,0.2946,1.2153,0.5207,0.0594,17.65,50.7
+rpg_008,librivox_char,CC0-1.0,unspecified,male,earnest;theatrical;warm,0.2946,0.9016,0.5357,0.3478,19.17,50.7
+lt_5808,libritts_r,CC BY 4.0,english,male,read,0.2972,1.1168,0.0227,0.0229,15.63,50.7
+lt_5105,libritts_r,CC BY 4.0,english,male,read,0.2997,1.1440,0.4186,0.0720,17.22,50.8
+lt_27,libritts_r,CC BY 4.0,english,male,read,0.3022,1.0331,0.6304,0.2951,28.00,50.9
+globe_042,globe,CC0-1.0,new_zealand_english,female,accented;new zealand english,0.3048,1.1324,-0.1824,0.0031,11.54,50.9
+globe_102,globe,CC0-1.0,irish_english,male,neutral,0.3048,0.9961,0.1791,0.1274,15.76,50.9
+globe_108,globe,CC0-1.0,united_states_english_midwest,male,neutral,0.3048,1.2028,0.0043,-0.0479,12.31,50.9
+rpg_068,librivox_char,CC0-1.0,american,male,gentle;weary;american,0.3048,1.0986,-0.0082,0.1165,17.07,50.9
+rpg_105,librivox_char,CC0-1.0,british,male,weary;solemn;theatrical;british,0.3048,1.1433,0.0961,0.0116,12.71,50.9
+lt_2086,libritts_r,CC BY 4.0,english,male,read,0.3099,1.1029,0.5955,0.1005,15.79,51.1
+lt_2911,libritts_r,CC BY 4.0,english,male,read,0.3099,1.1947,0.4672,0.1591,20.30,51.1
+lt_4898,libritts_r,CC BY 4.0,english,male,read,0.3099,1.2200,0.3708,0.0106,14.70,51.1
+globe_100,globe,CC0-1.0,german_english_non_native_speaker,male,neutral,0.3126,1.2200,0.2986,0.1713,26.92,51.1
+globe_192,globe,CC0-1.0,scottish_english,male,neutral,0.3150,1.1601,0.4988,0.0146,12.59,51.2
+globe_196,globe,CC0-1.0,scottish_english,male,neutral,0.3150,1.2200,0.2293,0.0293,26.79,51.2
+lt_2002,libritts_r,CC BY 4.0,english,male,read,0.3150,1.1388,0.2108,0.0560,19.73,51.2
+lt_2514,libritts_r,CC BY 4.0,english,male,read,0.3150,1.2200,0.3313,0.1359,23.68,51.2
+lt_254,libritts_r,CC BY 4.0,english,male,read,0.3150,1.2176,0.8638,0.0802,24.69,51.2
+rpg_137,librivox_char,CC0-1.0,foreign,male,raspy;deep;foreign,0.3150,1.0260,0.2896,0.2035,28.00,51.2
+rpg_224,librivox_char,CC0-1.0,american,male,raspy;gravelly;husky;theatrical;american,0.3176,0.8200,0.9000,0.9000,19.05,51.3
+lt_2893,libritts_r,CC BY 4.0,english,male,read,0.3202,1.2200,0.3722,-0.0014,19.10,51.3
+lt_6848,libritts_r,CC BY 4.0,english,male,read,0.3202,1.2200,0.6177,-0.0034,14.41,51.3
+rpg_048,librivox_char,CC0-1.0,foreign,male,deep;foreign;solemn;theatrical,0.3202,1.1693,0.0338,0.0388,18.93,51.3
+rpg_127,librivox_char,CC0-1.0,unspecified,male,deep;theatrical;gravelly;solemn,0.3202,1.1042,0.1728,0.0763,13.98,51.3
+rpg_176,librivox_char,CC0-1.0,british,male,refined;british,0.3202,1.2126,0.1809,0.1699,27.28,51.3
+globe_114,globe,CC0-1.0,german,male,neutral,0.3203,1.2075,0.0370,0.2204,21.90,51.3
+lt_2830,libritts_r,CC BY 4.0,english,male,read,0.3227,1.1903,0.3704,0.0630,24.16,51.4
+globe_029,globe,CC0-1.0,non-native_german_accent,male,accented;non-native_german accent,0.3253,1.1535,0.3589,0.0001,19.60,51.5
+globe_200,globe,CC0-1.0,new_zealand_english,male,neutral,0.3253,1.2200,0.1693,-0.0434,10.43,51.5
+lt_1034,libritts_r,CC BY 4.0,english,male,read,0.3306,1.1052,0.1378,0.0737,26.32,51.6
+lt_3830,libritts_r,CC BY 4.0,english,male,read,0.3306,1.1419,0.1863,0.0390,20.01,51.6
+globe_252,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),male,neutral,0.3332,1.1035,0.3819,0.1719,19.56,51.7
+lt_7176,libritts_r,CC BY 4.0,english,male,read,0.3332,1.2200,0.4640,0.0925,28.00,51.7
+rpg_005,librivox_char,CC0-1.0,unspecified,male,deep;weary;solemn,0.3332,0.9412,0.5712,0.2745,28.00,51.7
+globe_175,globe,CC0-1.0,canadian_english,female,neutral,0.3358,1.1968,0.1424,-0.0431,14.40,51.7
+lt_5390,libritts_r,CC BY 4.0,english,male,read,0.3358,1.2200,0.2658,-0.0183,21.13,51.7
+lt_5750,libritts_r,CC BY 4.0,english,male,read,0.3358,1.2023,0.7589,0.1326,23.13,51.7
+globe_253,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),male,neutral,0.3384,1.1443,0.0055,-0.0532,10.76,51.8
+globe_113,globe,CC0-1.0,northern_irish,male,neutral,0.3411,1.2200,0.5268,-0.0670,16.71,51.9
+lt_251,libritts_r,CC BY 4.0,english,male,read,0.3412,1.1749,0.3795,0.1978,28.00,51.9
+lt_4406,libritts_r,CC BY 4.0,english,male,read,0.3437,1.1245,0.0054,0.0723,26.40,51.9
+globe_037,globe,CC0-1.0,united_states_english_some_time_spent_in_scotland__mostly_affecting_inflection__i_think,male,accented;united states english_some time spent in scotland_ mostly affecting inflection_ i think,0.3464,1.1359,0.4236,0.0056,13.08,52.0
+lt_1272,libritts_r,CC BY 4.0,english,male,read,0.3464,1.2200,0.3648,0.0651,28.00,52.0
+globe_023,globe,CC0-1.0,german_english_non_native_speaker,male,accented;german english_non native speaker,0.3544,1.1503,-0.1671,-0.0087,18.63,52.2
+lt_6367,libritts_r,CC BY 4.0,english,male,read,0.3544,1.2200,0.0703,-0.0359,25.15,52.2
+lt_5561,libritts_r,CC BY 4.0,english,male,read,0.3570,1.0851,0.3038,0.0067,17.40,52.3
+rpg_085,librivox_char,CC0-1.0,foreign,male,gravelly;foreign;theatrical,0.3570,1.0252,0.2455,0.3210,28.00,52.3
+lt_4813,libritts_r,CC BY 4.0,english,male,read,0.3597,1.1397,0.3641,0.1121,19.80,52.4
+globe_124,globe,CC0-1.0,england_english,male,neutral,0.3624,1.1480,0.2026,0.0014,18.48,52.4
+globe_213,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),male,neutral,0.3624,1.1926,0.0888,-0.1015,10.91,52.4
+lt_777,libritts_r,CC BY 4.0,english,male,read,0.3624,1.2077,-0.2007,0.0327,21.22,52.4
+rpg_150,librivox_char,CC0-1.0,american,male,deep;gravelly;theatrical;haughty;american;booming,0.3624,1.1185,-0.1556,0.0680,20.69,52.4
+rpg_181,librivox_char,CC0-1.0,british,male,deep;theatrical;british,0.3624,1.0050,0.2528,0.0568,15.94,52.4
+lt_196,libritts_r,CC BY 4.0,english,male,read,0.3625,1.1020,0.2252,0.1037,23.29,52.4
+globe_221,globe,CC0-1.0,united_states_english_canadian_english_slight_brooklyn_accent,female,neutral,0.3651,1.1695,0.4459,-0.0397,12.68,52.5
+globe_205,globe,CC0-1.0,australian_english,male,neutral,0.3706,1.1924,-0.0755,-0.0182,20.13,52.6
+lt_2518,libritts_r,CC BY 4.0,english,male,read,0.3733,1.2200,0.0507,0.0402,28.00,52.7
+lt_7278,libritts_r,CC BY 4.0,english,male,read,0.3733,1.1652,0.3153,0.0189,14.14,52.7
+lt_8770,libritts_r,CC BY 4.0,english,male,read,0.3733,1.1055,0.6093,0.0701,16.35,52.7
+lt_8838,libritts_r,CC BY 4.0,english,male,read,0.3733,1.2200,0.2219,0.0069,17.84,52.7
+rpg_134,librivox_char,CC0-1.0,unspecified,male,gravelly;weary;deep;solemn;raspy,0.3733,0.8709,0.8308,0.5303,16.17,52.7
+rpg_171,librivox_char,CC0-1.0,british,male,gravelly;raspy;british;gruff,0.3733,0.9795,-0.3702,-0.0121,12.31,52.7
+rpg_130,librivox_char,CC0-1.0,unspecified,male,gruff,0.3788,0.8200,0.9000,0.6275,18.62,52.8
+lt_3857,libritts_r,CC BY 4.0,english,male,read,0.3815,1.1235,0.6470,0.0757,17.47,52.9
+globe_136,globe,CC0-1.0,filipino,female,neutral,0.3843,1.0672,0.3863,-0.0324,15.30,53.0
+lt_6563,libritts_r,CC BY 4.0,english,male,read,0.3843,1.1563,0.5824,0.0767,21.80,53.0
+rpg_155,librivox_char,CC0-1.0,unspecified,male,deep;gravelly;weary,0.3843,1.2200,-0.3836,-0.0564,18.54,53.0
+rpg_173,librivox_char,CC0-1.0,cockney,male,raspy;cockney,0.3843,1.0371,0.4050,0.2140,28.00,53.0
+lt_625,libritts_r,CC BY 4.0,english,male,read,0.3898,1.2200,-0.1900,-0.0401,28.00,53.1
+lt_7635,libritts_r,CC BY 4.0,english,male,read,0.3898,1.0849,0.2343,-0.0193,11.28,53.1
+lt_8630,libritts_r,CC BY 4.0,english,male,read,0.3898,1.1899,-0.2226,-0.1152,12.91,53.1
+lt_2691,libritts_r,CC BY 4.0,english,male,read,0.3954,1.2178,-0.1435,0.0024,14.59,53.3
+lt_5694,libritts_r,CC BY 4.0,english,male,read,0.3954,1.0981,0.4209,0.0263,20.88,53.3
+rpg_222,librivox_char,CC0-1.0,american,male,refined;american;nasal,0.3954,1.1237,-0.2220,-0.0015,19.71,53.3
+rpg_202,librivox_char,CC0-1.0,british,male,deep;theatrical;british,0.3982,1.1351,0.5465,0.0753,17.84,53.4
+globe_013,globe,CC0-1.0,southern_african_(south_africa__zimbabwe__namibia),male,accented;southern african (south africa_ zimbabwe_ namibia),0.4010,1.2200,-0.0887,-0.1402,12.56,53.4
+globe_017,globe,CC0-1.0,german_english_non_native_speaker,male,accented;german english_non native speaker,0.4010,1.0794,0.1579,-0.0359,15.59,53.4
+rpg_047,librivox_char,CC0-1.0,british,male,deep;british;theatrical,0.4010,0.9319,0.4998,0.3660,28.00,53.4
+rpg_133,librivox_char,CC0-1.0,american,male,earnest;breathy;american,0.4010,1.1355,0.2243,0.0092,22.52,53.4
+globe_168,globe,CC0-1.0,england_english,male,neutral,0.4067,1.1580,0.3204,0.1335,25.65,53.6
+globe_181,globe,CC0-1.0,filipino,female,neutral,0.4067,1.1778,0.0493,-0.0628,15.65,53.6
+lt_233,libritts_r,CC BY 4.0,english,male,read,0.4067,1.0113,-0.1416,-0.0577,21.72,53.6
+lt_3170,libritts_r,CC BY 4.0,english,male,read,0.4067,1.2200,0.0927,-0.0563,20.13,53.6
+lt_3752,libritts_r,CC BY 4.0,english,male,read,0.4067,1.2200,0.0692,-0.0099,28.00,53.6
+lt_458,libritts_r,CC BY 4.0,english,male,read,0.4123,1.2200,0.5961,0.1269,28.00,53.7
+lt_8463,libritts_r,CC BY 4.0,english,male,read,0.4124,1.1865,0.1410,-0.0596,24.97,53.7
+lt_1867,libritts_r,CC BY 4.0,english,male,read,0.4180,1.0030,0.6794,0.1246,13.06,53.9
+lt_2300,libritts_r,CC BY 4.0,english,male,read,0.4180,1.1874,0.4309,0.1331,26.60,53.9
+globe_068,globe,CC0-1.0,scottish_english,male,neutral,0.4181,1.1151,0.1526,-0.0604,20.24,53.9
+lt_163,libritts_r,CC BY 4.0,english,male,read,0.4209,1.2200,0.0238,-0.1268,13.88,53.9
+rpg_149,librivox_char,CC0-1.0,american,male,deep;raspy;weary;american,0.4238,1.2200,0.1082,-0.0928,16.62,54.0
+rpg_122,librivox_char,CC0-1.0,british,male,gravelly;weary;solemn;british,0.4267,0.8200,0.9000,0.9000,27.17,54.1
+lt_8425,libritts_r,CC BY 4.0,english,male,read,0.4296,1.2200,-0.0173,-0.1100,20.65,54.2
+rpg_084,librivox_char,CC0-1.0,british,male,haughty;british;theatrical,0.4296,1.0903,0.5229,0.1540,28.00,54.2
+rpg_178,librivox_char,CC0-1.0,american,female,breathy;stern;american;deep,0.4296,0.8295,0.1871,0.6945,16.77,54.2
+rpg_196,librivox_char,CC0-1.0,british,male,british;gentle;nervous,0.4296,1.0105,0.6318,0.0898,15.44,54.2
+lt_412,libritts_r,CC BY 4.0,english,male,read,0.4354,1.2200,-0.2952,0.0332,24.18,54.3
+lt_8224,libritts_r,CC BY 4.0,english,male,read,0.4354,1.2200,0.0648,-0.0346,21.11,54.3
+lt_6930,libritts_r,CC BY 4.0,english,male,read,0.4383,1.1851,0.2496,0.0063,28.00,54.4
+rpg_199,librivox_char,CC0-1.0,british,male,nasal;british,0.4383,1.1361,-0.2100,-0.0362,22.75,54.4
+globe_247,globe,CC0-1.0,australian_english,male,neutral,0.4412,1.1415,0.2483,-0.0212,20.75,54.5
+lt_4788,libritts_r,CC BY 4.0,english,male,read,0.4412,1.2200,0.1589,-0.0334,28.00,54.5
+lt_5867,libritts_r,CC BY 4.0,english,male,read,0.4412,1.2200,-0.3007,-0.1003,16.27,54.5
+rpg_052,librivox_char,CC0-1.0,british,male,deep;theatrical;haughty;british,0.4412,0.9482,0.3429,0.0901,23.40,54.5
+rpg_071,librivox_char,CC0-1.0,unspecified,male,deep;haughty;theatrical,0.4412,1.0614,0.4627,0.1534,25.25,54.5
+lt_839,libritts_r,CC BY 4.0,english,male,read,0.4442,1.1943,0.4535,-0.0078,25.22,54.5
+rpg_189,librivox_char,CC0-1.0,british,male,booming;haughty;british;theatrical,0.4442,1.0476,0.4535,0.1009,22.69,54.5
+lt_7127,libritts_r,CC BY 4.0,english,male,read,0.4471,1.0447,0.4802,0.1071,28.00,54.6
+rpg_025,librivox_char,CC0-1.0,american,male,warm;theatrical;american,0.4471,1.1106,0.1732,0.1173,28.00,54.6
+rpg_031,librivox_char,CC0-1.0,foreign,male,raspy;gravelly;foreign,0.4471,1.2200,-0.0904,-0.0175,18.66,54.6
+lt_3982,libritts_r,CC BY 4.0,english,male,read,0.4501,1.1932,-0.0613,-0.1406,12.43,54.7
+globe_155,globe,CC0-1.0,australian_english,male,neutral,0.4530,1.1826,-0.0299,-0.0983,20.18,54.8
+globe_176,globe,CC0-1.0,malaysian_english,male,neutral,0.4530,1.0430,0.0082,-0.0154,21.52,54.8
+lt_422,libritts_r,CC BY 4.0,english,male,read,0.4530,1.2200,-0.0548,0.0395,22.68,54.8
+globe_185,globe,CC0-1.0,filipino,male,neutral,0.4590,1.1690,0.1205,-0.0680,14.13,54.9
+rpg_240,librivox_char,CC0-1.0,british,male,british,0.4620,0.8796,0.6071,0.4929,16.90,55.0
+globe_019,globe,CC0-1.0,scottish_english,male,accented;scottish english,0.4650,1.2048,-0.2447,-0.1121,16.33,55.1
+lt_8580,libritts_r,CC BY 4.0,english,male,read,0.4650,1.1405,-0.0239,0.1053,28.00,55.1
+lt_7505,libritts_r,CC BY 4.0,english,male,read,0.4710,1.1044,0.4040,0.0153,24.28,55.2
+rpg_030,librivox_char,CC0-1.0,british,male,refined;nasal;haughty;british;gruff,0.4710,1.1382,0.5978,0.0816,27.48,55.2
+rpg_144,librivox_char,CC0-1.0,british,male,gravelly;raspy;british;weary,0.4710,1.0546,0.7211,-0.0373,26.65,55.2
+lt_2078,libritts_r,CC BY 4.0,english,male,read,0.4771,1.0504,0.7501,-0.0039,12.82,55.4
+lt_7402,libritts_r,CC BY 4.0,english,male,read,0.4771,1.1598,0.7167,-0.0129,25.70,55.4
+rpg_111,librivox_char,CC0-1.0,british,male,haughty;refined;british,0.4801,0.9846,0.3004,0.2906,28.00,55.5
+globe_034,globe,CC0-1.0,england_english_united_states_english_english_with_polish_accent_slavic_english,male,accented;england english_united states english_english with polish accent_slavic english,0.4832,1.1769,0.0187,-0.0796,16.23,55.6
+rpg_058,librivox_char,CC0-1.0,unspecified,male,raspy;breathy,0.4832,1.2200,0.4471,0.0582,23.78,55.6
+rpg_110,librivox_char,CC0-1.0,unspecified,male,deep;playful;theatrical,0.4832,1.2089,-0.4000,-0.1004,21.35,55.6
+rpg_147,librivox_char,CC0-1.0,british,male,gentle;british;theatrical;warm;foreign,0.4893,1.2200,-0.3857,-0.1653,22.22,55.7
+lt_6019,libritts_r,CC BY 4.0,english,male,read,0.4955,1.2200,-0.0642,-0.1863,12.96,55.9
+lt_6531,libritts_r,CC BY 4.0,english,male,read,0.4955,1.0942,0.1033,-0.1254,15.24,55.9
+rpg_078,librivox_char,CC0-1.0,foreign,male,deep;theatrical;foreign,0.4955,1.1138,0.3127,-0.0919,17.60,55.9
+rpg_086,librivox_char,CC0-1.0,foreign,male,raspy;foreign;refined,0.4955,1.1159,0.6408,0.0057,24.12,55.9
+lt_374,libritts_r,CC BY 4.0,english,male,read,0.5017,1.2135,0.1717,-0.1588,12.52,56.0
+lt_6415,libritts_r,CC BY 4.0,english,male,read,0.5017,1.1235,0.2072,-0.1683,23.11,56.0
+lt_7312,libritts_r,CC BY 4.0,english,male,read,0.5017,1.2200,0.1115,-0.0864,22.84,56.0
+globe_087,globe,CC0-1.0,scottish_english,female,neutral,0.5080,1.0888,0.8170,0.1167,13.04,56.2
+lt_4481,libritts_r,CC BY 4.0,english,male,read,0.5080,1.2200,0.1820,-0.0545,20.65,56.2
+lt_6319,libritts_r,CC BY 4.0,english,male,read,0.5080,1.2200,0.1821,-0.1626,16.55,56.2
+rpg_028,librivox_char,CC0-1.0,american,male,haughty;playful;theatrical;american;raspy,0.5080,0.9122,0.4948,0.1484,16.66,56.2
+rpg_237,librivox_char,CC0-1.0,british,male,theatrical;british,0.5080,1.2159,0.0365,0.0275,28.00,56.2
+lt_1963,libritts_r,CC BY 4.0,english,male,read,0.5143,1.1594,0.3222,-0.1757,11.31,56.4
+lt_5463,libritts_r,CC BY 4.0,english,male,read,0.5143,1.0740,0.2251,0.1351,24.54,56.4
+rpg_142,librivox_char,CC0-1.0,british,male,deep;gravelly;theatrical;booming;british,0.5143,1.0834,0.5803,0.0819,21.72,56.4
+globe_001,globe,CC0-1.0,australian_english,female,accented;australian english,0.5207,1.1668,0.1070,-0.0814,28.00,56.5
+globe_018,globe,CC0-1.0,welsh_english,female,accented;welsh english,0.5207,1.1300,0.3362,-0.0769,19.50,56.5
+globe_080,globe,CC0-1.0,german_english_non_native_speaker,male,neutral,0.5207,1.0757,0.2737,-0.0180,13.95,56.5
+globe_112,globe,CC0-1.0,scottish_english,female,neutral,0.5207,1.2200,0.2056,-0.1517,15.25,56.5
+globe_122,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),male,neutral,0.5207,1.2200,-0.0011,-0.1860,13.10,56.5
+lt_307,libritts_r,CC BY 4.0,english,female,read,0.5207,1.1620,0.1772,-0.1500,24.40,56.5
+rpg_056,librivox_char,CC0-1.0,unspecified,male,earnest;nervous,0.5207,1.1061,-0.0056,-0.0059,21.91,56.5
+rpg_080,librivox_char,CC0-1.0,unspecified,male,deep;theatrical,0.5207,0.9070,0.8253,0.5811,21.53,56.5
+rpg_235,librivox_char,CC0-1.0,british,female,breathy;warm;gentle;british;smooth,0.5207,1.2200,0.2199,-0.1245,24.93,56.5
+lt_2277,libritts_r,CC BY 4.0,english,female,read,0.5239,1.0748,-0.2639,-0.1855,17.18,56.6
+rpg_106,librivox_char,CC0-1.0,british,male,deep;theatrical;british,0.5239,1.2200,-0.0942,-0.1159,24.03,56.6
+lt_1363,libritts_r,CC BY 4.0,english,female,read,0.5270,1.1168,-0.0969,-0.0814,27.28,56.7
+lt_6064,libritts_r,CC BY 4.0,english,female,read,0.5270,0.9982,-0.0286,-0.1777,27.25,56.7
+lt_7264,libritts_r,CC BY 4.0,english,female,read,0.5270,1.2200,0.2254,-0.1350,16.57,56.7
+rpg_044,librivox_char,CC0-1.0,unspecified,male,deep;theatrical,0.5270,1.2052,-0.2471,-0.2152,20.71,56.7
+lt_1320,libritts_r,CC BY 4.0,english,female,read,0.5335,1.1869,0.0852,-0.1917,20.44,56.9
+rpg_057,librivox_char,CC0-1.0,unspecified,male,deep;weary;solemn;theatrical;raspy,0.5335,1.1620,-0.2456,-0.1196,16.49,56.9
+rpg_079,librivox_char,CC0-1.0,unspecified,male,deep;theatrical;authoritative;haughty,0.5335,1.1409,0.0527,-0.1449,18.85,56.9
+rpg_126,librivox_char,CC0-1.0,british,male,raspy;gravelly;menacing;authoritative;british,0.5335,1.1625,-0.0108,-0.0789,24.21,56.9
+lt_1263,libritts_r,CC BY 4.0,english,female,read,0.5367,1.2200,0.3446,-0.0763,26.50,57.0
+lt_5339,libritts_r,CC BY 4.0,english,female,read,0.5367,1.2200,0.2006,-0.1284,16.98,57.0
+lt_7059,libritts_r,CC BY 4.0,english,female,read,0.5367,1.0004,0.4766,-0.0732,15.23,57.0
+globe_027,globe,CC0-1.0,irish_english,female,accented;irish english,0.5400,1.2200,-0.2367,-0.1207,17.22,57.0
+lt_1284,libritts_r,CC BY 4.0,english,female,read,0.5400,1.2200,0.2851,-0.1568,17.01,57.0
+globe_234,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),male,neutral,0.5465,1.2200,0.0712,-0.2040,13.47,57.2
+lt_3374,libritts_r,CC BY 4.0,english,female,read,0.5465,1.2200,0.2484,-0.1230,28.00,57.2
+rpg_198,librivox_char,CC0-1.0,british,male,gentle;british,0.5465,1.1731,0.0436,-0.1047,13.77,57.2
+lt_2961,libritts_r,CC BY 4.0,english,female,read,0.5498,1.1722,0.1415,-0.1197,18.01,57.3
+lt_3436,libritts_r,CC BY 4.0,english,female,read,0.5498,1.2200,0.3560,-0.1687,14.95,57.3
+rpg_064,librivox_char,CC0-1.0,unspecified,male,deep;gravelly;booming;theatrical,0.5530,0.9611,0.5612,0.1158,20.65,57.4
+globe_225,globe,CC0-1.0,irish_english,female,neutral,0.5597,1.1458,0.3472,-0.0907,16.42,57.6
+lt_8629,libritts_r,CC BY 4.0,english,female,read,0.5597,1.1495,0.4749,-0.1098,12.55,57.6
+lt_1502,libritts_r,CC BY 4.0,english,female,read,0.5663,1.2200,0.0697,-0.2145,21.99,57.7
+lt_3576,libritts_r,CC BY 4.0,english,female,read,0.5663,1.2200,0.0908,-0.1747,17.36,57.7
+lt_4992,libritts_r,CC BY 4.0,english,female,read,0.5663,1.2200,-0.2393,-0.2107,21.21,57.7
+lt_696,libritts_r,CC BY 4.0,english,female,read,0.5663,1.0844,0.1845,-0.1513,19.87,57.7
+lt_730,libritts_r,CC BY 4.0,english,female,read,0.5663,1.2200,0.6304,-0.2302,14.34,57.7
+lt_8324,libritts_r,CC BY 4.0,english,female,read,0.5663,1.1224,0.2009,-0.0256,24.37,57.7
+lt_7021,libritts_r,CC BY 4.0,english,female,read,0.5698,1.2200,-0.4740,-0.2017,28.00,57.8
+globe_120,globe,CC0-1.0,australian_english,female,neutral,0.5730,1.1458,-0.1232,-0.1938,11.29,57.9
+globe_031,globe,CC0-1.0,england_english,female,accented;england english,0.5798,1.2056,-0.0630,-0.1740,23.42,58.1
+rpg_135,librivox_char,CC0-1.0,unspecified,male,deep;booming;gravelly;cheerful;theatrical,0.5798,1.0930,0.5850,0.0155,23.45,58.1
+rpg_184,librivox_char,CC0-1.0,british,female,warm;gentle;british,0.5798,1.1380,0.5102,-0.1106,20.07,58.1
+globe_069,globe,CC0-1.0,scottish_english,male,neutral,0.5832,1.1959,0.1837,-0.0831,22.16,58.2
+lt_1355,libritts_r,CC BY 4.0,english,female,read,0.5832,1.2200,0.2248,-0.2016,17.09,58.2
+rpg_166,librivox_char,CC0-1.0,british,male,haughty;british;theatrical,0.5832,1.2200,0.1095,-0.1288,24.25,58.2
+globe_137,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),male,neutral,0.5866,1.1342,0.0864,-0.2231,15.66,58.3
+globe_180,globe,CC0-1.0,irish_english,male,neutral,0.5866,1.1311,0.0856,-0.2191,16.69,58.3
+globe_209,globe,CC0-1.0,filipino,male,neutral,0.5866,1.1436,0.4267,-0.1534,14.36,58.3
+lt_174,libritts_r,CC BY 4.0,english,female,read,0.5866,1.1358,0.3211,0.1183,28.00,58.3
+rpg_216,librivox_char,CC0-1.0,british,male,theatrical;british,0.5866,1.0948,0.5789,0.2294,28.00,58.3
+rpg_233,librivox_char,CC0-1.0,british,female,weary;british,0.5866,1.1427,0.0201,-0.2405,9.65,58.3
+rpg_060,librivox_char,CC0-1.0,foreign,female,breathy;foreign;refined,0.5934,1.2200,0.1034,-0.2146,14.57,58.4
+globe_086,globe,CC0-1.0,malaysian_english,female,neutral,0.6003,1.2200,0.1286,-0.1599,17.97,58.6
+lt_1235,libritts_r,CC BY 4.0,english,female,read,0.6003,1.1204,-0.0502,-0.0517,28.00,58.6
+lt_201,libritts_r,CC BY 4.0,english,female,read,0.6003,1.0677,0.5251,0.0791,19.27,58.6
+lt_2416,libritts_r,CC BY 4.0,english,female,read,0.6003,1.2200,0.0464,-0.2441,12.82,58.6
+globe_119,globe,CC0-1.0,united_states_english,female,neutral,0.6072,1.2200,-0.1582,-0.2350,13.24,58.8
+globe_159,globe,CC0-1.0,filipino,female,neutral,0.6072,1.2200,0.1089,-0.2534,12.69,58.8
+rpg_014,librivox_char,CC0-1.0,unspecified,male,deep;gravelly;theatrical,0.6072,1.2200,-0.9000,-0.2297,24.65,58.8
+globe_189,globe,CC0-1.0,new_zealand_english,female,neutral,0.6142,1.1201,0.1508,-0.0736,13.55,59.0
+lt_6313,libritts_r,CC BY 4.0,english,female,read,0.6142,1.2200,0.1793,-0.2248,16.10,59.0
+rpg_175,librivox_char,CC0-1.0,british,male,british,0.6142,1.0142,0.9000,0.1076,23.86,59.0
+rpg_185,librivox_char,CC0-1.0,british,male,breathy;refined;british;earnest,0.6143,0.9130,0.9000,0.3065,28.00,59.0
+globe_015,globe,CC0-1.0,united_states_english_england_english_india_and_south_asia_(india__pakistan__sri_lanka),female,accented;united states english_england english_india and south asia (india_ pakistan_ sri lanka),0.6213,1.0972,0.0065,-0.2484,15.92,59.2
+globe_228,globe,CC0-1.0,united_states_english_midwestern_states_(michigan),female,neutral,0.6213,1.2200,0.5394,-0.2100,19.36,59.2
+lt_121,libritts_r,CC BY 4.0,english,female,read,0.6213,1.1962,0.1007,-0.1924,21.58,59.2
+lt_3570,libritts_r,CC BY 4.0,english,female,read,0.6213,1.2200,0.4378,-0.2359,11.52,59.2
+lt_7078,libritts_r,CC BY 4.0,english,female,read,0.6213,1.1249,0.3165,-0.0495,16.26,59.2
+rpg_063,librivox_char,CC0-1.0,foreign,male,theatrical;foreign;rough,0.6213,1.2198,0.2771,-0.1322,21.19,59.2
+rpg_098,librivox_char,CC0-1.0,unspecified,male,theatrical;deep,0.6213,1.1339,0.2682,0.0665,28.00,59.2
+globe_003,globe,CC0-1.0,malaysian_english,female,accented;malaysian english,0.6284,1.1951,-0.1427,-0.2849,12.30,59.3
+globe_224,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),male,neutral,0.6284,1.2200,-0.1906,-0.2434,17.00,59.3
+lt_1455,libritts_r,CC BY 4.0,english,female,read,0.6284,1.1704,0.5791,0.3229,28.00,59.3
+lt_302,libritts_r,CC BY 4.0,english,female,read,0.6284,1.2200,-0.1454,-0.1749,16.37,59.3
+rpg_077,librivox_char,CC0-1.0,foreign,female,refined;husky;foreign;haughty;warm,0.6284,1.1604,0.5012,-0.1244,24.19,59.3
+rpg_234,librivox_char,CC0-1.0,american,male,rough;brisk;american;nasal,0.6284,1.0369,0.3777,-0.0753,19.17,59.3
+lt_3729,libritts_r,CC BY 4.0,english,female,read,0.6355,1.1302,-0.1158,-0.2351,15.74,59.5
+lt_39,libritts_r,CC BY 4.0,english,female,read,0.6355,1.1753,0.7461,-0.1463,18.06,59.5
+lt_669,libritts_r,CC BY 4.0,english,female,read,0.6355,1.2200,-0.0524,-0.2295,16.66,59.5
+rpg_043,librivox_char,CC0-1.0,unspecified,female,husky;theatrical;raspy;stern,0.6355,0.8200,0.9000,0.9000,11.62,59.5
+globe_178,globe,CC0-1.0,united_states_english_england_english,female,neutral,0.6427,1.2200,0.1304,-0.2972,14.88,59.7
+lt_1246,libritts_r,CC BY 4.0,english,female,read,0.6427,1.1965,0.1225,-0.2649,15.14,59.7
+lt_1462,libritts_r,CC BY 4.0,english,female,read,0.6427,1.2200,-0.0778,-0.2887,18.78,59.7
+lt_2182,libritts_r,CC BY 4.0,english,female,read,0.6427,1.2200,0.4492,-0.1774,25.95,59.7
+lt_4446,libritts_r,CC BY 4.0,english,female,read,0.6427,1.2130,0.0848,-0.2212,21.12,59.7
+rpg_038,librivox_char,CC0-1.0,unspecified,male,deep;theatrical;nervous,0.6427,1.0917,0.0115,-0.1637,17.59,59.7
+rpg_039,librivox_char,CC0-1.0,unspecified,female,brisk;theatrical,0.6427,1.1126,0.1145,-0.0756,28.00,59.7
+rpg_204,librivox_char,CC0-1.0,british,male,haughty;british;theatrical,0.6427,0.8218,0.9000,0.7470,15.90,59.7
+globe_109,globe,CC0-1.0,scottish_english,female,neutral,0.6464,1.1743,-0.0680,-0.2919,12.43,59.8
+lt_4970,libritts_r,CC BY 4.0,english,female,read,0.6464,1.1837,0.2727,-0.2041,21.65,59.8
+lt_5142,libritts_r,CC BY 4.0,english,female,read,0.6465,1.0949,0.1537,-0.2602,18.62,59.8
+lt_1988,libritts_r,CC BY 4.0,english,female,read,0.6500,1.1953,0.1265,-0.2357,22.39,59.9
+lt_426,libritts_r,CC BY 4.0,english,female,read,0.6500,1.2200,0.3788,-0.2469,17.96,59.9
+rpg_154,librivox_char,CC0-1.0,foreign,male,foreign;theatrical,0.6573,0.8325,0.9000,0.2549,19.75,60.1
+rpg_236,librivox_char,CC0-1.0,british,male,warm;british;theatrical,0.6573,1.0386,0.4430,0.0773,28.00,60.1
+globe_002,globe,CC0-1.0,united_states_english_canadian_english_slight_brooklyn_accent,female,accented;united states english_canadian english_slight brooklyn accent,0.6574,1.2200,-0.0664,-0.1477,21.51,60.1
+globe_033,globe,CC0-1.0,filipino,female,accented;filipino,0.6647,1.1555,-0.0740,-0.2735,13.44,60.3
+globe_162,globe,CC0-1.0,irish_english,male,neutral,0.6647,1.1738,-0.0939,-0.2324,13.07,60.3
+lt_1970,libritts_r,CC BY 4.0,english,female,read,0.6647,1.1714,-0.1083,-0.1109,22.01,60.3
+lt_8238,libritts_r,CC BY 4.0,english,female,read,0.6647,1.1094,0.5601,-0.1024,14.55,60.3
+lt_8468,libritts_r,CC BY 4.0,english,female,read,0.6647,1.1691,0.0623,-0.2626,22.30,60.3
+lt_2092,libritts_r,CC BY 4.0,english,female,read,0.6684,1.2200,0.1162,-0.2453,17.13,60.4
+globe_008,globe,CC0-1.0,hong_kong_english,female,accented;hong kong english,0.6721,1.2200,0.1368,-0.2211,9.87,60.5
+lt_5393,libritts_r,CC BY 4.0,english,female,read,0.6721,1.2200,-0.0468,-0.2871,19.63,60.5
+rpg_041,librivox_char,CC0-1.0,cockney,female,raspy;cockney;foreign;gruff,0.6721,1.1688,0.1691,-0.0765,26.95,60.5
+rpg_083,librivox_char,CC0-1.0,british,male,british;nasal;haughty,0.6721,0.9863,0.4621,0.1968,28.00,60.5
+rpg_104,librivox_char,CC0-1.0,unspecified,male,brisk;theatrical,0.6721,1.1189,0.0412,-0.1811,21.88,60.5
+globe_236,globe,CC0-1.0,united_states_english,female,neutral,0.6759,1.1407,0.1615,-0.0809,14.96,60.6
+globe_064,globe,CC0-1.0,filipino,female,neutral,0.6796,1.1246,0.2805,-0.1257,22.44,60.7
+globe_218,globe,CC0-1.0,united_states_english,male,neutral,0.6796,1.2200,0.0958,-0.2893,11.91,60.7
+lt_298,libritts_r,CC BY 4.0,english,female,read,0.6796,1.2200,-0.1889,-0.2975,13.34,60.7
+lt_4195,libritts_r,CC BY 4.0,english,female,read,0.6796,1.1973,-0.1761,-0.2503,13.91,60.7
+lt_8465,libritts_r,CC BY 4.0,english,female,read,0.6796,1.2200,-0.2814,-0.2443,16.69,60.7
+rpg_034,librivox_char,CC0-1.0,british,male,gruff;theatrical;british;booming,0.6796,0.9916,0.4892,0.0883,24.81,60.7
+rpg_183,librivox_char,CC0-1.0,british,male,british;gravelly,0.6796,0.9990,0.6853,0.1112,23.05,60.7
+rpg_209,librivox_char,CC0-1.0,british,male,british;theatrical,0.6796,0.8929,0.8594,0.6672,28.00,60.7
+rpg_223,librivox_char,CC0-1.0,british,male,refined;british;theatrical,0.6796,1.0671,0.7757,0.0721,28.00,60.7
+lt_1841,libritts_r,CC BY 4.0,english,female,read,0.6834,1.2200,0.5275,-0.1136,21.01,60.8
+lt_3259,libritts_r,CC BY 4.0,english,female,read,0.6834,1.2024,0.3894,-0.1993,21.19,60.8
+rpg_108,librivox_char,CC0-1.0,british,male,deep;gravelly;haughty;theatrical;booming;british,0.6834,0.9352,0.3759,0.1464,28.00,60.8
+globe_026,globe,CC0-1.0,united_states_english,female,accented;united states english,0.6871,1.2048,0.1414,-0.1911,16.16,60.9
+globe_078,globe,CC0-1.0,scottish_english,male,neutral,0.6871,1.1600,-0.2051,-0.2215,14.61,60.9
+globe_246,globe,CC0-1.0,united_states_english,female,neutral,0.6871,1.2200,0.0824,-0.2663,17.36,60.9
+lt_3983,libritts_r,CC BY 4.0,english,female,read,0.6871,1.2200,0.3535,-0.2513,26.34,60.9
+lt_84,libritts_r,CC BY 4.0,english,female,read,0.6871,1.2200,0.3872,-0.2934,10.82,60.9
+rpg_116,librivox_char,CC0-1.0,scottish,male,theatrical;raspy;scottish;gruff,0.6871,0.9500,0.3877,0.0165,19.17,60.9
+rpg_123,librivox_char,CC0-1.0,unspecified,male,deep;booming,0.6871,1.1165,-0.0260,-0.0780,18.30,60.9
+rpg_205,librivox_char,CC0-1.0,american,female,american;breathy,0.6871,1.2200,0.2532,-0.2726,15.82,60.9
+rpg_214,librivox_char,CC0-1.0,american,female,american;warm,0.6871,1.2200,0.0088,-0.3036,11.16,60.9
+lt_1995,libritts_r,CC BY 4.0,english,female,read,0.6947,1.2200,0.0209,-0.2185,23.88,61.1
+lt_5683,libritts_r,CC BY 4.0,english,female,read,0.6947,1.1737,-0.0410,-0.3101,11.30,61.1
+lt_5789,libritts_r,CC BY 4.0,english,female,read,0.6947,1.2200,0.0060,-0.2624,14.19,61.1
+lt_5895,libritts_r,CC BY 4.0,english,female,read,0.6947,1.1524,0.3556,-0.2709,11.94,61.1
+lt_7517,libritts_r,CC BY 4.0,english,female,read,0.6947,1.2200,0.5155,-0.1614,28.00,61.1
+lt_89,libritts_r,CC BY 4.0,english,female,read,0.6947,1.2200,-0.1894,-0.2943,20.88,61.1
+rpg_093,librivox_char,CC0-1.0,british,female,british;theatrical;stern;authoritative,0.6947,1.1065,0.2403,-0.0627,25.78,61.1
+lt_1447,libritts_r,CC BY 4.0,english,female,read,0.6986,1.2200,0.4879,-0.1602,20.52,61.2
+globe_006,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),female,accented;india and south asia (india_ pakistan_ sri lanka),0.7024,1.2200,0.3232,-0.2698,13.97,61.3
+globe_028,globe,CC0-1.0,southern_african_(south_africa__zimbabwe__namibia),female,accented;southern african (south africa_ zimbabwe_ namibia),0.7024,1.2200,0.0830,-0.1728,14.41,61.3
+lt_1737,libritts_r,CC BY 4.0,english,female,read,0.7024,1.0514,0.5746,-0.0471,15.90,61.3
+lt_3526,libritts_r,CC BY 4.0,english,female,read,0.7024,1.2200,-0.2052,-0.2388,21.35,61.3
+lt_4297,libritts_r,CC BY 4.0,english,female,read,0.7024,1.2200,-0.0003,-0.3172,15.29,61.3
+lt_587,libritts_r,CC BY 4.0,english,female,read,0.7024,1.1077,0.4658,-0.1356,14.96,61.3
+globe_043,globe,CC0-1.0,united_states_english,female,accented;united states english,0.7063,1.1226,-0.1660,-0.3238,14.93,61.4
+lt_4267,libritts_r,CC BY 4.0,english,female,read,0.7063,1.2082,0.6001,-0.1196,28.00,61.4
+globe_103,globe,CC0-1.0,irish_english,female,neutral,0.7101,1.1952,0.2176,-0.2755,14.46,61.5
+globe_132,globe,CC0-1.0,canadian_english,female,neutral,0.7101,1.1989,0.0636,-0.2332,18.27,61.5
+lt_6078,libritts_r,CC BY 4.0,english,female,read,0.7101,1.2200,0.0452,-0.2672,16.98,61.5
+lt_8842,libritts_r,CC BY 4.0,english,female,read,0.7101,1.1374,0.2698,-0.1113,16.16,61.5
+rpg_013,librivox_char,CC0-1.0,unspecified,male,haughty;theatrical;stern,0.7101,1.2057,0.4181,-0.1566,22.59,61.5
+rpg_132,librivox_char,CC0-1.0,foreign,female,foreign;smooth,0.7101,1.2200,0.1749,-0.2244,17.66,61.5
+lt_3440,libritts_r,CC BY 4.0,english,female,read,0.7140,1.2200,-0.0729,-0.2918,18.47,61.6
+globe_188,globe,CC0-1.0,england_english,male,neutral,0.7179,1.2200,0.0470,-0.3082,13.03,61.7
+lt_1553,libritts_r,CC BY 4.0,english,female,read,0.7179,1.2200,0.0808,-0.2616,20.13,61.7
+lt_4362,libritts_r,CC BY 4.0,english,female,read,0.7179,1.2200,-0.0946,-0.3554,13.95,61.7
+rpg_113,librivox_char,CC0-1.0,british,female,british;stern,0.7179,1.1179,0.2110,-0.2506,17.80,61.7
+lt_8226,libritts_r,CC BY 4.0,english,female,read,0.7180,1.2200,0.4030,-0.2770,15.73,61.7
+globe_184,globe,CC0-1.0,irish_english,female,neutral,0.7218,1.2023,0.2864,-0.3132,11.54,61.8
+globe_145,globe,CC0-1.0,australian_english,female,neutral,0.7222,1.2200,0.3173,-0.1910,28.00,61.8
+globe_024,globe,CC0-1.0,canadian_english,female,accented;canadian english,0.7258,1.1996,0.1180,-0.2977,14.60,61.9
+globe_060,globe,CC0-1.0,australian_english,female,accented;australian english,0.7258,1.1035,-0.1496,-0.1910,16.56,61.9
+globe_092,globe,CC0-1.0,german_english_non_native_speaker,female,neutral,0.7258,1.2178,0.2442,-0.3092,10.66,61.9
+globe_104,globe,CC0-1.0,malaysian_english,male,neutral,0.7258,1.1831,0.0337,-0.2886,16.35,61.9
+globe_129,globe,CC0-1.0,canadian_english_united_states_english,female,neutral,0.7258,1.2200,0.1789,-0.0978,16.42,61.9
+lt_4640,libritts_r,CC BY 4.0,english,female,read,0.7258,1.1951,0.2999,-0.2809,18.06,61.9
+lt_5338,libritts_r,CC BY 4.0,english,female,read,0.7258,1.1673,0.1091,-0.2856,12.96,61.9
+lt_7850,libritts_r,CC BY 4.0,english,female,read,0.7258,1.2106,0.1621,-0.2232,17.77,61.9
+lt_87,libritts_r,CC BY 4.0,english,female,read,0.7258,1.1779,-0.4117,-0.3043,15.73,61.9
+rpg_203,librivox_char,CC0-1.0,british,male,earnest;british,0.7258,1.2200,0.0943,-0.0897,17.70,61.9
+rpg_206,librivox_char,CC0-1.0,british,female,high;nasal;theatrical;british;raspy,0.7258,1.1736,-0.1633,-0.3053,19.31,61.9
+globe_249,globe,CC0-1.0,canadian_english,female,neutral,0.7297,1.2200,0.0422,-0.3375,12.66,62.0
+lt_5022,libritts_r,CC BY 4.0,english,female,read,0.7297,1.2200,0.3993,-0.2609,17.45,62.0
+globe_039,globe,CC0-1.0,filipino,female,accented;filipino,0.7337,1.2200,-0.1509,-0.2910,15.73,62.1
+lt_3947,libritts_r,CC BY 4.0,english,female,read,0.7337,1.2200,0.2950,-0.3185,12.22,62.1
+rpg_101,librivox_char,CC0-1.0,unspecified,female,earnest;solemn,0.7337,1.2200,0.4512,-0.2415,12.22,62.1
+globe_040,globe,CC0-1.0,australian_english,female,accented;australian english,0.7417,1.2200,-0.0094,-0.2852,17.00,62.3
+lt_1069,libritts_r,CC BY 4.0,english,female,read,0.7417,1.2110,-0.0169,-0.1622,19.43,62.3
+lt_1088,libritts_r,CC BY 4.0,english,female,read,0.7417,1.2200,-0.0834,-0.3594,14.81,62.3
+lt_2391,libritts_r,CC BY 4.0,english,female,read,0.7417,1.2111,0.1184,-0.2757,22.32,62.3
+lt_250,libritts_r,CC BY 4.0,english,female,read,0.7417,1.2200,0.2676,-0.2402,25.18,62.3
+lt_6272,libritts_r,CC BY 4.0,english,female,read,0.7417,1.2200,-0.0133,-0.2710,22.00,62.3
+rpg_024,librivox_char,CC0-1.0,unspecified,female,theatrical;haughty;raspy,0.7417,1.0336,0.7201,-0.0496,24.21,62.3
+rpg_221,librivox_char,CC0-1.0,british,female,refined;british,0.7417,1.1257,-0.1174,-0.2098,19.69,62.3
+lt_226,libritts_r,CC BY 4.0,english,female,read,0.7457,1.2200,0.1568,-0.3463,14.22,62.4
+rpg_229,librivox_char,CC0-1.0,british,female,brisk;haughty;british,0.7457,1.2038,0.1916,-0.2569,21.15,62.4
+globe_048,globe,CC0-1.0,scottish_english,male,accented;scottish english,0.7497,1.2200,0.0994,-0.2782,13.47,62.5
+lt_1221,libritts_r,CC BY 4.0,english,female,read,0.7497,1.0964,0.2904,-0.2179,16.46,62.5
+lt_237,libritts_r,CC BY 4.0,english,female,read,0.7497,1.1550,0.3094,-0.2691,18.47,62.5
+lt_3853,libritts_r,CC BY 4.0,english,female,read,0.7497,1.2200,0.1316,-0.3364,11.36,62.5
+lt_5778,libritts_r,CC BY 4.0,english,female,read,0.7497,1.2200,0.5623,-0.2478,21.89,62.5
+lt_8123,libritts_r,CC BY 4.0,english,female,read,0.7497,1.2200,-0.1064,-0.2815,23.38,62.5
+rpg_227,librivox_char,CC0-1.0,british,female,theatrical;british,0.7497,1.2200,-0.0076,-0.2318,28.00,62.5
+globe_237,globe,CC0-1.0,irish_english,female,neutral,0.7538,1.2200,0.3924,-0.2444,15.11,62.6
+lt_2196,libritts_r,CC BY 4.0,english,female,read,0.7578,1.1293,-0.3169,-0.3181,11.91,62.7
+lt_3235,libritts_r,CC BY 4.0,english,female,read,0.7578,1.2200,-0.0778,-0.2928,21.10,62.7
+lt_4051,libritts_r,CC BY 4.0,english,female,read,0.7578,1.2200,0.4146,-0.3136,21.33,62.7
+lt_6818,libritts_r,CC BY 4.0,english,female,read,0.7578,1.2200,0.0786,-0.3492,16.48,62.7
+rpg_075,librivox_char,CC0-1.0,british,female,refined;haughty;theatrical;british,0.7578,1.0581,0.6357,-0.1549,15.82,62.7
+globe_055,globe,CC0-1.0,united_states_english,female,accented;united states english,0.7619,1.2200,0.0170,-0.2523,14.37,62.8
+lt_1116,libritts_r,CC BY 4.0,english,female,read,0.7660,1.2200,0.3214,-0.3057,20.80,62.9
+lt_3575,libritts_r,CC BY 4.0,english,female,read,0.7660,1.1525,0.0871,-0.2890,14.69,62.9
+lt_40,libritts_r,CC BY 4.0,english,female,read,0.7660,1.2200,0.0279,-0.3301,19.82,62.9
+lt_4507,libritts_r,CC BY 4.0,english,female,read,0.7660,1.2200,-0.0418,-0.2839,13.23,62.9
+lt_6000,libritts_r,CC BY 4.0,english,female,read,0.7660,1.2200,0.1124,-0.3303,20.63,62.9
+lt_8555,libritts_r,CC BY 4.0,english,female,read,0.7660,1.1819,-0.1749,-0.3163,22.70,62.9
+rpg_001,librivox_char,CC0-1.0,british,female,theatrical;nervous;breathy;refined;british,0.7660,1.1505,0.3460,0.0904,21.17,62.9
+globe_194,globe,CC0-1.0,england_english,female,neutral,0.7661,1.2200,0.0365,-0.2296,19.71,62.9
+rpg_100,librivox_char,CC0-1.0,unspecified,male,deep;booming;theatrical;haughty,0.7702,1.0372,0.6347,-0.1488,25.60,63.0
+globe_077,globe,CC0-1.0,german_english_non_native_speaker,male,neutral,0.7743,1.2200,-0.1052,-0.3458,12.60,63.1
+globe_223,globe,CC0-1.0,united_states_english,female,neutral,0.7743,1.2038,0.3132,-0.3061,13.60,63.1
+lt_1919,libritts_r,CC BY 4.0,english,female,read,0.7743,1.2200,0.2145,-0.3115,23.26,63.1
+lt_1993,libritts_r,CC BY 4.0,english,female,read,0.7743,1.2200,0.2676,-0.3501,15.15,63.1
+lt_2412,libritts_r,CC BY 4.0,english,female,read,0.7743,1.1006,0.3050,-0.2928,12.99,63.1
+lt_5514,libritts_r,CC BY 4.0,english,female,read,0.7743,1.2200,0.4893,-0.1768,21.71,63.1
+lt_6345,libritts_r,CC BY 4.0,english,female,read,0.7743,1.2200,0.0487,-0.3533,12.47,63.1
+lt_7302,libritts_r,CC BY 4.0,english,female,read,0.7743,1.2200,-0.1952,-0.3573,12.21,63.1
+lt_7859,libritts_r,CC BY 4.0,english,female,read,0.7743,1.2200,0.2554,-0.3387,15.52,63.1
+rpg_006,librivox_char,CC0-1.0,unspecified,female,high;theatrical,0.7743,1.0578,0.4711,-0.2206,18.32,63.1
+globe_245,globe,CC0-1.0,united_states_english,female,neutral,0.7784,1.2130,-0.1128,-0.3224,14.47,63.2
+globe_089,globe,CC0-1.0,german_english_non_native_speaker,female,neutral,0.7826,1.2200,0.2165,-0.3054,9.29,63.3
+globe_117,globe,CC0-1.0,canadian_english,male,neutral,0.7826,1.2200,-0.1098,-0.3638,14.66,63.3
+lt_103,libritts_r,CC BY 4.0,english,female,read,0.7826,1.1570,0.2349,-0.2593,19.07,63.3
+lt_2007,libritts_r,CC BY 4.0,english,female,read,0.7826,1.1104,0.2976,-0.2621,17.41,63.3
+lt_32,libritts_r,CC BY 4.0,english,female,read,0.7826,1.2200,0.0427,-0.2701,26.80,63.3
+lt_3879,libritts_r,CC BY 4.0,english,female,read,0.7826,1.2200,0.0297,-0.3412,21.88,63.3
+rpg_035,librivox_char,CC0-1.0,british,female,cheerful;british,0.7826,1.2040,0.3220,-0.2499,15.25,63.3
+rpg_066,librivox_char,CC0-1.0,foreign,female,raspy;stern;foreign;solemn,0.7826,1.0809,0.4758,-0.1478,12.54,63.3
+rpg_163,librivox_char,CC0-1.0,british,female,british;theatrical,0.7826,1.2200,0.2771,-0.2544,14.86,63.3
+lt_248,libritts_r,CC BY 4.0,english,female,read,0.7868,1.2200,-0.0539,-0.3065,11.97,63.5
+lt_887,libritts_r,CC BY 4.0,english,female,read,0.7868,1.2200,-0.0294,-0.3120,28.00,63.5
+globe_244,globe,CC0-1.0,new_zealand_english,female,neutral,0.7910,1.2200,0.3860,-0.3566,10.56,63.6
+lt_403,libritts_r,CC BY 4.0,english,female,read,0.7910,1.2200,0.1385,-0.2838,26.70,63.6
+lt_7178,libritts_r,CC BY 4.0,english,female,read,0.7910,1.1407,-0.0492,-0.2756,14.55,63.6
+lt_7976,libritts_r,CC BY 4.0,english,female,read,0.7910,1.1153,0.0780,-0.2386,24.47,63.6
+rpg_190,librivox_char,CC0-1.0,british,female,warm;gentle;british;refined;calm,0.7910,1.2200,0.4699,-0.3243,15.82,63.6
+lt_6147,libritts_r,CC BY 4.0,english,female,read,0.7952,1.1217,0.3255,-0.1679,25.06,63.7
+globe_088,globe,CC0-1.0,german_english_non_native_speaker,female,neutral,0.7995,1.2200,0.5287,-0.3097,9.11,63.8
+globe_133,globe,CC0-1.0,new_zealand_english,male,neutral,0.7995,1.2200,-0.0991,-0.3326,15.91,63.8
+lt_19,libritts_r,CC BY 4.0,english,female,read,0.8038,1.2200,0.1188,-0.2007,28.00,63.9
+lt_118,libritts_r,CC BY 4.0,english,female,read,0.8080,1.1672,0.3623,-0.3457,10.61,64.0
+lt_1673,libritts_r,CC BY 4.0,english,female,read,0.8080,1.1359,0.5636,-0.2618,16.80,64.0
+lt_4088,libritts_r,CC BY 4.0,english,female,read,0.8080,1.2200,0.2729,-0.2959,20.29,64.0
+lt_4160,libritts_r,CC BY 4.0,english,female,read,0.8080,1.2029,0.3493,-0.2332,20.75,64.0
+lt_5652,libritts_r,CC BY 4.0,english,female,read,0.8080,1.2100,0.4641,-0.3113,15.72,64.0
+rpg_197,librivox_char,CC0-1.0,british,female,british;nervous,0.8080,1.2200,0.2155,-0.2341,17.12,64.0
+lt_1992,libritts_r,CC BY 4.0,english,female,read,0.8166,1.2200,0.0155,-0.3099,20.84,64.2
+lt_200,libritts_r,CC BY 4.0,english,female,read,0.8166,1.2200,-0.0145,-0.2961,22.08,64.2
+lt_211,libritts_r,CC BY 4.0,english,female,read,0.8166,1.2200,0.1024,-0.3772,10.74,64.2
+lt_7780,libritts_r,CC BY 4.0,english,female,read,0.8166,1.2200,0.2204,-0.3020,20.78,64.2
+lt_83,libritts_r,CC BY 4.0,english,female,read,0.8166,1.0469,0.2514,-0.2623,18.19,64.2
+rpg_182,librivox_char,CC0-1.0,british,female,british,0.8166,1.2200,0.3016,-0.3012,14.07,64.2
+globe_202,globe,CC0-1.0,new_zealand_english,male,neutral,0.8210,1.2200,0.0599,-0.3709,12.11,64.3
+lt_4340,libritts_r,CC BY 4.0,english,female,read,0.8210,1.1907,0.3640,-0.3240,15.72,64.3
+lt_150,libritts_r,CC BY 4.0,english,female,read,0.8254,1.1326,-0.1034,0.0236,28.00,64.5
+lt_1580,libritts_r,CC BY 4.0,english,female,read,0.8254,1.2197,0.1490,-0.2896,12.41,64.5
+lt_7794,libritts_r,CC BY 4.0,english,female,read,0.8254,1.2200,0.1353,-0.3600,15.00,64.5
+lt_8312,libritts_r,CC BY 4.0,english,female,read,0.8254,1.2200,0.0515,-0.3572,15.13,64.5
+globe_010,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),male,accented;india and south asia (india_ pakistan_ sri lanka),0.8341,1.2022,-0.2392,-0.3441,15.63,64.7
+globe_147,globe,CC0-1.0,canadian_english,male,neutral,0.8341,1.2200,-0.2155,-0.3456,9.96,64.7
+globe_216,globe,CC0-1.0,canadian_english,male,neutral,0.8341,1.1457,0.2178,-0.2024,21.82,64.7
+lt_1098,libritts_r,CC BY 4.0,english,female,read,0.8341,1.2200,0.3853,-0.1980,28.00,64.7
+lt_2764,libritts_r,CC BY 4.0,english,female,read,0.8341,1.1908,0.4419,-0.3340,25.80,64.7
+lt_4137,libritts_r,CC BY 4.0,english,female,read,0.8341,1.1901,-0.1700,-0.2705,20.26,64.7
+rpg_032,librivox_char,CC0-1.0,unspecified,female,breathy;theatrical,0.8341,1.1581,0.5649,-0.0997,23.57,64.7
+lt_7511,libritts_r,CC BY 4.0,english,female,read,0.8386,1.2200,-0.2704,-0.2830,20.19,64.8
+globe_049,globe,CC0-1.0,hong_kong_english,female,accented;hong kong english,0.8430,1.1727,0.0662,-0.3457,11.96,64.9
+globe_161,globe,CC0-1.0,australian_english,female,neutral,0.8430,1.1627,0.0915,-0.3441,22.18,64.9
+lt_289,libritts_r,CC BY 4.0,english,female,read,0.8430,1.2200,0.9000,-0.1123,20.48,64.9
+lt_7113,libritts_r,CC BY 4.0,english,female,read,0.8430,1.2200,0.3207,-0.2907,20.88,64.9
+rpg_012,librivox_char,CC0-1.0,british,female,high;theatrical;british;cheerful;playful,0.8430,1.2200,0.3111,-0.2832,19.21,64.9
+rpg_215,librivox_char,CC0-1.0,british,female,theatrical;haughty;british,0.8430,1.1815,0.4887,-0.0956,28.00,64.9
+rpg_225,librivox_char,CC0-1.0,american,female,brisk;american,0.8430,1.2200,0.3926,-0.2355,20.94,64.9
+globe_126,globe,CC0-1.0,filipino,female,neutral,0.8519,1.1557,0.1256,-0.2817,13.25,65.2
+lt_2836,libritts_r,CC BY 4.0,english,female,read,0.8519,1.2200,-0.0403,-0.3244,24.00,65.2
+lt_2989,libritts_r,CC BY 4.0,english,female,read,0.8519,1.2200,-0.0014,-0.3837,10.68,65.2
+rpg_045,librivox_char,CC0-1.0,british,female,british;theatrical;refined;cheerful,0.8519,1.0452,0.5692,-0.1004,18.18,65.2
+rpg_143,librivox_char,CC0-1.0,unspecified,female,gentle;earnest;weary,0.8519,1.2200,-0.0713,-0.3469,17.47,65.2
+rpg_187,librivox_char,CC0-1.0,british,female,refined;british,0.8519,1.0733,0.4322,-0.2389,26.75,65.2
+globe_131,globe,CC0-1.0,irish_english,female,neutral,0.8565,1.2200,-0.3853,-0.4042,12.60,65.3
+lt_4853,libritts_r,CC BY 4.0,english,female,read,0.8565,1.2200,0.3023,-0.3411,28.00,65.3
+globe_054,globe,CC0-1.0,india_and_south_asia_(india__pakistan__sri_lanka),female,accented;india and south asia (india_ pakistan_ sri lanka),0.8610,1.2200,-0.1321,-0.3967,12.75,65.4
+globe_096,globe,CC0-1.0,filipino,female,neutral,0.8610,1.2200,-0.2372,-0.3936,10.99,65.4
+lt_6385,libritts_r,CC BY 4.0,english,female,read,0.8610,1.2200,0.4118,-0.3216,18.67,65.4
+lt_8051,libritts_r,CC BY 4.0,english,female,read,0.8610,1.2200,-0.1544,-0.3645,16.31,65.4
+rpg_151,librivox_char,CC0-1.0,scottish,female,scottish;theatrical;raspy;british,0.8610,1.2135,0.2264,-0.1980,26.21,65.4
+rpg_157,librivox_char,CC0-1.0,unspecified,female,refined;breathy,0.8610,0.8557,0.9000,0.7649,18.18,65.4
+globe_170,globe,CC0-1.0,irish_english,male,neutral,0.8701,1.2200,0.0651,-0.3035,19.83,65.6
+rpg_042,librivox_char,CC0-1.0,british,female,british;playful;refined,0.8701,1.2200,-0.3392,-0.3493,22.12,65.6
+rpg_051,librivox_char,CC0-1.0,foreign,female,breathy;earnest;foreign;theatrical,0.8701,1.2200,0.5510,-0.2409,15.61,65.6
+rpg_170,librivox_char,CC0-1.0,american,female,high;gentle;american,0.8701,1.2047,0.6523,0.0236,14.44,65.6
+globe_059,globe,CC0-1.0,kiwi,female,accented;kiwi,0.8747,1.2200,-0.1904,-0.3681,14.17,65.7
+globe_167,globe,CC0-1.0,england_english,female,neutral,0.8747,1.1693,0.0269,-0.3622,14.99,65.7
+globe_248,globe,CC0-1.0,united_states_english,female,neutral,0.8793,1.0838,0.4288,-0.2606,18.57,65.9
+lt_1183,libritts_r,CC BY 4.0,english,female,read,0.8793,1.1873,0.4258,-0.2790,19.75,65.9
+rpg_036,librivox_char,CC0-1.0,british,male,haughty;theatrical;british,0.8793,1.1654,0.1670,-0.1300,27.24,65.9
+rpg_054,librivox_char,CC0-1.0,unspecified,female,breathy;earnest,0.8793,1.2200,0.3406,-0.3476,11.66,65.9
+rpg_114,librivox_char,CC0-1.0,foreign,female,breathy;gentle;foreign,0.8793,1.2200,0.1412,-0.3263,16.02,65.9
+rpg_117,librivox_char,CC0-1.0,unspecified,female,theatrical,0.8793,1.1901,0.1475,-0.2489,26.21,65.9
+rpg_124,librivox_char,CC0-1.0,unspecified,female,theatrical;raspy;playful,0.8793,0.9011,0.9000,0.4733,28.00,65.9
+rpg_238,librivox_char,CC0-1.0,british,female,theatrical;british;stern,0.8793,1.2200,-0.0074,-0.3468,20.05,65.9
+lt_5163,libritts_r,CC BY 4.0,english,female,read,0.8794,1.2200,-0.0658,-0.2934,28.00,65.9
+globe_005,globe,CC0-1.0,hong_kong_english,female,accented;hong kong english,0.8886,1.2082,-0.0196,-0.3654,15.71,66.1
+lt_1926,libritts_r,CC BY 4.0,english,female,read,0.8886,1.2200,0.4936,-0.3308,15.39,66.1
+lt_5688,libritts_r,CC BY 4.0,english,female,read,0.8886,1.2200,0.5350,-0.3451,19.64,66.1
+lt_6829,libritts_r,CC BY 4.0,english,female,read,0.8886,1.2200,0.1630,-0.2296,25.90,66.1
+rpg_055,librivox_char,CC0-1.0,unspecified,female,high;theatrical;nervous,0.8886,1.1770,0.2014,-0.2025,28.00,66.1
+rpg_112,librivox_char,CC0-1.0,unspecified,female,gentle;breathy,0.8886,0.8997,0.9000,0.0580,17.79,66.1
+lt_4680,libritts_r,CC BY 4.0,english,female,read,0.8980,1.2200,0.5572,-0.3402,19.48,66.3
+lt_8014,libritts_r,CC BY 4.0,english,female,read,0.8980,1.2200,-0.4484,-0.4185,14.28,66.3
+rpg_074,librivox_char,CC0-1.0,unspecified,female,high;theatrical;cheerful,0.8980,1.2045,0.2268,-0.3177,28.00,66.3
+rpg_167,librivox_char,CC0-1.0,british,female,playful;breathy;theatrical;british;nasal,0.8980,1.2200,0.1711,-0.3197,19.77,66.3
+rpg_201,librivox_char,CC0-1.0,british,female,gentle;british,0.8980,1.0755,0.0618,-0.2931,27.38,66.3
+lt_2817,libritts_r,CC BY 4.0,english,female,read,0.9075,1.1681,0.2004,-0.3196,26.38,66.6
+lt_8975,libritts_r,CC BY 4.0,english,female,read,0.9075,1.2200,0.5472,-0.2379,28.00,66.6
+rpg_004,librivox_char,CC0-1.0,foreign,female,gentle;foreign,0.9075,1.2200,0.3431,-0.3235,19.57,66.6
+rpg_102,librivox_char,CC0-1.0,foreign,female,gentle;foreign,0.9075,1.2200,-0.0632,-0.2640,20.99,66.6
+rpg_164,librivox_char,CC0-1.0,british,female,refined;british,0.9075,1.1106,0.4072,-0.2083,28.00,66.6
+rpg_193,librivox_char,CC0-1.0,american,female,raspy;nasal;gruff;authoritative;american,0.9075,1.1474,0.2509,-0.2242,17.41,66.6
+rpg_200,librivox_char,CC0-1.0,british,female,british;high;theatrical,0.9075,1.2200,0.0121,-0.3067,26.73,66.6
+globe_022,globe,CC0-1.0,england_english,female,accented;england english,0.9170,1.1120,0.1961,-0.3668,13.54,66.8
+rpg_082,librivox_char,CC0-1.0,british,female,british;raspy;cockney;nasal,0.9170,1.1399,-0.1490,-0.2238,27.95,66.8
+rpg_136,librivox_char,CC0-1.0,british,female,breathy;british,0.9170,1.2200,-0.2142,-0.3732,28.00,66.8
+rpg_161,librivox_char,CC0-1.0,british,female,refined;british,0.9170,1.2200,0.3657,-0.3148,17.80,66.8
+rpg_207,librivox_char,CC0-1.0,british,female,stern;british,0.9170,1.0896,-0.1364,-0.2916,18.10,66.8
+globe_222,globe,CC0-1.0,canadian_english,female,neutral,0.9267,1.2200,0.0413,-0.3769,14.28,67.1
+lt_198,libritts_r,CC BY 4.0,english,female,read,0.9267,1.1731,-0.1203,-0.2626,28.00,67.1
+lt_6476,libritts_r,CC BY 4.0,english,female,read,0.9267,1.2200,0.0790,-0.4131,12.85,67.1
+rpg_153,librivox_char,CC0-1.0,foreign,female,high;foreign,0.9267,1.2200,-0.0552,-0.3460,19.53,67.1
+globe_075,globe,CC0-1.0,german_english_non_native_speaker,male,neutral,0.9365,1.2200,0.3141,-0.4020,10.30,67.3
+lt_2035,libritts_r,CC BY 4.0,english,female,read,0.9365,1.2200,0.2091,-0.3817,22.10,67.3
+rpg_011,librivox_char,CC0-1.0,british,female,high;theatrical;british;nervous;american;breathy,0.9365,1.2200,0.1281,-0.3159,21.23,67.3
+rpg_062,librivox_char,CC0-1.0,unspecified,female,theatrical,0.9365,1.1876,0.3680,-0.3002,20.44,67.3
+rpg_067,librivox_char,CC0-1.0,unspecified,female,theatrical;cheerful,0.9365,1.0614,0.3952,-0.2219,22.23,67.3
+rpg_107,librivox_char,CC0-1.0,southern,female,cheerful;nasal;southern,0.9365,0.9390,0.8468,0.1449,25.88,67.3
+lt_1898,libritts_r,CC BY 4.0,english,female,read,0.9463,1.2182,0.5467,-0.2938,23.36,67.6
+lt_3536,libritts_r,CC BY 4.0,english,female,read,0.9463,1.1374,0.1643,-0.3403,19.85,67.6
+rpg_017,librivox_char,CC0-1.0,american,female,breathy;refined;american,0.9463,1.2200,0.2279,-0.3658,19.82,67.6
+rpg_070,librivox_char,CC0-1.0,american,male,theatrical;brisk;haughty;american,0.9463,0.9971,0.7851,-0.1215,22.08,67.6
+rpg_120,librivox_char,CC0-1.0,southern,male,high;theatrical;southern,0.9463,1.1633,-0.0368,-0.2567,23.24,67.6
+rpg_138,librivox_char,CC0-1.0,british,female,high;theatrical;british,0.9463,1.1047,0.2311,-0.2920,20.88,67.6
+rpg_180,librivox_char,CC0-1.0,scottish,male,gravelly;weary;breathy;scottish,0.9463,1.2200,0.0586,-0.2379,28.00,67.6
+rpg_211,librivox_char,CC0-1.0,british,female,refined;british;earnest;gentle,0.9463,1.1995,-0.2729,-0.3567,18.51,67.6
+rpg_217,librivox_char,CC0-1.0,american,female,brisk;warm;american,0.9463,1.1465,0.2142,-0.2664,28.00,67.6
+rpg_219,librivox_char,CC0-1.0,british,female,british;gentle;earnest,0.9463,1.0498,0.4213,-0.1639,20.81,67.6
+globe_211,globe,CC0-1.0,united_states_english,female,neutral,0.9513,1.1637,-0.0082,-0.3204,14.92,67.7
+globe_099,globe,CC0-1.0,filipino,female,neutral,0.9563,1.2200,0.1719,-0.4000,12.24,67.9
+lt_125,libritts_r,CC BY 4.0,english,female,read,0.9563,1.2160,0.3001,-0.2670,21.61,67.9
+rpg_023,librivox_char,CC0-1.0,british,female,breathy;british,0.9563,1.2200,0.6358,-0.3155,14.68,67.9
+lt_2910,libritts_r,CC BY 4.0,english,female,read,0.9613,1.2200,0.2303,-0.4045,20.29,68.0
+rpg_195,librivox_char,CC0-1.0,british,female,refined;earnest;british,0.9613,1.0885,0.1092,-0.3454,15.24,68.0
+globe_070,globe,CC0-1.0,german_english_non_native_speaker,male,neutral,0.9664,1.2200,-0.2037,-0.2815,22.23,68.1
+lt_1578,libritts_r,CC BY 4.0,english,female,read,0.9664,1.2200,0.2087,-0.3023,28.00,68.1
+rpg_049,librivox_char,CC0-1.0,unspecified,female,high;haughty;theatrical,0.9664,1.1080,0.3653,-0.3424,14.58,68.1
+rpg_076,librivox_char,CC0-1.0,british,female,cheerful;brisk;warm;british;cockney,0.9664,1.1197,0.3964,-0.2393,21.39,68.1
+rpg_089,librivox_char,CC0-1.0,unspecified,female,high;earnest,0.9664,0.9921,0.8553,-0.0489,23.20,68.1
+rpg_228,librivox_char,CC0-1.0,foreign,female,gentle;foreign;timid,0.9664,1.2200,0.2074,-0.4037,10.11,68.1
+rpg_191,librivox_char,CC0-1.0,british,female,authoritative;british,0.9715,1.0499,0.5394,-0.1718,16.62,68.3
+lt_4214,libritts_r,CC BY 4.0,english,female,read,0.9765,1.2200,0.2000,-0.3690,20.07,68.4
+rpg_073,librivox_char,CC0-1.0,unspecified,female,haughty;theatrical;breathy;authoritative,0.9765,1.2200,0.0444,-0.4034,13.65,68.4
+rpg_168,librivox_char,CC0-1.0,british,female,refined;haughty;british,0.9765,1.2200,0.3484,-0.2976,22.10,68.4
+rpg_021,librivox_char,CC0-1.0,unspecified,female,high;cheerful,0.9868,1.2200,-0.1619,-0.4090,16.98,68.7
+rpg_029,librivox_char,CC0-1.0,unspecified,female,stern;haughty;theatrical,0.9868,1.0681,0.3881,0.1753,27.14,68.7
+rpg_128,librivox_char,CC0-1.0,british,female,british;theatrical;playful,0.9868,1.1244,0.2878,-0.2908,26.09,68.7
+rpg_141,librivox_char,CC0-1.0,british,female,refined;british;theatrical;playful;warm,0.9868,1.2038,0.4114,-0.2069,23.01,68.7
+rpg_169,librivox_char,CC0-1.0,american,female,theatrical;haughty;american;booming,0.9868,1.0465,0.5452,-0.3192,28.00,68.7
+rpg_213,librivox_char,CC0-1.0,british,male,raspy;british;theatrical,0.9868,1.0482,0.7048,0.0926,22.64,68.7
+globe_050,globe,CC0-1.0,filipino,male,accented;filipino,0.9920,1.2200,0.0900,-0.3621,22.06,68.8
+rpg_087,librivox_char,CC0-1.0,unspecified,female,cheerful;theatrical,0.9920,1.0732,0.5910,-0.2056,22.10,68.8
+globe_149,globe,CC0-1.0,canadian_english,male,neutral,0.9972,1.1477,0.0470,-0.3629,15.24,68.9
+lt_3112,libritts_r,CC BY 4.0,english,female,read,0.9972,1.1806,0.6828,-0.1506,28.00,68.9
+rpg_174,librivox_char,CC0-1.0,american,female,high;american,0.9972,0.9509,0.7940,0.2233,25.20,68.9
+rpg_208,librivox_char,CC0-1.0,british,female,british;stern,0.9972,1.1648,-0.5422,-0.3144,24.10,68.9
+rpg_230,librivox_char,CC0-1.0,british,female,refined;british;gentle,0.9972,1.2200,0.1466,-0.4031,15.58,68.9
+globe_207,globe,CC0-1.0,england_english,male,neutral,1.0000,1.2200,-0.0101,-0.3144,15.71,69.0
+lt_3081,libritts_r,CC BY 4.0,english,female,read,1.0000,1.2200,0.3656,-0.3438,28.00,69.0
+lt_322,libritts_r,CC BY 4.0,english,female,read,1.0000,1.2200,0.7218,-0.3861,28.00,69.0
+lt_672,libritts_r,CC BY 4.0,english,female,read,1.0000,1.1757,0.6317,0.2970,28.00,69.0
+lt_7148,libritts_r,CC BY 4.0,english,female,read,1.0000,1.2200,-0.2166,-0.4216,28.00,69.0
+lt_7367,libritts_r,CC BY 4.0,english,female,read,1.0000,0.9576,0.7941,0.9000,28.00,69.0
+lt_7800,libritts_r,CC BY 4.0,english,female,read,1.0000,1.2200,-0.0413,-0.3590,28.00,69.0
+rpg_002,librivox_char,CC0-1.0,british,female,warm;cheerful;british,1.0000,1.1482,0.2552,-0.3792,26.97,69.0
+rpg_003,librivox_char,CC0-1.0,unspecified,female,breathy,1.0000,1.2200,0.4332,-0.3601,15.82,69.0
+rpg_015,librivox_char,CC0-1.0,british,female,high;british;theatrical;cheerful,1.0000,1.0840,0.3510,-0.2970,26.57,69.0
+rpg_016,librivox_char,CC0-1.0,british,female,high;cheerful;theatrical;british,1.0000,1.2200,-0.0476,-0.3860,28.00,69.0
+rpg_018,librivox_char,CC0-1.0,american,female,high;theatrical;brisk;american,1.0000,1.1875,0.0996,-0.3745,28.00,69.0
+rpg_019,librivox_char,CC0-1.0,british,female,cheerful;earnest;british,1.0000,1.1894,0.3232,-0.3000,24.65,69.0
+rpg_020,librivox_char,CC0-1.0,unspecified,female,breathy;nervous,1.0000,1.1515,0.3952,-0.3029,18.42,69.0
+rpg_022,librivox_char,CC0-1.0,american,female,high;cheerful;playful;american,1.0000,1.1048,0.2166,-0.2133,26.10,69.0
+rpg_026,librivox_char,CC0-1.0,british,female,breathy;british,1.0000,1.1762,0.2230,-0.3747,20.08,69.0
+rpg_033,librivox_char,CC0-1.0,foreign,female,foreign;gentle,1.0000,1.2200,0.2646,-0.3977,19.77,69.0
+rpg_037,librivox_char,CC0-1.0,british,female,breathy;british,1.0000,1.1335,0.3231,-0.2647,22.01,69.0
+rpg_040,librivox_char,CC0-1.0,british,female,high;cheerful;british;theatrical,1.0000,1.2200,0.3410,-0.3255,19.45,69.0
+rpg_046,librivox_char,CC0-1.0,american,female,high;gentle;solemn;american,1.0000,1.2200,-0.9000,-0.4028,26.10,69.0
+rpg_059,librivox_char,CC0-1.0,unspecified,female,breathy;nervous,1.0000,1.2200,0.3127,-0.3839,28.00,69.0
+rpg_061,librivox_char,CC0-1.0,british,female,refined;british,1.0000,0.9828,0.4247,-0.1741,20.16,69.0
+rpg_065,librivox_char,CC0-1.0,unspecified,female,gentle;breathy,1.0000,1.2200,-0.0291,-0.4335,16.78,69.0
+rpg_069,librivox_char,CC0-1.0,unspecified,female,raspy;theatrical;weary,1.0000,1.0892,0.7309,-0.2637,16.17,69.0
+rpg_088,librivox_char,CC0-1.0,unspecified,female,high;breathy;theatrical;cheerful,1.0000,1.1103,0.5609,-0.3221,25.76,69.0
+rpg_090,librivox_char,CC0-1.0,unspecified,female,high;breathy;theatrical;nervous,1.0000,1.1527,0.4981,-0.4108,18.14,69.0
+rpg_091,librivox_char,CC0-1.0,british,female,british;cheerful;theatrical,1.0000,1.1036,0.1719,-0.3788,18.22,69.0
+rpg_092,librivox_char,CC0-1.0,unspecified,female,playful,1.0000,1.0537,0.1999,-0.2873,24.65,69.0
+rpg_094,librivox_char,CC0-1.0,foreign,female,theatrical;foreign,1.0000,1.2200,0.2096,-0.4227,27.59,69.0
+rpg_095,librivox_char,CC0-1.0,unspecified,female,breathy;earnest,1.0000,1.2200,0.0169,-0.4093,13.43,69.0
+rpg_096,librivox_char,CC0-1.0,foreign,female,breathy;foreign,1.0000,1.2200,0.5905,-0.2381,16.79,69.0
+rpg_097,librivox_char,CC0-1.0,british,male,gravelly;rough;authoritative;british;raspy,1.0000,0.8607,0.9000,0.4415,26.27,69.0
+rpg_099,librivox_char,CC0-1.0,unspecified,female,haughty;theatrical,1.0000,0.9483,0.8919,-0.0639,27.54,69.0
+rpg_109,librivox_char,CC0-1.0,british,female,breathy;british;earnest,1.0000,1.1904,0.3934,-0.4308,15.21,69.0
+rpg_115,librivox_char,CC0-1.0,foreign,female,foreign;theatrical,1.0000,1.1758,0.2764,-0.3324,14.90,69.0
+rpg_119,librivox_char,CC0-1.0,british,female,british;breathy,1.0000,1.2200,0.4722,-0.3690,15.33,69.0
+rpg_121,librivox_char,CC0-1.0,unspecified,female,breathy;weary,1.0000,0.9861,0.9000,-0.0185,16.58,69.0
+rpg_139,librivox_char,CC0-1.0,unspecified,female,high;breathy;theatrical;nervous,1.0000,0.9987,0.3591,-0.3620,13.84,69.0
+rpg_140,librivox_char,CC0-1.0,british,female,high;playful;theatrical;british;raspy,1.0000,1.1168,0.4375,-0.2846,24.42,69.0
+rpg_145,librivox_char,CC0-1.0,british,female,high;breathy;theatrical;british,1.0000,1.2200,0.0790,-0.3460,24.30,69.0
+rpg_146,librivox_char,CC0-1.0,unspecified,female,cheerful;playful,1.0000,1.2200,-0.0838,-0.4623,12.19,69.0
+rpg_158,librivox_char,CC0-1.0,british,female,high;theatrical;british,1.0000,1.0676,0.6134,-0.2189,21.60,69.0
+rpg_160,librivox_char,CC0-1.0,british,female,haughty;stern;british,1.0000,1.1407,0.4675,-0.2682,25.75,69.0
+rpg_165,librivox_char,CC0-1.0,british,female,high;british,1.0000,1.2200,0.1588,-0.3969,21.01,69.0
+rpg_177,librivox_char,CC0-1.0,british,female,british;earnest,1.0000,1.0905,0.2385,-0.1899,23.88,69.0
+rpg_179,librivox_char,CC0-1.0,foreign,female,high;breathy;nervous;foreign,1.0000,1.2200,0.1458,-0.4291,14.26,69.0
+rpg_186,librivox_char,CC0-1.0,british,male,high;nasal;brisk;british,1.0000,1.0191,0.6876,-0.2196,17.34,69.0
+rpg_188,librivox_char,CC0-1.0,british,female,earnest;british,1.0000,1.1620,0.2367,-0.2161,23.57,69.0
+rpg_210,librivox_char,CC0-1.0,american,female,american;nasal,1.0000,1.1171,0.5565,-0.3635,15.66,69.0
+rpg_212,librivox_char,CC0-1.0,british,female,high;british,1.0000,1.1473,-0.2256,-0.3730,19.12,69.0
+rpg_218,librivox_char,CC0-1.0,british,female,british;haughty;warm,1.0000,1.2200,0.1427,-0.3562,24.88,69.0
+rpg_220,librivox_char,CC0-1.0,american,male,earnest;american,1.0000,1.1881,0.2414,-0.3780,9.88,69.0
+rpg_226,librivox_char,CC0-1.0,british,male,nasal;haughty;british;theatrical,1.0000,1.0975,0.2507,-0.3698,14.04,69.0
+rpg_231,librivox_char,CC0-1.0,american,female,raspy;high;nasal;american,1.0000,1.0634,-0.0535,-0.2668,28.00,69.0
+rpg_232,librivox_char,CC0-1.0,british,female,high;earnest;gentle;british,1.0000,1.2200,0.1153,-0.4742,15.95,69.0
