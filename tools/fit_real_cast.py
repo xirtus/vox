@@ -63,6 +63,9 @@ def estimate_f0_and_hnr(sr: int, x: np.ndarray) -> tuple[float, float, float]:
     rs: list[float] = []
     hann = np.hanning(frame)
     nfft = 1 << (2 * frame - 1).bit_length()
+    win_spec = np.fft.rfft(hann, n=nfft)
+    win_ac = np.fft.irfft(win_spec * np.conj(win_spec), n=nfft)
+    win_ac_norm = np.maximum(win_ac / max(float(win_ac[0]), 1e-12), 1e-6)
     for start in range(0, x.size - frame, hop):
         seg = x[start : start + frame]
         rms = float(np.sqrt(np.mean(seg * seg)))
@@ -74,13 +77,31 @@ def estimate_f0_and_hnr(sr: int, x: np.ndarray) -> tuple[float, float, float]:
         ac0 = ac[0]
         if ac0 <= 1e-12:
             continue
-        acn = ac[lo:hi] / ac0
-        k = int(np.argmax(acn))
+        # Compensate Hann window-taper attenuation (Boersma 1993) and search
+        # strictly interior local maxima so lower-lag boundaries are never picked.
+        acn = (ac[lo:hi] / ac0) / win_ac_norm[lo:hi]
+        if acn.size < 3:
+            continue
+        peaks = np.flatnonzero((acn[1:-1] >= acn[:-2]) & (acn[1:-1] >= acn[2:])) + 1
+        if peaks.size == 0:
+            continue
+        peak_vals = acn[peaks]
+        max_r = float(np.max(peak_vals))
+        if max_r <= 0.45:
+            continue
+        # Pick the earliest strong local periodicity peak (>= 0.9 * max_r) to avoid
+        # octave halving at multiples of the fundamental period.
+        first_strong = peaks[peak_vals >= 0.90 * max_r][0]
+        k = int(first_strong)
         r = float(acn[k])
-        if r > 0.45:
-            lag = lo + k
-            f0s.append(sr / lag)
-            rs.append(min(max(r, 0.0), 1.0))
+        lag = float(lo + k)
+        if 0 < k < acn.size - 1:
+            denom = acn[k - 1] - 2.0 * acn[k] + acn[k + 1]
+            if abs(denom) > 1e-12:
+                delta = 0.5 * (acn[k - 1] - acn[k + 1]) / denom
+                lag += float(np.clip(delta, -0.5, 0.5))
+        f0s.append(sr / lag)
+        rs.append(min(max(r, 0.0), 1.0))
     if len(f0s) < 3:
         return 160.0, 4.0, 0.5
     arr = np.array(f0s, dtype=np.float64)
